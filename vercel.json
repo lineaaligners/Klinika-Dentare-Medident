@@ -52,5 +52,17 @@
       "source": "/verify",
       "destination": "/"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/implants.html",
+      "destination": "/dental-implants-kosovo.html",
+      "permanent": true
+    },
+    {
+      "source": "/implants",
+      "destination": "/dental-implants-kosovo.html",
+      "permanent": true
+    }
   ]
 }
