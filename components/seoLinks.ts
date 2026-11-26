@@ -62,6 +62,14 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    {
     "h": "/sherbimet.html",
     "t": "Shërbimet dentare në Medident"
+   },
+   {
+    "h": "/video-frika-nga-implantet.html",
+    "t": "A ekziston ende frika nga implantet? – Dr. Lendita Islami-Nallbani…"
+   },
+   {
+    "h": "/video-intervista-dr-lendita.html",
+    "t": "Dr. Lendita Islami-Nallbani: “Femrat duhet të jenë të forta” –…"
    }
   ]
  },

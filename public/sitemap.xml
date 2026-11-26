@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://medident-ks.com/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
   <url><loc>https://medident-ks.com/blog</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/academy</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
@@ -56,7 +56,7 @@
   <url><loc>https://medident-ks.com/graft-kockor-sinus-lift.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/guide-dental-implants-abroad.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/guide-is-dental-treatment-in-kosovo-safe.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/harta-e-faqes.html</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://medident-ks.com/harta-e-faqes.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/hollywood-smile-kosovo-de.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/hollywood-smile-kosovo.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/impianti-dentali-kosovo.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
@@ -83,6 +83,8 @@
   <url><loc>https://medident-ks.com/tandvard-kalkylator-kosovo.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/veneers-kosovo-preise.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/veneers-kosovo.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://medident-ks.com/video-frika-nga-implantet.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority><video:video><video:thumbnail_loc>https://i.ytimg.com/vi/GTyV8EBSyhE/hqdefault.jpg</video:thumbnail_loc><video:title>A ekziston ende frika nga implantet? – Dr. Lendita Islami-Nallbani në TËVË 1</video:title><video:description>A ekziston ende frika nga implantet? – Dr. Lendita Islami-Nallbani në TËVË 1</video:description><video:player_loc>https://www.youtube.com/embed/GTyV8EBSyhE</video:player_loc><video:publication_date>2026-10-19</video:publication_date></video:video></url>
+  <url><loc>https://medident-ks.com/video-intervista-dr-lendita.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority><video:video><video:thumbnail_loc>https://i.ytimg.com/vi/jBcyQ1hhjHc/hqdefault.jpg</video:thumbnail_loc><video:title>Intervistë me Dr. Lendita Islami-Nallbani në TËVË 1</video:title><video:description>Intervistë me Dr. Lendita Islami-Nallbani në TËVË 1</video:description><video:player_loc>https://www.youtube.com/embed/jBcyQ1hhjHc</video:player_loc><video:publication_date>2026-10-19</video:publication_date></video:video></url>
   <url><loc>https://medident-ks.com/vorher-nachher.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/zahnarzt-kosovo-basel.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/zahnarzt-kosovo-berlin.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>

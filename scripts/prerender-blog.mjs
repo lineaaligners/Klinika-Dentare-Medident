@@ -36,6 +36,8 @@ async function main() {
     let h = shell;
     const setMeta = (re, tag) => { h = re.test(h) ? h.replace(re, tag) : h.replace('</head>', `    ${tag}\n  </head>`); };
     h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+    h = h.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
+    h = h.replace('</head>', `    <link rel="alternate" hreflang="sq" href="${url}" />\n    <link rel="alternate" hreflang="x-default" href="${url}" />\n  </head>`);
     setMeta(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}" />`);
     setMeta(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
     setMeta(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${type}" />`);
@@ -64,7 +66,7 @@ async function main() {
     const author = DOCTORS.find(d => d.id === post.authorId);
     const url = `${SITE}/blog/${post.id}`;
     const titleSq = pick(post.title, 'sq');
-    const descSq = clip(pick(post.excerpt, 'sq'), 200);
+    const descSq = clip(pick(post.excerpt, 'sq'), 155);
     const image = abs(post.image);
     const authorName = author?.name || 'Klinika Dentare Medident';
     const ld = {
@@ -80,7 +82,7 @@ async function main() {
     );
     const out = path.join(dist, 'blog', post.id);
     fs.mkdirSync(out, { recursive: true });
-    fs.writeFileSync(path.join(out, 'index.html'), page({ url, title: `${titleSq} | Medident Blog`, desc: descSq, image, ld, body }));
+    fs.writeFileSync(path.join(out, 'index.html'), page({ url, title: (titleSq.length > 50 ? clip(titleSq, 60) : `${titleSq} | Medident`), desc: descSq, image, ld, body }));
     count++;
   }
 
