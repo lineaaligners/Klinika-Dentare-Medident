@@ -159,7 +159,11 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    },
    {
     "h": "/plav-gucia.html",
-    "t": "Implante Dentare dhe Kirurgji Orale për Pacientët nga Plava dhe…"
+    "t": "Dentist për pacientët nga Plava dhe Gucia – implante dhe zirkon në…"
+   },
+   {
+    "h": "/rozhaje.html",
+    "t": "Dentist për pacientët nga Rozhaja – implante dhe zirkon në Pejë"
    }
   ]
  },
@@ -394,11 +398,11 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    },
    {
     "h": "/plav-gusinje.html",
-    "t": "Zubar za pacijente iz Plava i Gusinja — Klinika Dentare Medident, Peć"
+    "t": "Zubar za pacijente iz Plava i Gusinja – implantati u Peći"
    },
    {
     "h": "/rozaje.html",
-    "t": "Dentalni implanti i oralna hirurgija za pacijente iz Rožaja —…"
+    "t": "Zubar za pacijente iz Rožaja – implantati i cirkon u Peći"
    },
    {
     "h": "/zubar-kosovo-bar-ulcinj.html",
