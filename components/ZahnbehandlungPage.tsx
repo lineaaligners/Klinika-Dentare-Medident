@@ -585,7 +585,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </a>
               </div>
               <p className="text-slate-500 text-xs font-medium mt-8">
-                info@medident-ks.com · +383 49 772 307 · Rruga UÇK, Pejë, Kosovo
+                info@medident-ks.com · +383 49 772 307 · Rr. Bajram Kelmendi, Pejë, Kosovo
               </p>
             </div>
           </section>

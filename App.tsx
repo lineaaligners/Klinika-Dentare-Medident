@@ -93,7 +93,7 @@ const App: React.FC = () => {
     const urlLang = new URLSearchParams(window.location.search).get('lang');
     if (urlLang === 'en' || urlLang === 'sq') return urlLang;
     const saved = localStorage.getItem('medident_lang');
-    return (saved as 'en' | 'sq') || 'en';
+    return (saved as 'en' | 'sq') || 'sq';
   });
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isMaterialsOpen, setIsMaterialsOpen] = useState(false);
