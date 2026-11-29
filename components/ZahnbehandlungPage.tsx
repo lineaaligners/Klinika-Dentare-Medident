@@ -10,10 +10,10 @@ import {
 const WA_LINK = 'https://wa.me/38349772307?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Zahnbehandlung%20bei%20Medident.';
 
 const PRICES = [
-  { treatment: 'Implantat + Krone', de: 'ab €2.000', ch: 'ab CHF 3.500', med: 'ab €700', save: '~65 %' },
-  { treatment: 'All-on-4 (pro Kiefer)', de: 'ab €14.000', ch: 'ab CHF 20.000', med: 'ab €4.500', save: '~68 %' },
-  { treatment: 'Zirkon-Krone', de: 'ab €900', ch: 'ab CHF 1.400', med: 'ab €250', save: '~72 %' },
-  { treatment: 'Veneer', de: 'ab €800', ch: 'ab CHF 1.200', med: 'ab €220', save: '~72 %' },
+  { treatment: 'Implantat + Zirkon-Krone', de: 'ab €2.000', ch: 'ab CHF 3.500', med: '€600', save: '~70 %' },
+  { treatment: 'All-on-4 (pro Kiefer)', de: 'ab €14.000', ch: 'ab CHF 20.000', med: 'nach Beratung', save: 'deutlich' },
+  { treatment: 'Zirkon-Krone', de: 'ab €900', ch: 'ab CHF 1.400', med: '€150', save: '~80 %' },
+  { treatment: 'Keramik-Veneer', de: 'ab €800', ch: 'ab CHF 1.200', med: '€250', save: '~70 %' },
   { treatment: 'Zahnbleaching', de: 'ab €400', ch: 'ab CHF 600', med: 'ab €150', save: '~62 %' },
 ];
 
@@ -29,7 +29,7 @@ const PACKAGES = [
   {
     name: 'Implantat-Paket',
     subtitle: 'Vollständige Lösung',
-    price: 'ab €900',
+    price: 'ab €640',
     items: ['3D CBCT-Scan', 'Implantat (Hiossen/MegaGen)', 'Zirkon-Krone', 'Transferservice vom Flughafen', 'Follow-up per WhatsApp'],
     color: 'bg-slate-900 border-slate-900',
     badge: 'Beliebt',
@@ -38,7 +38,7 @@ const PACKAGES = [
   {
     name: 'Veneer-Paket',
     subtitle: 'Hollywood-Lächeln',
-    price: 'ab €1.200',
+    price: 'ab €1.500',
     items: ['6 Veneers (e.max Ivoclar)', 'Provisorische Veneers', '3D-Smile-Simulation vorab', 'Transferservice', 'Follow-up per WhatsApp'],
     color: 'bg-slate-50 border-slate-200',
     badge: '',

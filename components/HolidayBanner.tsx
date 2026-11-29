@@ -11,7 +11,7 @@ import { Snowflake, Gift, CalendarCheck, ScanLine, CreditCard, MessageSquare } f
  *
  * Preview outside the season: add ?festat=1 to the URL.
  */
-const SHOW_FROM = new Date(2026, 11, 1);           // 1 Dec 2026
+const SHOW_FROM = new Date(2026, 10, 29);          // 29 Nov 2026
 const SHOW_UNTIL = new Date(2027, 0, 10, 23, 59);  // 10 Jan 2027
 
 const WA_NUMBER = '38349772307';
@@ -71,8 +71,8 @@ const COPY: Record<Lang, {
     desc: 'Buchen Sie Ihre Beratung schon vor der Anreise — wir planen die Behandlung so, dass sie in Ihren Aufenthalt passt.',
     points: [
       { title: 'Kostenlose Beratung', sub: 'Jetzt buchen, bei Ankunft kommen' },
-      { title: '3D-DVT vor Ort', sub: 'Exakter Plan beim ersten Termin' },
-      { title: 'Implantat-Pass', sub: 'Dokumentierte Materialien' },
+      { title: '3D-DVT · 40 €', sub: 'Exakter Plan beim ersten Termin' },
+      { title: 'Implantat + Krone 600 €', sub: 'Mit Implantat-Pass' },
       { title: 'Ratenzahlung', sub: 'Ohne Feiertagsstress' },
     ],
     cta: 'Feiertags-Termin anfragen',
