@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import HolidayBanner from './HolidayBanner';
 import {
   ArrowLeft, Plane, ShieldCheck, Star, ChevronDown, ChevronRight,
   Check, Phone, Car, Hotel, MapPin, MessageSquare, Award, Clock,
@@ -218,6 +219,8 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               </motion.div>
             ))}
           </div>
+
+          <HolidayBanner lang="de" variant="card" />
 
           {/* ── PRICE TABLE ──────────────────────────────── */}
           <section id="preise" className="mb-20 md:mb-32">

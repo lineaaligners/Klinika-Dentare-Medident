@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import HolidayBanner from './HolidayBanner';
 import {
   ArrowLeft, ShieldCheck, Star, ChevronDown, ChevronRight,
   Check, Car, MapPin, MessageSquare, Award, Clock,
@@ -233,6 +234,8 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               </motion.div>
             ))}
           </div>
+
+          <HolidayBanner lang="bs" variant="card" />
 
           {/* ── ZAŠTO MEDIDENT ─────────────────────────── */}
           <section id="zasto" className="mb-20 md:mb-32">

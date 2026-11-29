@@ -26,6 +26,7 @@ import FAQ from './components/FAQ';
 import MobileBottomBar from './components/MobileBottomBar';
 import TrustBar from './components/TrustBar';
 import WhatsAppFAB from './components/WhatsAppFAB';
+import HolidayBanner from './components/HolidayBanner';
 
 // Lazy-loaded so the Supabase client + portal code stay out of the public bundle.
 const DoctorPortal = React.lazy(() => import('./components/portal/DoctorPortal'));
@@ -278,10 +279,11 @@ const App: React.FC = () => {
           <Hero
             onWatchStory={() => setIsVideoOpen(true)}
             onServicesClick={() => scrollToSection('services')}
-            onJourneyClick={() => navigateTo('dourism')}
+            onJourneyClick={() => navigateTo('tourism')}
             lang={lang}
           />
           <TrustBar lang={lang} />
+          <HolidayBanner lang={lang} />
           <USPSection lang={lang} />
           <LegacySection lang={lang} />
           <Services lang={lang} onOpenMaterials={() => setIsMaterialsOpen(true)} />
