@@ -68,6 +68,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
     "t": "Shërbimet dentare në Medident"
    },
    {
+    "h": "/stomatologji-per-femije-peje.html",
+    "t": "Dentist për fëmijë në Pejë – Klinika Dentare Medident"
+   },
+   {
     "h": "/video-frika-nga-implantet.html",
     "t": "A ekziston ende frika nga implantet? – Dr. Lendita Islami-Nallbani…"
    },
@@ -382,6 +386,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    {
     "h": "/hollywood-smile-kosovo.html",
     "t": "Hollywood smile in Kosovo – from €1,500"
+   },
+   {
+    "h": "/pediatric-dentist-kosovo.html",
+    "t": "Children's dentist in Kosovo – Medident, Pejë"
    },
    {
     "h": "/veneers-kosovo.html",
