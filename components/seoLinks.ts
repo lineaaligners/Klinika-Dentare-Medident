@@ -40,6 +40,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
     "t": "Implante dentare në Pejë"
    },
    {
+    "h": "/klinika-jone.html",
+    "t": "Klinika jonë – foto reale nga Medident"
+   },
+   {
     "h": "/kurora-zirkoni.html",
     "t": "Kurora zirkoni në Pejë"
    },
@@ -156,6 +160,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    {
     "h": "/dentist-prizren.html",
     "t": "Dentist për pacientët nga Prizreni: implante dhe estetikë në Pejë"
+   },
+   {
+    "h": "/dentist-urgjent-peje.html",
+    "t": "Dentist urgjent në Pejë – termin sa më shpejt"
    },
    {
     "h": "/plav-gucia.html",
@@ -320,6 +328,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
     "t": "Best dentist in Kosovo – how to choose"
    },
    {
+    "h": "/clinic-photos.html",
+    "t": "Real photos of our clinic in Pejë, Kosovo"
+   },
+   {
     "h": "/dental-cost-calculator-kosovo.html",
     "t": "What will your dental treatment in Kosovo cost?"
    },
@@ -350,6 +362,14 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
    {
     "h": "/dental-tourism.html",
     "t": "Dental Tourism in Kosovo — Klinika Dentare Medident, Pejë"
+   },
+   {
+    "h": "/emergency-dentist-kosovo.html",
+    "t": "Emergency dentist in Kosovo – urgent appointments in Pejë"
+   },
+   {
+    "h": "/english-speaking-dentist-kosovo.html",
+    "t": "English-speaking dentist in Kosovo for expats and international…"
    },
    {
     "h": "/guide-dental-implants-abroad.html",
