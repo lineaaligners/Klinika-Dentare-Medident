@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/it",
+      "destination": "/dentista-kosovo-trieste.html"
+    },
+    {
+      "source": "/dentista-kosovo-trieste",
+      "destination": "/dentista-kosovo-trieste.html"
+    },
+    {
       "source": "/pergjigje",
       "destination": "/pergjigje.html"
     },
