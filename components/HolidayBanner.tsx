@@ -19,9 +19,9 @@ const WA_NUMBER = '38349772307';
 // Indexable static holiday landing pages (SEO), one per language.
 const PAGE: Record<Lang, string> = {
   sq: '/dentist-per-festat-dhjetor.html',
-  en: '/dentist-per-festat-dhjetor.html',
+  en: '/dentist-kosovo-christmas-holidays.html',
   de: '/zahnarzt-kosovo-weihnachten.html',
-  bs: '/dentist-per-festat-dhjetor.html',
+  bs: '/zubar-kosovo-praznici.html',
 };
 const MORE: Record<Lang, string> = {
   sq: 'Çmimet dhe si funksionon',
