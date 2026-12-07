@@ -10,7 +10,7 @@ import {
 const WA_LINK = 'https://wa.me/38349772307?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Zahnbehandlung%20bei%20Medident.';
 
 const PRICES = [
-  { treatment: 'Implantat + Zirkon-Krone', de: 'ab €2.000', ch: 'ab CHF 3.500', med: '€600', save: '~70 %' },
+  { treatment: 'Implantat + Zirkon-Krone', de: 'ab €2.000', ch: 'ab CHF 3.500', med: '€620', save: '~70 %' },
   { treatment: 'All-on-4 (pro Kiefer)', de: 'ab €14.000', ch: 'ab CHF 20.000', med: 'nach Beratung', save: 'deutlich' },
   { treatment: 'Zirkon-Krone', de: 'ab €900', ch: 'ab CHF 1.400', med: '€150', save: '~80 %' },
   { treatment: 'Keramik-Veneer', de: 'ab €800', ch: 'ab CHF 1.200', med: '€250', save: '~70 %' },

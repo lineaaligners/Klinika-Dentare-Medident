@@ -86,7 +86,7 @@ const COPY: Record<Lang, {
     points: [
       { title: 'Kostenlose Beratung', sub: 'Jetzt buchen, bei Ankunft kommen' },
       { title: '3D-DVT · 40 €', sub: 'Exakter Plan beim ersten Termin' },
-      { title: 'Implantat + Krone 600 €', sub: 'Mit Implantat-Pass' },
+      { title: 'Implantat + Krone 620 €', sub: 'Mit Implantat-Pass' },
       { title: 'Ratenzahlung', sub: 'Ohne Feiertagsstress' },
     ],
     cta: 'Feiertags-Termin anfragen',
