@@ -48,6 +48,10 @@ export const SEO_LINKS: {g:string;l:{h:string;t:string}[]}[] = [
     "t": "Kurora zirkoni në Pejë"
    },
    {
+    "h": "/mbushje-dhembi.html",
+    "t": "Mbushje dhëmbi – 30 €"
+   },
+   {
     "h": "/kurs-guided-surgery.html",
     "t": "Kirurgjia e udhëhequr me guidë – kurs one-on-one"
    },
