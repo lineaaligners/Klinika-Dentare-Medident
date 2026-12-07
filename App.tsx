@@ -27,6 +27,7 @@ import MobileBottomBar from './components/MobileBottomBar';
 import TrustBar from './components/TrustBar';
 import WhatsAppFAB from './components/WhatsAppFAB';
 import HolidayBanner from './components/HolidayBanner';
+import BookimedWidget from './components/BookimedWidget';
 
 // Lazy-loaded so the Supabase client + portal code stay out of the public bundle.
 const DoctorPortal = React.lazy(() => import('./components/portal/DoctorPortal'));
@@ -293,6 +294,7 @@ const App: React.FC = () => {
           <TourismSection lang={lang} onOpenJourney={() => navigateTo('tourism')} />
           <TechnologyShowcase lang={lang} onOpenMaterials={() => setIsMaterialsOpen(true)} />
           <Testimonials lang={lang} />
+          <BookimedWidget lang={lang} />
           <FAQ lang={lang} />
           <ContactForm lang={lang} />
           <Footer
