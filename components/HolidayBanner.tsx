@@ -16,6 +16,20 @@ const SHOW_UNTIL = new Date(2027, 0, 10, 23, 59);  // 10 Jan 2027
 
 const WA_NUMBER = '38349772307';
 
+// Indexable static holiday landing pages (SEO), one per language.
+const PAGE: Record<Lang, string> = {
+  sq: '/dentist-per-festat-dhjetor.html',
+  en: '/dentist-per-festat-dhjetor.html',
+  de: '/zahnarzt-kosovo-weihnachten.html',
+  bs: '/dentist-per-festat-dhjetor.html',
+};
+const MORE: Record<Lang, string> = {
+  sq: 'Çmimet dhe si funksionon',
+  en: 'Prices and how it works',
+  de: 'Preise und Ablauf',
+  bs: 'Cijene i kako funkcioniše',
+};
+
 // Read once at load: the router later rewrites the URL and drops the query string.
 const PREVIEW = (() => {
   try { return new URLSearchParams(window.location.search).get('festat') === '1'; } catch { return false; }
@@ -138,6 +152,9 @@ const HolidayBanner: React.FC<Props> = ({ lang, variant = 'section' }) => {
             <MessageSquare size={15} /> {c.cta}
           </a>
           <p className="mt-4 text-xs text-slate-400 font-bold">{c.note}</p>
+          <a href={PAGE[lang]} className="mt-3 inline-block text-xs font-bold text-amber-200 underline underline-offset-4 hover:text-amber-100">
+            {MORE[lang]} →
+          </a>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
