@@ -61,12 +61,12 @@
     if(asm&&!asm.dataset.on){asm.dataset.on=1;
       var st=asm.querySelector('.asm-stage'),I={};['bone','screw','abut','crown'].forEach(function(k){I[k]=st.querySelector('.a-'+k)});
       var glow=st.querySelector('.a-glow'),steps=asm.querySelectorAll('.st'),bar=asm.querySelector('.asm-bar i');
-      var R={bone:774/900,screw:1327/480,abut:991/672,crown:840/900},L={};
+      var R={bone:774/900,screw:1327/480,abut:991/672,crown:717/900},L={};
       function lay(){var H=st.clientHeight,W=st.clientWidth;var B=Math.min(W*.8,H*.5,440);
         var bh=B*R.bone,bt=H-bh-(innerWidth<821?100:H*.06);
         var sw=B*.22,sh=sw*R.screw,stop=bt+B*.12;
         var aw=B*.33,ah=aw*R.abut,atop=stop-ah*.72;
-        var cw=B*.6,ch=cw*R.crown,ctop=atop+ah*.6-ch;
+        var cw=B*.44,ch=cw*R.crown,ctop=atop+ah*.64-ch;
         L={bone:[B,bt],screw:[sw,stop],abut:[aw,atop],crown:[cw,ctop]};
         for(var k in L){I[k].style.width=L[k][0]+'px';I[k].style.top=L[k][1]+'px';I[k].style.marginLeft=(-L[k][0]/2)+'px'}
         glow.style.top=(ctop-40)+'px';glow.style.height=(stop-ctop+60)+'px';upd()}
@@ -77,7 +77,7 @@
         I.bone.style.transform='translateY('+((1-e3(p/0.12))*40)+'px)';I.bone.style.opacity=.3+.7*e3(p/0.12);
         I.screw.style.transform='translateY('+(-(1-s1)*H*.55)+'px) rotate('+((1-s1)*-25)+'deg)';I.screw.style.opacity=Math.min(1,p/0.05);
         I.abut.style.transform='translateY('+(-(1-s2)*H*.5)+'px)';I.abut.style.opacity=s2>0?Math.min(1,(p-0.33)/0.05):0;
-        I.crown.style.transform='translateY('+(-(1-s3)*H*.45)+'px) rotate('+((1-s3)*10)+'deg)';I.crown.style.opacity=s3>0?Math.min(1,(p-0.63)/0.05):0;
+        I.crown.style.transform='translateY('+(-(1-s3)*H*.45)+'px) rotate('+((1-s3)*6)+'deg)';I.crown.style.opacity=s3>0?Math.min(1,(p-0.63)/0.05):0;
         glow.style.opacity=(p>0.05&&p<0.92)?.5:0;
         var idx=p<0.33?0:p<0.63?1:2;steps.forEach(function(x,i){x.classList.toggle('on',i===idx)});
         bar.style.width=(p*100)+'%'}
