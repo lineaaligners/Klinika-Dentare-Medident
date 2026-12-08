@@ -11,6 +11,12 @@ const NewHome: React.FC = () => {
       l.href = 'https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,300..600&display=swap';
       document.head.appendChild(l);
     }
+    const w = window as any;
+    if (w.__mdMotionRun) { w.__mdMotionRun(); }
+    else if (!document.getElementById('md-motion')) {
+      const s = document.createElement('script'); s.id = 'md-motion'; s.src = '/motion.js'; s.defer = true;
+      document.body.appendChild(s);
+    }
   }, []);
   return <div className="mdl" dangerouslySetInnerHTML={{ __html: HTML }} />;
 };
