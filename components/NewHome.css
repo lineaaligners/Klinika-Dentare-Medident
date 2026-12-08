@@ -273,3 +273,4 @@
 .mdl .asm-steps{height:270px}
 @media(max-width:820px){.mdl .asm-stage{height:calc(100vh - 330px);min-height:320px}.mdl .asm-steps{height:190px}.mdl .asm-txt.w{max-width:none}}
 .mdl .a-glow{z-index:0}.mdl .asm-stage img{z-index:1}
+.mdl .asm-stage .a-bone{z-index:0}.mdl .asm-stage .a-abut{z-index:1}.mdl .asm-stage .a-screw{z-index:2}.mdl .asm-stage .a-crown{z-index:3}
