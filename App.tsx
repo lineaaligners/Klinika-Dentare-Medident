@@ -9,6 +9,7 @@ import Doctors from './components/Doctors';
 import TourismSection from './components/TourismSection';
 import Gallery from './components/Gallery';
 import ContactForm from './components/ContactForm';
+import NewHome from './components/NewHome';
 import Footer from './components/Footer';
 import PatientGuideModal from './components/PatientGuideModal';
 import MaterialRegistryModal from './components/MaterialRegistryModal';
@@ -266,35 +267,8 @@ const App: React.FC = () => {
           <div className="grain" />
           <div id="cursor-spotlight" ref={spotlightRef} />
           <motion.div className="fixed top-0 left-0 right-0 h-0.5 bg-blue-600 origin-left z-[100]" style={{ scaleX }} />
-          <Navbar
-            lang={lang}
-            setLang={setLang}
-            onBlogClick={() => navigateTo('blog')}
-            onAcademyClick={() => navigateTo('academy')}
-            onJourneyClick={() => navigateTo('tourism')}
-            onServicesClick={() => scrollToSection('services')}
-            onDoctorsClick={() => scrollToSection('doctors')}
-            onGalleryClick={() => scrollToSection('gallery')}
-            onBookClick={() => scrollToSection('contact')}
-          />
-          <Hero
-            onWatchStory={() => setIsVideoOpen(true)}
-            onServicesClick={() => scrollToSection('services')}
-            onJourneyClick={() => navigateTo('tourism')}
-            lang={lang}
-          />
-          <TrustBar lang={lang} />
-          <HolidayBanner lang={lang} />
-          <USPSection lang={lang} />
-          <LegacySection lang={lang} />
-          <Services lang={lang} onOpenMaterials={() => setIsMaterialsOpen(true)} />
-          <Gallery lang={lang} />
-          <Doctors lang={lang} />
-          <TrustSignals lang={lang} onOpenJourney={() => navigateTo('tourism')} onOpenGuide={() => setIsGuideOpen(true)} />
-          <TourismSection lang={lang} onOpenJourney={() => navigateTo('tourism')} />
-          <TechnologyShowcase lang={lang} onOpenMaterials={() => setIsMaterialsOpen(true)} />
+          <NewHome />
           <Testimonials lang={lang} />
-          <BookimedWidget lang={lang} />
           <FAQ lang={lang} />
           <ContactForm lang={lang} />
           <Footer
