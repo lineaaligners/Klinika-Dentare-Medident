@@ -40,7 +40,7 @@ const WhatsAppFAB: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 8 }}
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="relative bg-white border border-slate-200 rounded-2xl shadow-xl px-4 py-3 max-w-[220px]"
+            className="relative hidden sm:block bg-white border border-slate-200 rounded-2xl shadow-xl px-4 py-3 max-w-[220px]"
           >
             <button
               onClick={dismiss}
