@@ -53,7 +53,7 @@
       hx.addEventListener('mouseleave',function(){hc.style.transform=''})}
     mark('.mdl section h2, .mdl .shead, .mdl .tag');
     mark('.mdl .card, .mdl .pi, .mdl .tn, .mdl .tr, .mdl .ph, .mdl .gal img, .mdl .ilist > div, .mdl .team > *, .mdl .langs a','',true);
-    mark('.mdl .panel, .mdl .intl, .mdl .igrid','mv-s');
+    mark('.mdl .panel, .mdl .intl, .mdl .igrid, .mdl .rimg','mv-s');mark('.mdl .rtx','mv-r');
     // inner pages
     splitH1();
     var hl=d.querySelector('.mdhl');if(hl){hl.classList.add('mv');io.observe(hl)}
