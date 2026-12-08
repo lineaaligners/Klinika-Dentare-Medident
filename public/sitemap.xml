@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://medident-ks.com/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
-  <url><loc>https://medident-ks.com/blog</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/academy</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/tourism</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/blog/b1</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/blog/b3</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/blog/b4</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/blog/b5</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/academy/c1</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://medident-ks.com/academy/c2</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/about.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/aligner-linea.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://medident-ks.com/all-on-4-kosovo.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
@@ -141,4 +132,5 @@
   <url><loc>https://medident-ks.com/tandlakare-kosovo-jul.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://medident-ks.com/dentist-kosovo-christmas-holidays.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://medident-ks.com/zubar-kosovo-praznici.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://medident-ks.com/dentista-kosovo-trieste</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 </urlset>
