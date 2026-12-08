@@ -242,3 +242,7 @@
 .mdl .c1{top:60px}.mdl .c2{top:200px}.mdl .c3{top:340px}
 .mdl .pc b{font-size:90px}
 }
+.mdl .pill.ol{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.mdl .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.mdl .langs a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
+.mdl .lnav ul{gap:30px}
