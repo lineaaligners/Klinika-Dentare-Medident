@@ -17,8 +17,6 @@ import VideoModal from './components/VideoModal';
 import BlogPage from './components/BlogPage';
 import AcademyPage from './components/AcademyPage';
 import TourismPage from './components/TourismPage';
-import AIChatbot from './components/AIChatbot';
-import ConsultationFAB from './components/ConsultationFAB';
 import ExitIntentPopup from './components/ExitIntentPopup';
 import TechnologyShowcase from './components/TechnologyShowcase';
 import Testimonials from './components/Testimonials';
@@ -279,9 +277,7 @@ const App: React.FC = () => {
             onOpenGuide={() => setIsGuideOpen(true)}
             onOpenMaterials={() => setIsMaterialsOpen(true)}
           />
-          <ConsultationFAB lang={lang} onClick={() => scrollToSection('contact')} />
           <MobileBottomBar lang={lang} onBookClick={() => scrollToSection('contact')} />
-          <AIChatbot lang={lang} />
           <AnimatePresence>
             {isVideoOpen && <VideoModal isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} />}
           </AnimatePresence>

@@ -16,6 +16,7 @@ const WhatsAppIcon: React.FC<{ size?: number }> = ({ size = 24 }) => (
  * Shows a small tooltip on first render, dismissable.
  */
 const WhatsAppFAB: React.FC = () => {
+  const isHome = typeof window !== 'undefined' && (location.pathname === '/' || location.pathname === '/index.html');
   const [tipDismissed, setTipDismissed] = useState(() => {
     try { return localStorage.getItem('wa_tip_dismissed') === '1'; } catch { return false; }
   });
@@ -49,8 +50,8 @@ const WhatsAppFAB: React.FC = () => {
             >
               <X size={10} />
             </button>
-            <p className="text-xs font-black text-slate-900 mb-0.5">Fragen? Wir antworten.</p>
-            <p className="text-[10px] text-slate-500 font-medium">WhatsApp Â· Antwort innerhalb 24 h</p>
+            <p className="text-xs font-black text-slate-900 mb-0.5">{isHome ? "Keni pyetje? Na shkruani." : "Fragen? Wir antworten."}</p>
+            <p className="text-[10px] text-slate-500 font-medium">{isHome ? "WhatsApp · përgjigje brenda 15 min" : "WhatsApp · Antwort innerhalb 24 h"}</p>
             {/* Arrow */}
             <div className="absolute -bottom-2 right-5 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-white" />
             <div className="absolute -bottom-2.5 right-[18px] w-0 h-0 border-l-[7px] border-r-[7px] border-t-[9px] border-l-transparent border-r-transparent border-t-slate-200 -z-10" />

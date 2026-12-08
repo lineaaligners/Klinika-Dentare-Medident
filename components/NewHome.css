@@ -222,3 +222,23 @@
 .mdl .pcol.r .pi:nth-child(2){order:2}
 }
 .mdl .ctas a{white-space:nowrap}
+@media(min-width:821px){
+.mdl .lnav{padding-top:18px;padding-bottom:10px}
+.mdl .lh h1{font-size:clamp(56px,5.2vw,80px)}
+.mdl .ghost{font-size:clamp(140px,13vw,220px);margin-top:10px}
+.mdl .exp{height:640px;margin-top:-120px}
+.mdl .exp img{width:220px}
+.mdl .pc{width:330px;padding:22px 28px}
+.mdl .pc b{font-size:110px;margin:-8px 0 18px -30px}
+.mdl .c1{left:20px;top:90px}
+.mdl .c2{right:20px;top:250px}
+.mdl .c3{left:60px;top:420px}
+}
+@media(min-width:821px){
+.mdl .lh h1{font-size:clamp(52px,4.6vw,72px)}
+.mdl .ghost{font-size:clamp(120px,11vw,190px);margin-top:0}
+.mdl .exp{height:560px;margin-top:-110px}
+.mdl .exp img{width:165px}
+.mdl .c1{top:60px}.mdl .c2{top:200px}.mdl .c3{top:340px}
+.mdl .pc b{font-size:90px}
+}
