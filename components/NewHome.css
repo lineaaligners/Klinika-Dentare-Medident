@@ -247,3 +247,29 @@
 .mdl .langs a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
 .mdl .lnav ul{gap:30px}
 @media(min-width:821px){.mdl .exp{height:680px;margin-top:-150px}.mdl .exp img{width:300px;z-index:3;position:relative}.mdl .c1{top:120px}.mdl .c2{top:300px}.mdl .c3{top:470px}}
+/* scroll assembly */
+.mdl .asm{height:320vh;position:relative;margin-top:40px}
+.mdl .asm-in{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1200px;margin:0 auto;padding:0 32px;overflow:hidden}
+.mdl .asm-txt small{color:#0028e0;font-weight:700;letter-spacing:.16em;font-size:12px}
+.mdl .asm-steps{position:relative;height:230px;margin-top:22px}
+.mdl .asm-steps .st{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.mdl .asm-steps .st.on{opacity:1;transform:none}
+.mdl .asm-steps b{font-size:88px;line-height:.8;font-weight:700;color:#0028e0;letter-spacing:-.05em;display:block}
+.mdl .asm-steps h3{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.03em;color:#0b1440;margin:18px 0 10px;line-height:1}
+.mdl .asm-steps p{color:#5a6184;font-size:17px;max-width:380px;line-height:1.55}
+.mdl .asm-bar{height:3px;background:#e6e9f4;border-radius:3px;max-width:380px;overflow:hidden}
+.mdl .asm-bar i{display:block;height:100%;width:0;background:#0028e0}
+.mdl .asm-stage{position:relative;height:100vh}
+.mdl .asm-stage img{position:absolute;left:50%;will-change:transform,opacity;filter:drop-shadow(0 18px 30px rgba(10,20,80,.12))}
+.mdl .a-glow{position:absolute;left:50%;width:2px;background:linear-gradient(#0028e0,transparent);opacity:0;transform:translateX(-50%)}
+@media(max-width:820px){
+.mdl .asm{height:300vh}
+.mdl .asm-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:70px 20px 10px}
+.mdl .asm-steps{height:170px;margin-top:12px}
+.mdl .asm-steps b{font-size:54px}.mdl .asm-steps h3{font-size:28px;margin:10px 0 6px}.mdl .asm-steps p{font-size:15px}
+.mdl .asm-stage{height:auto}
+}
+.mdl .asm-txt.w{max-width:440px;margin:0;padding:0}
+.mdl .asm-steps{height:270px}
+@media(max-width:820px){.mdl .asm-stage{height:calc(100vh - 330px);min-height:320px}.mdl .asm-steps{height:190px}.mdl .asm-txt.w{max-width:none}}
+.mdl .a-glow{z-index:0}.mdl .asm-stage img{z-index:1}
