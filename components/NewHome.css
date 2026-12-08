@@ -246,3 +246,4 @@
 .mdl .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .mdl .langs a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
 .mdl .lnav ul{gap:30px}
+@media(min-width:821px){.mdl .exp{height:680px;margin-top:-150px}.mdl .exp img{width:300px;z-index:3;position:relative}.mdl .c1{top:120px}.mdl .c2{top:300px}.mdl .c3{top:470px}}
