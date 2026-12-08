@@ -309,3 +309,8 @@
 .mdl .htele b{font-size:11px}
 }
 @media(min-width:821px){.mdl .hcore{width:330px}}
+/* perf */
+.mdl .asm-stage img{filter:none!important;transition:none!important}
+.mdl .hcore img{mix-blend-mode:normal}
+.mdl .exp.hx{contain:layout paint}
+.mdl .asm-in{contain:layout paint}

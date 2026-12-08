@@ -14,7 +14,7 @@
   '.mdl .pc.mv:not(.in) i{transform:scaleX(0)}',
   '.mdl .ghost,.mdbig{will-change:transform}',
   '.mdl .gal img,.md26 main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}',
-  '.mdl .gal img:hover,.md26 main img:hover{transform:scale(1.03)}',
+  
   '.mdl .pill,.mdpill,.md26 .btn{transition:transform .25s,box-shadow .25s}',
   '.mdl .pill:hover,.mdpill:hover,.md26 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,40,224,.28)}',
   '.mdl .play i{animation:mdpulse 2.4s infinite}',
@@ -90,7 +90,7 @@
         glow.style.opacity=(p>0.05&&p<0.92)?.5:0;
         var idx=p<0.33?0:p<0.63?1:2;steps.forEach(function(x,i){x.classList.toggle('on',i===idx)});
         bar.style.width=(p*100)+'%'}
-      lay();w.addEventListener('resize',lay);w.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+      lay();w.addEventListener('resize',lay);var tk=0;w.addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;upd()})},{passive:true});
       [].forEach.call(st.querySelectorAll('img'),function(im){im.addEventListener('load',lay)});
     }
     // parallax on ghost words
