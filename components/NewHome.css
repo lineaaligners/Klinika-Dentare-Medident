@@ -351,3 +351,4 @@
 .mdl .lh h1 .sq{font-family:'Urbanist',sans-serif;font-size:clamp(18px,1.6vw,24px);font-weight:400;color:rgba(255,255,255,.9);letter-spacing:.01em;margin-top:24px}
 .mdl .lh .since{color:#fff;opacity:.85;display:inline-flex;align-items:center;gap:12px}
 .mdl .lh .since::before{content:"";width:36px;height:1px;background:currentColor}
+.mdl .langs.reg{margin-top:10px}
