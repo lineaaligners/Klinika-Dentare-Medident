@@ -343,3 +343,11 @@
 .mdl .lh .lside{max-width:520px}
 .mdl .lh .since{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);font-weight:600}
 .mdl .lh h1 .sq{display:block;margin-top:18px;font-size:.42em;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#2a3566}
+/* Hero v3: lighter overlay, white editorial type */
+.mdl .lhvid::after{background:linear-gradient(90deg,rgba(5,10,30,.55) 0%,rgba(5,10,30,.25) 45%,rgba(5,10,30,0) 75%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 10%)}
+@media (max-width:900px){.mdl .lhvid::after{background:linear-gradient(180deg,rgba(5,10,30,.15),rgba(5,10,30,.5) 60%,rgba(5,10,30,.3) 88%,#fff)}}
+.mdl .lh h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#fff;letter-spacing:-.01em;line-height:.95;font-size:clamp(64px,8vw,128px);text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.mdl .lh h1 em{font-style:italic;color:#cfe0ff}
+.mdl .lh h1 .sq{font-family:'Urbanist',sans-serif;font-size:clamp(18px,1.6vw,24px);font-weight:400;color:rgba(255,255,255,.9);letter-spacing:.01em;margin-top:24px}
+.mdl .lh .since{color:#fff;opacity:.85;display:inline-flex;align-items:center;gap:12px}
+.mdl .lh .since::before{content:"";width:36px;height:1px;background:currentColor}
