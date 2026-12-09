@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const WA_NUMBER = '38349772307';
 
@@ -17,48 +16,13 @@ const WhatsAppIcon: React.FC<{ size?: number }> = ({ size = 24 }) => (
  */
 const WhatsAppFAB: React.FC = () => {
   const isHome = typeof window !== 'undefined' && (location.pathname === '/' || location.pathname === '/index.html');
-  const [tipDismissed, setTipDismissed] = useState(() => {
-    try { return localStorage.getItem('wa_tip_dismissed') === '1'; } catch { return false; }
-  });
-  const [showTip, setShowTip] = useState(!tipDismissed);
 
-  const dismiss = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setShowTip(false);
-    try { localStorage.setItem('wa_tip_dismissed', '1'); } catch {}
-  };
-
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Termin%20bei%20Medident%20anfragen.`;
+  const waUrl = isHome
+    ? `https://wa.me/${WA_NUMBER}?text=P%C3%ABrsh%C3%ABndetje%2C%20dua%20t%C3%AB%20rezervoj%20nj%C3%AB%20termin%20n%C3%AB%20Medident.`
+    : `https://wa.me/${WA_NUMBER}?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20einen%20Termin%20bei%20Medident%20anfragen.`;
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[90] flex flex-col items-end gap-3">
-      {/* Tooltip bubble */}
-      <AnimatePresence>
-        {showTip && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 8 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="relative hidden sm:block bg-white border border-slate-200 rounded-2xl shadow-xl px-4 py-3 max-w-[220px]"
-          >
-            <button
-              onClick={dismiss}
-              className="absolute -top-2 -right-2 w-5 h-5 bg-slate-900 text-white rounded-full flex items-center justify-center hover:bg-slate-700 transition-colors"
-              aria-label="Close"
-            >
-              <X size={10} />
-            </button>
-            <p className="text-xs font-black text-slate-900 mb-0.5">{isHome ? "Keni pyetje? Na shkruani." : "Fragen? Wir antworten."}</p>
-            <p className="text-[10px] text-slate-500 font-medium">{isHome ? "WhatsApp · përgjigje brenda 15 min" : "WhatsApp · Antwort innerhalb 24 h"}</p>
-            {/* Arrow */}
-            <div className="absolute -bottom-2 right-5 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-white" />
-            <div className="absolute -bottom-2.5 right-[18px] w-0 h-0 border-l-[7px] border-r-[7px] border-t-[9px] border-l-transparent border-r-transparent border-t-slate-200 -z-10" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+    <div className="hidden md:flex fixed bottom-6 right-6 z-[90] flex-col items-end gap-3">
       {/* Main button */}
       <motion.a
         href={waUrl}
@@ -71,7 +35,6 @@ const WhatsAppFAB: React.FC = () => {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         className="w-14 h-14 bg-[#25D366] hover:bg-[#20bd59] text-white rounded-full shadow-xl shadow-green-500/30 flex items-center justify-center transition-colors"
-        onClick={() => setShowTip(false)}
       >
         <WhatsAppIcon size={26} />
       </motion.a>

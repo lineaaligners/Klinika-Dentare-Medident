@@ -19,12 +19,21 @@
   var hit = null;
   for (var i = 0; i < M.length; i++) if (M[i][0].test(l)) { hit = M[i]; break; }
   if (!hit) return;
-  var d = document.createElement('div');
-  d.setAttribute('role', 'region');
-  d.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translate(-50%,240%);z-index:2147483000;max-width:calc(100% - 32px);width:440px;background:#0f2d4e;color:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:14px 44px 14px 16px;font:600 15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:transform .5s cubic-bezier(.2,.8,.2,1)';
-  d.innerHTML = '<div>' + hit[1] + '</div><a href="' + hit[3] + '" style="display:inline-block;margin-top:8px;background:#0aa2c0;color:#fff;text-decoration:none;padding:8px 16px;border-radius:30px;font-weight:800">' + hit[2] + ' →</a>' +
-    '<button aria-label="Close" style="position:absolute;top:8px;right:10px;background:none;border:0;color:#c4d6e8;font-size:22px;cursor:pointer;line-height:1">×</button>';
-  d.querySelector('button').onclick = function () { d.style.transform = 'translate(-50%,240%)'; try { sessionStorage.setItem('mdLangBanner', '1'); } catch (e) {} };
-  function show() { document.body.appendChild(d); requestAnimationFrame(function () { requestAnimationFrame(function () { d.style.transform = 'translate(-50%,0)'; }); }); }
-  setTimeout(show, 1800);
+  var d = document.createElement('a');
+  d.href = hit[3];
+  d.setAttribute('aria-label', hit[1] + ' ' + hit[2]);
+  var mob = matchMedia('(max-width:767px)').matches;
+  d.style.cssText = 'position:fixed;z-index:95;display:flex;align-items:center;gap:10px;background:rgba(10,20,45,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;text-decoration:none;border-radius:999px;padding:9px 40px 9px 16px;font:500 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .4s,transform .4s;' +
+    (mob ? 'left:16px;right:16px;bottom:96px;justify-content:center;transform:translateY(10px)' : 'left:24px;bottom:24px;transform:translateY(10px)');
+  d.innerHTML = (mob ? '<span>' + hit[1].split(' ')[0] + '</span>' : '<span>' + hit[1] + '</span>') + '<b style="color:#8fd3ff;font-weight:700;white-space:nowrap">' + hit[2] + ' →</b>' +
+    '<button aria-label="Close" style="position:absolute;top:50%;right:8px;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:15px;line-height:1;cursor:pointer">×</button>';
+  d.querySelector('button').onclick = function (e) { e.preventDefault(); e.stopPropagation(); d.remove(); try { sessionStorage.setItem('mdLangBanner', '1'); } catch (x) {} };
+  var shown = false;
+  function onScroll() {
+    if (shown || window.scrollY < window.innerHeight * 0.7) return;
+    shown = true; window.removeEventListener('scroll', onScroll);
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.style.opacity = '1'; d.style.transform = 'none'; }); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 })();
