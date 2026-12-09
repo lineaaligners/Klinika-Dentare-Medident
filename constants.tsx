@@ -743,8 +743,8 @@ export const ACADEMY_COURSES: Course[] = [
     registerUrl: '/academy/regjistrim',
     title: { en: "Basic Implantology Course", sq: "Kurs themelor në implantologji" },
     description: {
-      en: "Hands-on foundation course in dental implantology with Dr. Lendita Islami Nallbani, oral surgery specialist with 27 years of clinical experience. From CBCT diagnosis to placing your first implants with the MegaGen BlueDiamond system.",
-      sq: "Kurs praktik themelor në implantologji me Dr. Lendita Islami Nallbani, specialiste e kirurgjisë orale me 27 vite përvojë klinike. Nga diagnoza në CBCT deri te vendosja e implanteve të para me sistemin MegaGen BlueDiamond."
+      en: "Hands-on foundation course in dental implantology with Dr. Lendita Islami Nallbani, oral surgery specialist with 30 years of clinical experience. From CBCT diagnosis to placing your first implants with the MegaGen BlueDiamond system.",
+      sq: "Kurs praktik themelor në implantologji me Dr. Lendita Islami Nallbani, specialiste e kirurgjisë orale me 30 vite përvojë klinike. Nga diagnoza në CBCT deri te vendosja e implanteve të para me sistemin MegaGen BlueDiamond."
     },
     duration: { en: '1 day (09:00–17:00)', sq: '1 ditë (09:00–17:00)' },
     curriculum: ["CBCT Diagnosis & Case Selection","Prosthetically Driven Planning","Surgical Protocol","Live Implant Surgery","Hands-on on Models"],

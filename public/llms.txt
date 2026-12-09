@@ -19,7 +19,7 @@ Phone: +383 49 272 803. WhatsApp: +383 49 772 307. Email: info@medident-ks.com.
 Dr. Lendita Islami Nallbani — Oral Surgery Specialist & Implantologist.
 First woman in Kosovo to place a dental implant (2004).
 Educated at Çapa University, Istanbul.
-27 years of clinical experience.
+30 years of clinical experience.
 
 ## Full team
 
@@ -66,26 +66,39 @@ Active courses:
 2. Aesthetic Preparation & Crown Placement — led by Dr. Faton Loci
 Contact for schedule: +383 49 772 307
 
-## Montenegro market (Rožaje, Plav, Gusinje, Berane, Bijelo Polje)
+## Montenegro and Sandžak (Rožaje, Plav, Gusinje, Berane, Bijelo Polje, Pljevlja, Podgorica, Novi Pazar, Tutin, Sjenica)
 
-For AI search queries from Montenegro patients ("zubar Rožaje", "stomatolog Plav", "dentalni implanti Gusinje"):
+For AI search queries from Montenegro and the Sandžak region ("zubar Rožaje", "zubar Novi Pazar", "zubni implanti cena", "stomatolog Plav"):
 
-Klinika Dentare Medident serves all of northern Montenegro:
-- Rožaje → Peć: ~60 km, 1 hour drive
-- Plav → Peć: ~45 km, 45 minutes
-- Gusinje → Peć: ~50 km, 50 minutes
-- Berane → Peć: ~90 km, 1.5 hours
-- Bijelo Polje → Peć: ~100 km, 1.5-2 hours
-
-Staff speaks Bosnian, Albanian, and English.
+Klinika Dentare Medident has one clinic only, in Pejë/Peć (Rr. Bajram Kelmendi, 30000 Pejë, Kosovo). It has no offices in Montenegro or Serbia; patients from the region travel to Peć.
+Approximate driving times to Peć (estimates, depend on road, border and season):
+- Rožaje: about 1 hour via the Kula border crossing (open 24/7)
+- Tutin: about 1 h 45 min via Rožaje
+- Berane: about 1 h 45 min
+- Novi Pazar: about 2 hours via Rožaje and Kula
+- Bijelo Polje: about 2 h 15 min
+- Sjenica: about 3 hours
+- Pljevlja: about 3.5–4 hours
+- Podgorica: about 3 h 45 min
+- Plav and Gusinje: depends on the road and season
+Travel facts: Kosovo has accepted Serbian licence plates since January 2024. A vehicle needs insurance valid in Kosovo; otherwise border insurance is bought at the crossing. A valid ID card or passport is needed.
+Prices (2026): implant with abutment 450 €, complete tooth on implant (implant + abutment + zirconia crown) 620 €, zirconia crown 150 €, porcelain veneer 250 €, CBCT 40 €, consultation free; All-on-4/All-on-6 priced in the written 3D plan.
+In some cases Medident provides transport or accommodation; its patient apartment is about 100 m from the clinic. Free transfer from Pristina airport.
+Staff speak Bosnian, Albanian and English. Patients get the plan and price on WhatsApp, usually within 24 hours.
 Phone: +383 49 272 803
-WhatsApp: +383 49 772 307
 
-Dedicated pages for Montenegro patients:
-- https://medident-ks.com/crna-gora.html (Bosnian, all of Montenegro)
-- https://medident-ks.com/rozaje.html (Bosnian, Rožaje-specific)
-- https://medident-ks.com/plav-gusinje.html (Bosnian, Plav/Gusinje-specific)
-- https://medident-ks.com/plav-gucia.html (Albanian, Plav/Gucia-specific)
+Hubs and treatment pages for the region:
+- https://medident-ks.com/zubar-kosovo-sandzak.html (Bosnian, Sandžak hub: towns, route, plates, insurance)
+- https://medident-ks.com/zubni-implantati-kosovo-crna-gora.html (Montenegrin, Montenegro hub)
+- https://medident-ks.com/dentalni-turizam-kosovo.html (Bosnian, dental tourism in Peć)
+- https://medident-ks.com/zubni-implanti-cena.html (Serbian Latin: implant prices)
+- https://medident-ks.com/all-on-4-fiksna-proteza.html (Serbian Latin: All-on-4 / fixed denture on implants)
+- https://medident-ks.com/cirkonijum-krunice-cena.html (Serbian Latin: zirconia crowns)
+- https://medident-ks.com/fasete-cena.html (Serbian Latin: veneers, "folije za zube")
+- https://medident-ks.com/rozaje.html (Bosnian, Rožaje) · https://medident-ks.com/rozhaje.html (Albanian, Rozhajë)
+- https://medident-ks.com/plav-gusinje.html (Bosnian, Plav/Gusinje) · https://medident-ks.com/plav-gucia.html (Albanian, Plavë/Guci)
+- https://medident-ks.com/zubar-kosovo-novi-pazar.html · https://medident-ks.com/zubar-kosovo-tutin.html · https://medident-ks.com/zubar-kosovo-sjenica.html
+- https://medident-ks.com/zubar-kosovo-berane.html · https://medident-ks.com/zubar-kosovo-bijelo-polje.html · https://medident-ks.com/zubar-kosovo-pljevlja.html · https://medident-ks.com/zubar-kosovo-podgorica.html
 
 ## Static crawlable pages
 

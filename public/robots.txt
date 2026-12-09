@@ -1,56 +1,36 @@
 # Klinika Dentare Medident — robots.txt
+# One rule set for every crawler, including search engines and AI assistants.
+# Staff tools (/plan, /pergjigje, /portal, /academy/portal) carry their own noindex tags.
 
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# Allow all major search engines explicitly
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: facebot
-Allow: /
-
-# AI crawlers — allow full access
+# AI crawlers and AI search — explicitly welcome (same rules as above)
 User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
 User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Googlebot
+User-agent: DuckDuckBot
+User-agent: YandexBot
 User-agent: cohere-ai
+User-agent: meta-externalagent
+User-agent: facebookexternalhit
 Allow: /
+Disallow: /api/
 
-User-agent: Omgilibot
-Allow: /
-
-User-agent: FacebookBot
-Allow: /
-
-# Sitemaps
 Sitemap: https://medident-ks.com/sitemap.xml
 
-# AI context file
-# llms.txt: https://medident-ks.com/llms.txt
-# llms-full.txt: https://medident-ks.com/llms-full.txt
+# AI context files
+# https://medident-ks.com/llms.txt
+# https://medident-ks.com/llms-full.txt
