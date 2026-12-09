@@ -336,3 +336,8 @@
 .mdl .lhvid video{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .mdl .lhvid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 45%,rgba(255,255,255,.55) 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 22%)}
 @media (prefers-reduced-motion:reduce){.mdl .lhvid video{display:none}.mdl .lhvid{background:url(/photos/clinic-hero.jpg) center 30%/cover}}
+.mdl .lh{min-height:calc(100vh - 78px);min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+.mdl .lhvid::after{background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.3) 100%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 18%)}
+@media (max-width:900px){.mdl .lhvid::after{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.7) 70%,#fff)}}
+.mdl .lh .lhtop{flex-direction:column;gap:26px;max-width:720px}
+.mdl .lh .lside{max-width:520px}
