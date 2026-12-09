@@ -341,3 +341,5 @@
 @media (max-width:900px){.mdl .lhvid::after{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.7) 70%,#fff)}}
 .mdl .lh .lhtop{flex-direction:column;gap:26px;max-width:720px}
 .mdl .lh .lside{max-width:520px}
+.mdl .lh .since{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);font-weight:600}
+.mdl .lh h1 .sq{display:block;margin-top:18px;font-size:.42em;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#2a3566}
