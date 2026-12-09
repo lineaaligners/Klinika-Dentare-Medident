@@ -352,3 +352,5 @@
 .mdl .lh .since{color:#fff;opacity:.85;display:inline-flex;align-items:center;gap:12px}
 .mdl .lh .since::before{content:"";width:36px;height:1px;background:currentColor}
 .mdl .langs.reg{margin-top:10px}
+.mdl .apt{margin:48px 0 0}.mdl .apt img{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px;display:block}.mdl .apt figcaption{font-size:13px;color:#c7d3ff;margin-top:8px}
+@media (max-width:900px){.mdl .apt img{aspect-ratio:3/2}}
