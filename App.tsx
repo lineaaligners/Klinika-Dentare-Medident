@@ -153,7 +153,8 @@ const App: React.FC = () => {
       tourism: 'Dental Tourism Kosovo — Medident, Pejë',
       portal: 'Medident Academy — Doctor Portal',
       verify: 'Verify a certificate — Medident Academy',
-      de: 'Zahnbehandlung in Kosovo — Medident Peja | bis zu 70% günstiger',
+      de: 'Zahnbehandlung im Kosovo — Medident Peja | Implantat ab 450 €',
+      mne: 'Zubar za pacijente iz Crne Gore — Medident Peć',
     };
     document.title = titles[currentView];
   }, [currentView]);
@@ -192,34 +193,44 @@ const App: React.FC = () => {
     }
   };
 
-  // Simple display toggle — clean and reliable across all browsers
+  // Simple display toggle — clean and reliable across all browsers.
+  // Blog / Academy / Tourism mount on first visit and then stay mounted (state is kept),
+  // so the homepage DOM no longer carries their hidden <h1> headings (SEO: one visible H1).
+  const [mounted, setMounted] = useState<Set<View>>(() => new Set([getInitialView()]));
+  useEffect(() => {
+    setMounted(prev => (prev.has(currentView) ? prev : new Set(prev).add(currentView)));
+  }, [currentView]);
   const vis = (view: View): React.CSSProperties =>
     currentView === view ? {} : { display: 'none' };
 
   return (
     <>
       {/* Blog */}
-      <div style={vis('blog')}>
-        <BlogPage
-          onBack={() => navigateTo('home')}
-          lang={lang}
-          initialPostId={initialPostId}
-          onNavigatePost={(id) => navigateTo('blog', id)}
-        />
-      </div>
+      {(currentView === 'blog' || mounted.has('blog')) && (
+        <div style={vis('blog')}>
+          <BlogPage
+            onBack={() => navigateTo('home')}
+            lang={lang}
+            initialPostId={initialPostId}
+            onNavigatePost={(id) => navigateTo('blog', id)}
+          />
+        </div>
+      )}
 
       {/* Academy */}
-      <div style={vis('academy')}>
-        <AcademyPage
-          onBack={() => navigateTo('home')}
-          lang={lang}
-          onOpenMaterials={() => setIsMaterialsOpen(true)}
-          initialCourseId={initialCourseId}
-          onNavigateCourse={(id) => navigateTo('academy', id)}
-          onOpenPortal={() => navigateTo('portal')}
-          active={currentView === 'academy'}
-        />
-      </div>
+      {(currentView === 'academy' || mounted.has('academy')) && (
+        <div style={vis('academy')}>
+          <AcademyPage
+            onBack={() => navigateTo('home')}
+            lang={lang}
+            onOpenMaterials={() => setIsMaterialsOpen(true)}
+            initialCourseId={initialCourseId}
+            onNavigateCourse={(id) => navigateTo('academy', id)}
+            onOpenPortal={() => navigateTo('portal')}
+            active={currentView === 'academy'}
+          />
+        </div>
+      )}
 
       {/* Doctor Portal — lazy-loaded standalone private area */}
       {currentView === 'portal' && (
@@ -236,14 +247,16 @@ const App: React.FC = () => {
       )}
 
       {/* Tourism */}
-      <div style={vis('tourism')}>
-        <TourismPage
-          onBack={() => navigateTo('home')}
-          lang={lang}
-          onOpenGuide={() => setIsGuideOpen(true)}
-          onOpenMaterials={() => setIsMaterialsOpen(true)}
-        />
-      </div>
+      {(currentView === 'tourism' || mounted.has('tourism')) && (
+        <div style={vis('tourism')}>
+          <TourismPage
+            onBack={() => navigateTo('home')}
+            lang={lang}
+            onOpenGuide={() => setIsGuideOpen(true)}
+            onOpenMaterials={() => setIsMaterialsOpen(true)}
+          />
+        </div>
+      )}
 
       {/* German dental tourism page */}
       {currentView === 'de' && (

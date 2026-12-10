@@ -72,6 +72,16 @@
       "source": "/implants",
       "destination": "/dental-implants-kosovo.html",
       "permanent": true
+    },
+    {
+      "source": "/crna-gora.html",
+      "destination": "/zubni-implantati-kosovo-crna-gora.html",
+      "permanent": true
+    },
+    {
+      "source": "/crna-gora",
+      "destination": "/zubni-implantati-kosovo-crna-gora.html",
+      "permanent": true
     }
   ],
   "headers": [

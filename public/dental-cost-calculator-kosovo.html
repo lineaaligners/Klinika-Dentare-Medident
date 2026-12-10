@@ -15,7 +15,7 @@
 var L=document.documentElement.lang.slice(0,2);
 var CMP={de:{DE:{n:'Deutschland',cur:'€',r:1,imp:[2000,3500],cr:[800,1500],ven:[700,1300],g:[500,1500]},AT:{n:'Österreich',cur:'€',r:1,imp:[2000,3500],cr:[800,1300],ven:[700,1200],g:[500,1500]},CH:{n:'Schweiz',cur:'CHF',r:0.95,imp:[3500,6000],cr:[1200,2000],ven:[1000,1800],g:[800,2000]}},
  en:{UK:{n:'the UK',cur:'£',r:0.86,imp:[2000,3000],cr:[500,1000],ven:[500,1000],g:[500,1200]},IE:{n:'Ireland',cur:'€',r:1,imp:[2500,4000],cr:[700,1200],ven:[600,1100],g:[500,1500]},SE:{n:'Sweden',cur:'kr',r:11.5,imp:[25000,40000],cr:[7000,12000],ven:[6000,10000],g:[5000,15000]}}}[L];
-var PR={imp:620,cr:150,ven:250,g:200};
+var PR={imp:620,cr:150,ven:250,g:100};
 var $=function(id){return document.getElementById(id)};
 var fmt=function(n,c){var s=Math.round(n).toLocaleString(L==='de'?'de-DE':'en-GB');return c==='€'?(L==='de'?s+' €':'€'+s):c==='CHF'?s+' CHF':c==='kr'?s+' kr':'£'+s};
 var sel=$('cc');Object.keys(CMP).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=CMP[k].n;sel.appendChild(o)});

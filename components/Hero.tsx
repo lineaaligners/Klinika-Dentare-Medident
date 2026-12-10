@@ -56,7 +56,8 @@ const Hero: React.FC<HeroProps> = ({ onWatchStory, onServicesClick, onJourneyCli
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: 'center 30%' }}
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src="/videos/hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/videos/hero-1280.mp4" type="video/mp4" />
           {/* Fallback: Ken Burns still */}
           <img
             src="/photos/clinic-hero.jpg"

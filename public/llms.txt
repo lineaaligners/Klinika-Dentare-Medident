@@ -92,6 +92,12 @@ Hubs and treatment pages for the region:
 - https://medident-ks.com/zubni-implantati-kosovo-crna-gora.html (Montenegrin, Montenegro hub)
 - https://medident-ks.com/dentalni-turizam-kosovo.html (Bosnian, dental tourism in Peć)
 - https://medident-ks.com/zubni-implanti-cena.html (Serbian Latin: implant prices)
+- https://medident-ks.com/all-on-4-cijena-crna-gora.html (Montenegrin: All-on-4, price in written 3D plan)
+- https://medident-ks.com/cirkonijumske-krunice-cijena.html (Montenegrin: zirconia crowns 150 €, on implant 170 €)
+- https://medident-ks.com/zubne-fasete-cijena.html (Montenegrin: ceramic veneers / "folije" 250 € per tooth)
+- https://medident-ks.com/dentalna-protetika-crna-gora.html (Montenegrin: crowns, bridges, implant prosthetics)
+- https://medident-ks.com/rehabilitacija-osmijeha.html (Montenegrin: full smile rehabilitation)
+- https://medident-ks.com/vodic-za-pacijente.html (Bosnian: patient guide – costs, travel, CBCT, plan, implant procedure, follow-up)
 - https://medident-ks.com/all-on-4-fiksna-proteza.html (Serbian Latin: All-on-4 / fixed denture on implants)
 - https://medident-ks.com/cirkonijum-krunice-cena.html (Serbian Latin: zirconia crowns)
 - https://medident-ks.com/fasete-cena.html (Serbian Latin: veneers, "folije za zube")
@@ -108,7 +114,6 @@ https://medident-ks.com/dental-tourism.html — Dental tourism Kosovo
 https://medident-ks.com/rozaje.html — For patients from Rožaje, Montenegro (Bosnian)
 https://medident-ks.com/plav-gucia.html — For patients from Plav/Gucia, Montenegro (Albanian)
 https://medident-ks.com/plav-gusinje.html — For patients from Plav/Gusinje, Montenegro (Bosnian)
-https://medident-ks.com/crna-gora.html — For patients from Montenegro generally (Bosnian)
 https://medident-ks.com/zahnarzt-peja.html — For German-speaking diaspora patients (German)
 
 ## Google verification
