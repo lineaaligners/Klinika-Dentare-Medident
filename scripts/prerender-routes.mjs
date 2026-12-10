@@ -94,7 +94,7 @@ async function main() {
   write('tourism', page({
     url: tourismUrl,
     title: tourismTitle,
-    desc: 'Trajtim dentar në Pejë për pacientë nga diaspora dhe jashtë: konsultë falas me CBCT 3D, plan me çmim, implant i plotë me kurorë zirkoni 600 €.',
+    desc: 'Trajtim dentar në Pejë për pacientë nga diaspora dhe jashtë: konsultë falas, plan 3D me çmim, implant i plotë me kurorë zirkoni 600 €.',
     ld: [
       { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${tourismUrl}#webpage`, url: tourismUrl, name: tourismTitle, inLanguage: 'sq', about: { '@id': `${SITE}/#dentist` }, isPartOf: { '@type': 'WebSite', url: SITE } },
       crumbs([['Medident', `${SITE}/`], ['Turizmi dental', tourismUrl]]),

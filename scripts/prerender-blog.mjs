@@ -14,6 +14,10 @@ const tmp = path.join(dist, '.prerender-constants.mjs');
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (u) => (/^https?:\/\//.test(u) ? u : SITE + (u.startsWith('/') ? u : '/' + u));
+const HOME_LD = types => new RegExp(`\\s*<script type="application\\/ld\\+json">(?:(?!<\\/script>)[\\s\\S])*?"@type":\\s*"(?:${types})"[\\s\\S]*?<\\/script>`, 'g');
+const HOME_LD_INDEX = HOME_LD('BreadcrumbList|EducationalOrganization');
+const HOME_LD_POST = HOME_LD('BreadcrumbList|EducationalOrganization|Blog');
+const crumbs = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 const pick = (rec, lang) => (rec && (rec[lang] || rec.en)) || '';
 
@@ -53,7 +57,9 @@ async function main() {
     setMeta(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${image}" />`);
     // Drop homepage-only tags that would be wrong on an article.
     h = h.replace(/\s*<meta property="og:(image:width|image:height|image:alt|video[^"]*)"[^>]*>/g, '');
-    if (ld) h = h.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
+    // The homepage breadcrumb and academy schema describe other pages; posts also drop the Blog block.
+    h = h.replace(type === 'website' ? HOME_LD_INDEX : HOME_LD_POST, '');
+    for (const block of [].concat(ld || [])) h = h.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(block)}</script>\n  </head>`);
     h = h.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script|<\/body>)/, `<div id="root">${body}</div>\n    `);
     return h;
   };
@@ -82,7 +88,7 @@ async function main() {
     );
     const out = path.join(dist, 'blog', post.id);
     fs.mkdirSync(out, { recursive: true });
-    fs.writeFileSync(path.join(out, 'index.html'), page({ url, title: (titleSq.length > 50 ? clip(titleSq, 60) : `${titleSq} | Medident`), desc: descSq, image, ld, body }));
+    fs.writeFileSync(path.join(out, 'index.html'), page({ url, title: (titleSq.length > 50 ? clip(titleSq, 60) : `${titleSq} | Medident`), desc: descSq, image, ld: [ld, crumbs([['Medident', `${SITE}/`], ['Blog', `${SITE}/blog`], [titleSq, url]])], body }));
     count++;
   }
 
@@ -90,7 +96,8 @@ async function main() {
   fs.mkdirSync(path.join(dist, 'blog'), { recursive: true });
   fs.writeFileSync(path.join(dist, 'blog', 'index.html'), page({
     url: `${SITE}/blog`, title: 'Blogu i Medident — histori nga klinika në Pejë', type: 'website',
-    desc: 'Artikuj nga Dr. Lendita Islami Nallbani, Dr. Faton Loci dhe ekipi i Klinikës Dentare Medident në Pejë: implante, plan 3D, alignerë dhe 25 vite histori.',
+    ld: crumbs([['Medident', `${SITE}/`], ['Blog', `${SITE}/blog`]]),
+    desc: 'Artikuj nga Dr. Lendita Islami Nallbani, Dr. Faton Loci dhe ekipi i Klinikës Dentare Medident në Pejë: implante, plan 3D, alignerë dhe historia e klinikës që nga viti 1999.',
     image: abs(BLOG_POSTS[0]?.image || '/photos/clinic-hero.jpg'),
     body: wrap(`<h1>Blogu i Medident</h1><ul>${list}</ul>`),
   }));

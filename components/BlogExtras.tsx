@@ -123,7 +123,7 @@ const TimelineInner: React.FC<{ extra: BlogExtra; lang: string }> = ({ extra, la
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   return (
-    <div className="not-prose my-16">
+    <div className="not-prose my-16 overflow-x-clip">
       <p className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-600 mb-8">{lang === 'en' ? 'Timeline' : 'Rrugëtimi'}</p>
       <div ref={ref} className="relative pl-10">
         <div className="absolute left-3 top-0 bottom-0 w-[3px] bg-slate-200 rounded" />
