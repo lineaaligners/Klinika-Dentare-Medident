@@ -20,6 +20,8 @@
       if(nav){var bt=d.createElement('button');bt.className='mdburger';bt.setAttribute('aria-label','Menu');bt.innerHTML='<i></i><i></i><i></i>';
         bt.onclick=function(){top.classList.toggle('open')};top.insertBefore(bt,a);}
     }
+    /* menu button laid out at build time (scripts/prerender-theme.mjs) still needs its handler */
+    var pb=top&&top.querySelector('.mdburger');if(pb&&!pb.onclick)pb.onclick=function(){top.classList.toggle('open')};
     var hero=d.querySelector('header .hero');
     if(hero&&!hero.querySelector('.mdhl')){
       var h1=hero.querySelector('h1'),k=hero.querySelector('.k');
