@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-facts.mjs && vite build && node scripts/prerender-blog.mjs && node scripts/prerender-routes.mjs && node scripts/prerender-home.mjs && node scripts/prerender-theme.mjs",
+    "build": "node scripts/check-facts.mjs && vite build && node scripts/prerender-blog.mjs && node scripts/prerender-routes.mjs && node scripts/prerender-home.mjs && node scripts/prerender-theme.mjs && node scripts/responsive-tables.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
