@@ -164,7 +164,7 @@ const AcademyPage: React.FC<AcademyPageProps> = ({ onBack, onOpenMaterials, lang
                 </div>
                 {/* Stats pill */}
                 <div className="absolute -top-6 -right-4 bg-white shadow-xl rounded-2xl px-5 py-4 border border-slate-100 hidden md:block">
-                  <p className="text-2xl font-display font-black text-blue-600">27</p>
+                  <p className="text-2xl font-display font-black text-blue-600">30</p>
                   <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">{lang === 'en' ? 'Years of practice' : 'Vite praktikë'}</p>
                 </div>
               </motion.div>
@@ -421,7 +421,7 @@ const AcademyPage: React.FC<AcademyPageProps> = ({ onBack, onOpenMaterials, lang
               { num: '90%', label: lang === 'en' ? 'Hands-on time' : 'Kohë praktike' },
               { num: '2004', label: lang === 'en' ? 'First implant in Kosovo by a woman' : 'Implanti i parë në Kosovë nga një grua' },
               { num: '4,000+', label: lang === 'en' ? 'Implants placed' : 'Implante të vendosura' },
-              { num: 'ISO', label: lang === 'en' ? 'Certified clinic' : 'Klinikë e çertifikuar' },
+              { num: '1999', label: lang === 'en' ? 'Clinic founded' : 'Klinika e themeluar' },
             ].map((stat, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                 className="bg-slate-50 border border-slate-100 rounded-3xl p-6 md:p-8 text-center">

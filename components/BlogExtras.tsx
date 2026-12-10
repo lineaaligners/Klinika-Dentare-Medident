@@ -12,7 +12,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   b1: {
     stats: [
       { from: 0, to: 4000, suffix: { en: '+', sq: '+' }, label: { en: 'implants placed', sq: 'implante të vendosura' } },
-      { from: 0, to: 27, suffix: { en: '', sq: '' }, label: { en: 'years in oral surgery', sq: 'vite në kirurgji orale' } },
+      { from: 0, to: 30, suffix: { en: '', sq: '' }, label: { en: 'years in oral surgery', sq: 'vite në kirurgji orale' } },
       { from: 0, to: 45, suffix: { en: ' min', sq: ' min' }, label: { en: 'often under, for one guided implant', sq: 'shpesh nën këtë, për një implant me guidë' } },
     ],
     quote: { en: 'Technology does not replace experience — it amplifies it.', sq: 'Teknologjia nuk e zëvendëson përvojën — e përforcon atë.' },

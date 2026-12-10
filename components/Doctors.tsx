@@ -48,7 +48,7 @@ const Doctors: React.FC<DoctorsProps> = ({ lang }) => {
           <p className="text-slate-500 text-xl font-medium max-w-2xl leading-relaxed">
             {lang === 'en' 
               ? 'Our team has grown from one doctor and one manager in 1999 to a full clinic — surgeons, dentists, and the people who make it all work.'
-              : 'Ekipi ynë multidisiplinar përbëhet nga specialistë të certifikuar ndërkombëtarisht me përvojë të gjerë kërkimore dhe kirurgjikale.'}
+              : 'Ekipi ynë u rrit nga një doktoreshë dhe një menaxhere në vitin 1999 në një klinikë të plotë: kirurgë, stomatologë dhe njerëzit që e mbajnë gjithçka në punë.'}
           </p>
         </div>
 

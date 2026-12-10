@@ -30,7 +30,7 @@ const PACKAGES = [
     name: 'Implantat-Paket',
     subtitle: 'Vollständige Lösung',
     price: 'ab €640',
-    items: ['3D CBCT-Scan', 'Implantat (Hiossen/MegaGen)', 'Zirkon-Krone', 'Transferservice vom Flughafen', 'Follow-up per WhatsApp'],
+    items: ['3D CBCT-Scan', 'Implantat (Hiossen/MegaGen)', 'Zirkon-Krone', 'Flughafentransfer in manchen Fällen', 'Follow-up per WhatsApp'],
     color: 'bg-slate-900 border-slate-900',
     badge: 'Beliebt',
     dark: true,
@@ -39,7 +39,7 @@ const PACKAGES = [
     name: 'Veneer-Paket',
     subtitle: 'Hollywood-Lächeln',
     price: 'ab €1.500',
-    items: ['6 Veneers (e.max Ivoclar)', 'Provisorische Veneers', '3D-Smile-Simulation vorab', 'Transferservice', 'Follow-up per WhatsApp'],
+    items: ['6 Veneers (e.max Ivoclar)', 'Provisorische Veneers', '3D-Smile-Simulation vorab', 'Hilfe bei Anreise und Unterkunft', 'Follow-up per WhatsApp'],
     color: 'bg-slate-50 border-slate-200',
     badge: '',
   },
@@ -48,14 +48,14 @@ const PACKAGES = [
 const STEPS = [
   { icon: <MessageSquare size={22} className="text-blue-600" />, n: '1', title: 'Scan senden', desc: 'Schicken Sie uns ein OPG-Röntgenbild per WhatsApp oder E-Mail. Dr. Lendita bewertet jeden Fall persönlich.' },
   { icon: <Phone size={22} className="text-blue-600" />, n: '2', title: 'Wir rufen Sie an', desc: 'Eine echte Person — kein Callcenter — kontaktiert Sie mit einem individuellen Behandlungsplan und Kostenvoranschlag.' },
-  { icon: <Plane size={22} className="text-blue-600" />, n: '3', title: 'Anreise & Behandlung', desc: 'Wir holen Sie vom Flughafen Prishtina ab. Behandlung, Erholung und ein paar Tage in einer der schönsten Regionen des Balkans.' },
+  { icon: <Plane size={22} className="text-blue-600" />, n: '3', title: 'Anreise & Behandlung', desc: 'Flug nach Prishtina (Transfer in manchen Fällen). Behandlung, Erholung und ein paar Tage in einer der schönsten Regionen des Balkans.' },
 ];
 
 const JOURNEY = [
-  { day: 'Tag 1', title: 'Ankunft & Untersuchung', desc: 'Wir holen Sie am Flughafen ab. Klinische Untersuchung und 3D-CBCT-Scan am selben Tag.' },
+  { day: 'Tag 1', title: 'Ankunft & Untersuchung', desc: 'Ankunft in Peja. Klinische Untersuchung und 3D-CBCT-Scan am selben Tag.' },
   { day: 'Tag 2', title: 'Ihre Behandlung', desc: 'Operation oder prothetische Behandlung — persönlich von Dr. Lendita, geführt durch Ihren digitalen 3D-Plan.' },
   { day: 'Tag 3–5', title: 'Erholung in Peja', desc: 'Erholen Sie sich in der Rugova-Region. Tägliche Kontrolle durch das Klinikteam. Frische Bergluft, ruhige Umgebung.' },
-  { day: 'Tag 6–7', title: 'Abschluss & Heimreise', desc: 'Provisorische oder finale Restaurierungen — je nach Behandlung. Transferservice zurück zum Flughafen.' },
+  { day: 'Tag 6–7', title: 'Abschluss & Heimreise', desc: 'Provisorische oder finale Restaurierungen — je nach Behandlung. Heimreise.' },
 ];
 
 const FAQS = [
@@ -73,7 +73,7 @@ const FAQS = [
   },
   {
     q: 'Gibt es Direktflüge von Deutschland und der Schweiz nach Prishtina?',
-    a: 'Ja. Eurowings fliegt direkt von Düsseldorf, München und anderen deutschen Städten nach Prishtina. WizzAir verbindet mehrere deutsche Flughäfen. Aus der Schweiz fliegt Albawings direkt ab Zürich. Flugzeit: ca. 2 Stunden. Vom Flughafen nach Peja sind es weitere 45 Minuten — wir holen Sie ab.',
+    a: 'Ja. Eurowings fliegt direkt von Düsseldorf, München und anderen deutschen Städten nach Prishtina. WizzAir verbindet mehrere deutsche Flughäfen. Aus der Schweiz fliegt Albawings direkt ab Zürich. Flugzeit: ca. 2 Stunden. Vom Flughafen nach Peja sind es rund 1 Stunde 15 Minuten mit dem Auto; in manchen Fällen organisieren wir den Transfer.',
   },
   {
     q: 'Übernimmt meine deutsche oder schweizerische Krankenversicherung die Kosten?',
@@ -172,7 +172,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             </h1>
             <p className="text-slate-500 text-xl font-medium leading-relaxed max-w-2xl mb-10">
               Implantate, Kronen, Veneers und Full-Mouth-Rehabilitation —
-              in einer ISO-9001-zertifizierten Klinik, persönlich betreut von Dr. Lendita,
+              in einer Familienklinik, persönlich betreut von Dr. Lendita,
               seit 1999 in Peja, Kosovo.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -196,7 +196,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           {/* ── TRUST BAR ────────────────────────────────── */}
           <div className="mb-20 md:mb-32 grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: <ShieldCheck size={20} className="text-blue-600" />, label: 'ISO 9001', sub: 'Zertifiziert' },
+              { icon: <ShieldCheck size={20} className="text-blue-600" />, label: 'Implantatpass', sub: 'Für jedes Implantat' },
               { icon: <Award size={20} className="text-blue-600" />, label: 'Seit 1999', sub: 'Familienklinik' },
               { icon: <Euro size={20} className="text-blue-600" />, label: 'Bis 70 %', sub: 'Ersparnis' },
               { icon: <Heart size={20} className="text-blue-600" />, label: 'Dr. Lendita', sub: 'Persönliche Betreuung' },
@@ -438,7 +438,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                   </div>
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-500">
                     <span className="flex items-center gap-1.5"><Clock size={11} /> Flugzeit ca. 2 Stunden</span>
-                    <span className="flex items-center gap-1.5"><Car size={11} /> Transfer Prishtina → Peja: 45 min (inklusive)</span>
+                    <span className="flex items-center gap-1.5"><Car size={11} /> Transfer Prishtina → Peja: ca. 1 h 15 min (auf Anfrage)</span>
                   </div>
                 </div>
               </div>
@@ -467,7 +467,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { label: 'ISO 9001', sub: 'Zertifiziert' },
+                    { label: 'Implantatpass', sub: 'Für jedes Implantat' },
                     { label: 'Seit 1999', sub: 'Familienklinik' },
                     { label: '3D CBCT', sub: 'Digitale Planung' },
                     { label: 'Hiossen · MegaGen', sub: 'CE-zertifiziert' },
@@ -489,7 +489,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     </div>
                     <div>
                       <h4 className="font-black text-slate-900 mb-1">Hotel Dukagjini</h4>
-                      <p className="text-sm text-slate-500 font-medium">Unser Partnerhotel im Zentrum von Peja — zu Fuß zur Klinik, ideale Erholung.</p>
+                      <p className="text-sm text-slate-500 font-medium">Unabhängiges Hotel im Zentrum von Peja, rund 500 m von der Klinik. Sie buchen direkt beim Hotel; wir helfen gern bei der Suche nach einer Unterkunft.</p>
                     </div>
                   </div>
                 </div>
@@ -510,8 +510,8 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                       <Car size={18} />
                     </div>
                     <div>
-                      <h4 className="font-black mb-1">Transferservice inklusive</h4>
-                      <p className="text-sm opacity-80 font-medium">Wir holen Sie am Flughafen Prishtina ab und bringen Sie am Ende zurück — kostenlos im Implantat- und Veneer-Paket.</p>
+                      <h4 className="font-black mb-1">Transfer auf Anfrage</h4>
+                      <p className="text-sm opacity-80 font-medium">In manchen Fällen organisieren wir den Transfer vom und zum Flughafen Prishtina. Fragen Sie uns bei der Planung.</p>
                     </div>
                   </div>
                 </div>
@@ -598,7 +598,7 @@ const ZahnbehandlungPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       <footer className="py-12 border-t border-slate-100 text-center relative z-10">
         <p className="text-slate-400 text-[8px] font-black uppercase tracking-[0.4em]">
-          © 2025 KLINIKA DENTARE MEDIDENT · PEJË, KOSOVË · ISO 9001
+          © 2026 KLINIKA DENTARE MEDIDENT · PEJË, KOSOVË
         </p>
       </footer>
     </div>

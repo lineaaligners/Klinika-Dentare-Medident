@@ -186,7 +186,7 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             </h1>
             <p className="text-slate-500 text-xl font-medium leading-relaxed max-w-2xl mb-10">
               Implanti, krunice, veneeri i potpuna sanacija usta —
-              u ISO-9001-certificiranoj klinici, pod ličnim nadzorom Dr. Lendite,
+              u porodičnoj klinici, pod ličnim nadzorom Dr. Lendite,
               od 1999. u Peji, Kosovo.
               Cijene konkurentnije od Podgorice.
             </p>
@@ -211,7 +211,7 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           {/* ── TRUST BAR ──────────────────────────────── */}
           <div className="mb-20 md:mb-32 grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: <ShieldCheck size={20} className="text-blue-600" />, label: 'ISO 9001', sub: 'Certificirani' },
+              { icon: <ShieldCheck size={20} className="text-blue-600" />, label: 'Pasoš implantata', sub: 'Za svaki implantat' },
               { icon: <Award size={20} className="text-blue-600" />, label: 'Od 1999.', sub: 'Porodična klinika' },
               { icon: <TrendingDown size={20} className="text-blue-600" />, label: 'Niže od PG', sub: 'Isti kvalitet' },
               { icon: <Heart size={20} className="text-blue-600" />, label: 'Dr. Lendita', sub: 'Lična njega' },
@@ -464,10 +464,10 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { label: 'ISO 9001', sub: 'Certificirani' },
+                    { label: 'Pasoš implantata', sub: 'Za svaki implantat' },
                     { label: 'Od 1999.', sub: 'Porodična klinika' },
                     { label: '3D CBCT', sub: 'Digitalno planiranje' },
-                    { label: 'Hiossen B· MegaGen', sub: 'CE-certificrani' },
+                    { label: 'Hiossen B· MegaGen', sub: 'CE-certificirani' },
                   ].map((b, i) => (
                     <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-3">
                       <p className="text-xs font-black text-white">{b.label}</p>
@@ -496,8 +496,8 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                       <Award size={18} className="text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-black text-slate-900 mb-1">Hotel Dukagjini — partnerski hotel</h4>
-                      <p className="text-sm text-slate-500 font-medium">U centru Peće, 5 minuta pješice do klinike. Udoban i povoljan smještaj tokom tretmana.</p>
+                      <h4 className="font-black text-slate-900 mb-1">Hotel Dukagjini — samostalan hotel u centru</h4>
+                      <p className="text-sm text-slate-500 font-medium">U centru Peći, oko 500 m od klinike. Rezervišete direktno kod hotela; rado vam pomažemo da nađete smještaj.</p>
                     </div>
                   </div>
                 </div>
@@ -565,7 +565,7 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 className="bg-slate-900 border border-slate-900 rounded-3xl p-8 flex flex-col relative"
               >
                 <span className="absolute -top-3 left-8 text-[9px] font-black uppercase tracking-widest bg-blue-600 text-white px-3 py-1 rounded-full">
-                  Partner klinika
+                  Samostalan hotel
                 </span>
                 <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-5">
                   <span className="text-2xl">🏨</span>
@@ -573,8 +573,8 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-2">Hotel</p>
                 <h3 className="text-xl font-display font-black text-white tracking-tight mb-3">Hotel Dukagjini</h3>
                 <p className="text-sm text-slate-400 font-medium leading-relaxed flex-1 mb-6">
-                  Partnerski hotel klinike u samom centru Peće. 5 minuta pješice do Medidenta.
-                  Udoban smještaj, uključen doručak.
+                  Hotel u samom centru Peći, oko 500 m od Medidenta. Nije dio paketa klinike:
+                  rezervišete direktno kod hotela.
                 </p>
                 <a
                   href="https://www.booking.com/hotel/xk/dukagjini.html"
@@ -796,7 +796,7 @@ const RozajePage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       <footer className="py-12 border-t border-slate-100 text-center relative z-10">
         <p className="text-slate-400 text-[8px] font-black uppercase tracking-[0.4em]">
-          © 2025 KLINIKA DENTARE MEDIDENT · PEJË, KOSOVË · ISO 9001
+          © 2026 KLINIKA DENTARE MEDIDENT · PEJË, KOSOVË
         </p>
       </footer>
     </div>

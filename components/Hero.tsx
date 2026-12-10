@@ -190,7 +190,7 @@ const Hero: React.FC<HeroProps> = ({ onWatchStory, onServicesClick, onJourneyCli
           {[
             { num: <Counter to={13000} suffix="+" />, label: lang === 'en' ? 'Patients' : 'Pacientë' },
             { num: <Counter to={4000} suffix="+" />, label: lang === 'en' ? 'Implants' : 'Implante' },
-            { num: <span>27</span>, label: lang === 'en' ? 'Years' : 'Vite' },
+            { num: <span>27</span>, label: lang === 'en' ? 'Years in Pejë' : 'Vite në Pejë' },
           ].map((stat, i) => (
             <div key={i} className="bg-white/8 backdrop-blur-md border border-white/10 rounded-2xl px-5 py-4 text-right">
               <p className="text-2xl font-display font-black text-white leading-none">{stat.num}</p>

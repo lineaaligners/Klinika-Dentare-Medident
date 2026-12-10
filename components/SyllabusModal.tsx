@@ -72,7 +72,7 @@ const SyllabusModal: React.FC<SyllabusModalProps> = ({ course, onClose, lang, au
                   </div>
                   <div className="bg-blue-50 border border-blue-100 px-4 py-2 rounded-lg flex items-center space-x-2">
                     <Award size={14} className="text-blue-600" />
-                    <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">ISO 9001 Certified Track</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">Hands-on Clinical Track</span>
                   </div>
                 </div>
               </div>
@@ -182,7 +182,7 @@ const SyllabusModal: React.FC<SyllabusModalProps> = ({ course, onClose, lang, au
             {/* Footer Institutional Info */}
             <div className="text-center pt-24 pb-8 space-y-4">
               <p className="text-[8px] font-black text-slate-400 uppercase tracking-[0.4em]">
-                Medident Clinical Academy Registry • Peja, Kosovo • ISO 9001:2015 Approved
+                Medident Clinical Academy • Peja, Kosovo
               </p>
               <div className="flex justify-center space-x-8 opacity-20">
                 <div className="h-8 w-px bg-slate-900"></div>

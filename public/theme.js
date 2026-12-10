@@ -2,15 +2,15 @@
 (function(){
   var d=document,WA='https://wa.me/38349772307';
   var lang=(d.documentElement.lang||'sq').slice(0,2);
-  var T={sq:['Rezervo konsultim','Konsultimi është falas','Pacientë','Implante','Vjet përvojë','Kontakt'],
-         en:['Book consultation','Free consultation','Patients','Implants','Years','Contact'],
-         de:['Termin anfragen','Kostenlose Beratung','Patienten','Implantate','Jahre','Kontakt'],
-         bs:['Zakažite konsultaciju','Besplatna konsultacija','Pacijenata','Implantata','Godina','Kontakt'],
-         sr:['Zakažite konsultaciju','Besplatna konsultacija','Pacijenata','Implantata','Godina','Kontakt'],
-         hr:['Zakažite konzultaciju','Besplatna konzultacija','Pacijenata','Implantata','Godina','Kontakt'],
-         sv:['Boka konsultation','Gratis konsultation','Patienter','Implantat','År','Kontakt'],
-         it:['Prenota consulto','Consulto gratuito','Pazienti','Impianti','Anni','Contatti']}[lang]||null;
-  T=T||['Rezervo konsultim','Konsultimi është falas','Pacientë','Implante','Vjet përvojë','Kontakt'];
+  var T={sq:['Rezervo konsultim','Konsultimi është falas','Pacientë','Implante','Vite në Pejë','Kontakt'],
+         en:['Book consultation','Free consultation','Patients','Implants','Years in Pejë','Contact'],
+         de:['Termin anfragen','Kostenlose Beratung','Patienten','Implantate','Jahre in Peja','Kontakt'],
+         bs:['Zakažite konsultaciju','Besplatna konsultacija','Pacijenata','Implantata','Godina u Peći','Kontakt'],
+         sr:['Zakažite konsultaciju','Besplatna konsultacija','Pacijenata','Implantata','Godina u Peći','Kontakt'],
+         hr:['Zakažite konzultaciju','Besplatna konzultacija','Pacijenata','Implantata','Godina u Peći','Kontakt'],
+         sv:['Boka konsultation','Gratis konsultation','Patienter','Implantat','År i Peja','Kontakt'],
+         it:['Prenota consulto','Consulto gratuito','Pazienti','Impianti','Anni a Peja','Contatti']}[lang]||null;
+  T=T||['Rezervo konsultim','Konsultimi është falas','Pacientë','Implante','Vite në Pejë','Kontakt'];
   function run(){
     d.body.classList.add('md26');
     var top=d.querySelector('header .top');

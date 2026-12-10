@@ -95,7 +95,7 @@ const TourismSection: React.FC<TourismSectionProps> = ({ onOpenGuide, onServices
                   </p>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 border-t border-white/10 pt-6">
                     <div className="flex items-center text-slate-300 text-[8px] font-black uppercase tracking-widest">
-                      <Plane size={12} className="mr-2 text-blue-500" /> VIP PRN Pickup
+                      <Plane size={12} className="mr-2 text-blue-500" /> Airport transfer on request
                     </div>
                     <div className="flex items-center text-slate-300 text-[8px] font-black uppercase tracking-widest">
                       <MapPin size={12} className="mr-2 text-blue-500" /> Rugova Gorge

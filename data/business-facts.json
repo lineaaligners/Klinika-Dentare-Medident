@@ -1,0 +1,59 @@
+{
+  "_about": "Single source of truth for Medident business facts. Every page, schema block, llms.txt and component must agree with this file. scripts/check-facts.mjs runs before every build and fails the build when a page contradicts it. Change a fact here first, then on the pages.",
+  "_updated": "2026-12-10",
+  "name": "Klinika Dentare Medident",
+  "address": {
+    "street": "Rr. Bajram Kelmendi",
+    "postalCode": "30000",
+    "city": "Pejë",
+    "country": "XK"
+  },
+  "phone": "+383 49 272 803",
+  "whatsappInternational": {
+    "display": "+383 49 772 307",
+    "url": "https://wa.me/38349772307",
+    "note": "All international pages and patient buttons use this number; the clinic phone (tel:) stays +383 49 272 803."
+  },
+  "email": "info@medident-ks.com",
+  "openingHours": {
+    "mondayFriday": "09:00–18:00",
+    "saturday": "09:00–18:00",
+    "sunday": "closed",
+    "source": "Google Business Profile (authoritative), checked 2026-12-10"
+  },
+  "founded": 1999,
+  "patientsTreated": "13,000+",
+  "implantsPlaced": "4,000+",
+  "drLendita": {
+    "name": "Dr. Lendita Islami Nallbani",
+    "role": "Oral surgery specialist, founder",
+    "professionalExperienceYears": 30,
+    "firstWomanInKosovoToPlaceImplant": 2004
+  },
+  "pricesEUR": {
+    "implantWithAbutment": 450,
+    "zirconiaCrown": 150,
+    "zirconiaCrownOnImplant": 150,
+    "completeImplantTooth": 600,
+    "ceramicVeneer": 250,
+    "cbct3d": 40,
+    "consultation": 0,
+    "allOn4AllOn6": "individual written plan after consultation (no fixed price)"
+  },
+  "internationalPatients": {
+    "airportTransfer": "arranged in some cases, on request (not free for everyone)",
+    "accommodation": "help finding accommodation; patient apartment about 100 m from the clinic in some cases",
+    "partnerHotel": null
+  },
+  "certifications": [],
+  "doNotPublish": [
+    "620 € or 700 € for the complete implant tooth",
+    "170 € for a crown on an implant",
+    "WhatsApp links to +383 49 272 803",
+    "Saturday 09:00–17:00",
+    "Dr. Lendita with 25 or 27 years of experience",
+    "ISO 9001 or any certification without a certificate",
+    "Hotel Dukagjini (or any hotel) as an official partner",
+    "Free airport transfer for every patient"
+  ]
+}

@@ -27,7 +27,7 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
   const toggleAddon = (a: string) => setSelectedAddons(p => p.includes(a) ? p.filter(x => x !== a) : [...p, a]);
 
   const timelinePhase1 = [
-    { day: lang === 'en' ? 'Day 1' : 'Dita 1', task: lang === 'en' ? 'Arrival & Meeting Your Doctor' : 'Mbërritja & Takimi me Mjekun', detail: lang === 'en' ? 'We pick you up from the airport. Clinical exam and 3D CBCT scan the same day.' : 'Ju marrim nga aeroporti. Ekzaminim klinik dhe skanim 3D CBCT të njëjtën ditë.' },
+    { day: lang === 'en' ? 'Day 1' : 'Dita 1', task: lang === 'en' ? 'Arrival & Meeting Your Doctor' : 'Mbërritja & Takimi me Mjekun', detail: lang === 'en' ? 'Arrival in Peja (airport transfer in some cases). Clinical exam and 3D CBCT scan the same day.' : 'Mbërritja në Pejë (transfer nga aeroporti në disa raste). Ekzaminim klinik dhe skanim 3D CBCT të njëjtën ditë.' },
     { day: lang === 'en' ? 'Day 2' : 'Dita 2', task: lang === 'en' ? 'Your Surgery' : 'Kirurgjia Juaj', detail: lang === 'en' ? 'Performed personally by Dr. Lendita, guided by your 3D surgical plan.' : 'Kryer personalisht nga Dr. Lendita, e udhëhequr nga plani juaj kirurgjikal 3D.' },
     { day: lang === 'en' ? 'Day 3–5' : 'Dita 3–5', task: lang === 'en' ? 'Rest & Healing' : 'Pushim & Shërim', detail: lang === 'en' ? 'Recover in Pejë and Rugova. Daily check-ins with your doctor.' : 'Rikuperim në Pejë dhe Rugova. Kontroll ditor me mjekun tuaj.' },
     { day: lang === 'en' ? 'Day 6–7' : 'Dita 6–7', task: lang === 'en' ? 'Temporary Restorations' : 'Restaurime Temporare', detail: lang === 'en' ? 'Temporary aesthetic restorations fitted before you fly home.' : 'Restaurime estetike temporare para se të fluturoni.' },
@@ -90,7 +90,7 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
               {[
                 { icon: <Camera size={20} className="text-blue-600" />, num: '1', title: lang === 'en' ? 'Send your scan' : 'Dërgo skanimin', desc: lang === 'en' ? 'Upload your OPG or CBCT on WhatsApp or the form below. Dr. Lendita reviews every case personally.' : 'Ngarko panoramen ose CBCT në WhatsApp ose formularin. Dr. Lendita rishikon çdo rast personalisht.' },
                 { icon: <Phone size={20} className="text-blue-600" />, num: '2', title: lang === 'en' ? 'We call you' : 'Ne ju telefonojmë', desc: lang === 'en' ? 'A real person — not a call center — contacts you to go through the plan and answer every question.' : 'Një person i vërtetë — jo qendër thirrjesh — ju kontakton për të diskutuar planin dhe çdo pyetje.' },
-                { icon: <Heart size={20} className="text-blue-600" />, num: '3', title: lang === 'en' ? 'Come and get treated' : 'Ejani dhe trajtohuni', desc: lang === 'en' ? 'We pick you up from Prishtina airport. Surgery, recovery, and a few days in one of Kosovo\'s most beautiful places.' : 'Ju marrim nga aeroporti i Prishtinës. Kirurgji, rikuperim dhe disa ditë në një nga vendet më të bukura të Kosovës.' },
+                { icon: <Heart size={20} className="text-blue-600" />, num: '3', title: lang === 'en' ? 'Come and get treated' : 'Ejani dhe trajtohuni', desc: lang === 'en' ? 'Fly to Prishtina (airport transfer in some cases). Surgery, recovery, and a few days in one of Kosovo\'s most beautiful places.' : 'Fluturoni në Prishtinë (transfer nga aeroporti në disa raste). Kirurgji, rikuperim dhe disa ditë në një nga vendet më të bukura të Kosovës.' },
               ].map((s, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                   className="bg-white border border-slate-200 rounded-3xl p-8 hover:border-blue-300 hover:shadow-md transition-all">
@@ -168,7 +168,7 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
                               <div>
                                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3">{lang === 'en' ? 'Add-ons (optional)' : 'Shtesa (opsionale)'}</label>
                                 <div className="space-y-2">
-                                  {[lang === 'en' ? 'Airport pickup from Prishtina' : 'Marrje nga Aeroporti i Prishtinës', lang === 'en' ? 'Hotel Dukagjini accommodation' : 'Akomodim Hotel Dukagjini', lang === 'en' ? 'Rugova day trip' : 'Ekskursion në Rugova'].map(item => (
+                                  {[lang === 'en' ? 'Airport transfer in some cases' : 'Transfer nga aeroporti në disa raste', lang === 'en' ? 'Help with accommodation' : 'Ndihmë për akomodim', lang === 'en' ? 'Rugova day trip' : 'Ekskursion në Rugova'].map(item => (
                                     <label key={item} className="flex items-center gap-3 bg-white border border-slate-100 p-3 rounded-xl cursor-pointer hover:border-blue-300 transition-colors">
                                       <input type="checkbox" onChange={() => toggleAddon(item)} className="w-4 h-4 text-blue-600 rounded" />
                                       <span className="text-sm font-medium text-slate-700">{item}</span>
@@ -255,7 +255,7 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
                   <div className="space-y-3 pt-6 border-t border-white/10">
                     <div className="flex items-center gap-3">
                       <div className="w-7 h-7 bg-white/5 rounded-lg flex items-center justify-center"><ShieldCheck size={13} className="text-blue-500" /></div>
-                      <span className="text-[10px] font-black uppercase tracking-widest">{lang === 'en' ? 'ISO 9001 Certified' : 'ISO 9001 I Çertifikuar'}</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest">{lang === 'en' ? 'Implant passport' : 'Pasaportë implanti'}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="w-7 h-7 bg-white/5 rounded-lg flex items-center justify-center"><Compass size={13} className="text-blue-500" /></div>
@@ -381,9 +381,9 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
                 </h2>
                 <div className="space-y-4">
                   {[
-                    { icon: <Hotel size={16} />, title: lang === 'en' ? 'Hotel Dukagjini' : 'Hotel Dukagjini', desc: lang === 'en' ? 'Our partner hotel in central Pejë, walking distance from the clinic.' : 'Hoteli ynë partner në qendër të Pejës, afër klinikës.' },
+                    { icon: <Hotel size={16} />, title: lang === 'en' ? 'Hotel Dukagjini' : 'Hotel Dukagjini', desc: lang === 'en' ? 'Independent hotel in central Pejë, about 500 m from the clinic. Book directly with the hotel.' : 'Hotel i pavarur në qendër të Pejës, rreth 500 m nga klinika. Rezervoni drejtpërdrejt te hoteli.' },
                     { icon: <Wind size={16} />, title: lang === 'en' ? 'Mountain Air' : 'Ajër Malor', desc: lang === 'en' ? 'Fresh mountain air and calm surroundings — ideal for recovery.' : 'Ajër i pastër malor dhe ambient i qetë — ideal për rikuperim.' },
-                    { icon: <Car size={16} />, title: lang === 'en' ? 'Airport Transfer' : 'Transferim nga Aeroporti', desc: lang === 'en' ? 'We pick you up from Prishtina airport and drop you back.' : 'Ju marrim nga Prishtina dhe ju kthejmë.' },
+                    { icon: <Car size={16} />, title: lang === 'en' ? 'Airport Transfer' : 'Transferim nga Aeroporti', desc: lang === 'en' ? 'In some cases we arrange the transfer from and to Prishtina airport. Ask us when you book.' : 'Në disa raste e organizojmë transferin nga dhe në aeroportin e Prishtinës. Na pyetni kur rezervoni.' },
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
                       <div className="w-9 h-9 bg-white rounded-xl flex items-center justify-center text-blue-600 shadow-sm flex-shrink-0">{item.icon}</div>

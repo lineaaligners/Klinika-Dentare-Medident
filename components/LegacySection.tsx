@@ -15,10 +15,8 @@ const LegacySection: React.FC<LegacySectionProps> = ({ lang }) => {
       ? 'Medident Clinic serves as a primary reference for advanced dentistry in the region. Our history is defined by clinical precision.' 
       : 'Klinika Medident shërben si një referencë primare për stomatologjinë e avancuar në rajon. Historia jonë përcaktohet nga preciziteti klinik.',
     stat1: lang === 'en' ? 'Patients treated since 1999' : 'Pacientë të trajtuar që nga 1999',
-    stat2: lang === 'en' ? 'Years of practice' : 'Vite praktikë',
+    stat2: lang === 'en' ? 'Years in Pejë' : 'Vite në Pejë',
     stat3: lang === 'en' ? 'Staff members' : 'Anëtarë stafi',
-    quality: lang === 'en' ? 'Quality Standard' : 'Standardi i Cilësisë',
-    certified: lang === 'en' ? 'ISO 9001:2015 CERTIFIED' : 'I CERTIFIKUAR ME ISO 9001:2015'
   };
 
   return (

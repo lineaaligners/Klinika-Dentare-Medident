@@ -89,7 +89,7 @@ const PatientGuideModal: React.FC<PatientGuideModalProps> = ({ isOpen, onClose, 
                   <h2 className="text-3xl font-display font-black tracking-tight mb-8">{lang === 'en' ? 'Logistics & Transit' : 'Logjistika dhe Transiti'}</h2>
                   <div className="space-y-8">
                     <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100">
-                      <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-2">PRN Airport Greeting</h4>
+                      <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-2">Airport transfer (in some cases)</h4>
                       <p className="text-slate-600 text-sm font-medium leading-relaxed">
                         A Medident team member will meet you at the arrivals hall and drive you directly to Peja.
                       </p>
@@ -97,7 +97,7 @@ const PatientGuideModal: React.FC<PatientGuideModalProps> = ({ isOpen, onClose, 
                     <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100">
                       <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-2">Private Shuttle</h4>
                       <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                        60-minute transit in executive class vehicles. High-speed WiFi and refreshments provided throughout the journey.
+                        About 1 hour 15 minutes by car from Prishtina airport to Peja. In some cases we arrange the transfer; ask us on WhatsApp when you book.
                       </p>
                     </div>
                   </div>
@@ -116,17 +116,17 @@ const PatientGuideModal: React.FC<PatientGuideModalProps> = ({ isOpen, onClose, 
                 <h3 className="text-[10px] font-black uppercase tracking-widest text-blue-600 mb-6 flex items-center">
                   <Hotel size={14} className="mr-2" /> Protocol 02
                 </h3>
-                <h2 className="text-3xl font-display font-black tracking-tight mb-12">{lang === 'en' ? 'Institutional Accommodation' : 'Akomodimi Institucional'}</h2>
+                <h2 className="text-3xl font-display font-black tracking-tight mb-12">{lang === 'en' ? 'Accommodation options (independent, book directly)' : 'Mundësi akomodimi (të pavarura, rezervoni drejtpërdrejt)'}</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {[
                     {
                       name: 'Hotel Dukagjini',
-                      desc: 'Luxury landmark in Peja city center. Optimal for high-end recovery with premium spa facilities.',
+                      desc: 'Hotel with spa in Peja city centre, about 500 m from the clinic. Independent hotel: book directly.',
                       img: 'https://gwzvtrikxkudostserwe.supabase.co/storage/v1/object/public/medident1/images%20(4).jpg'
                     },
                     {
-                      name: 'Boutique Stay Karagaq',
-                      desc: 'Quiet, modern boutique environment located near the park. Ideal for serenity and post-op rest.',
+                      name: 'Hotel Camp Karagaq',
+                      desc: 'Quiet hotel next to Karagaç park, Peja. Independent hotel: book directly.',
                       img: 'https://gwzvtrikxkudostserwe.supabase.co/storage/v1/object/public/medident1/rugova-canyon-trail-28km.jpg'
                     }
                   ].map((hotel, i) => (
@@ -201,7 +201,7 @@ const PatientGuideModal: React.FC<PatientGuideModalProps> = ({ isOpen, onClose, 
                         <div className="space-y-6">
                            <div className="flex items-start space-x-4">
                               <Shield size={24} className="shrink-0" />
-                              <p className="text-blue-100 font-medium leading-relaxed">Medident is ISO 9001 certified and has operated since 1999 under Dr. Lendita Islami Nallbani.</p>
+                              <p className="text-blue-100 font-medium leading-relaxed">Medident has operated since 1999 under Dr. Lendita Islami Nallbani.</p>
                            </div>
                            <div className="flex items-start space-x-4">
                               <Landmark size={24} className="shrink-0" />

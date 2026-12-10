@@ -53,7 +53,7 @@ const TrustSignals: React.FC<TrustSignalsProps> = ({ lang }) => {
   const trustBadges = [
     {
       id: 'exp',
-      title: '27 Years Experience',
+      title: '27 Years in Pejë',
       desc: 'Caring for Smiles Since 1999',
       icon: <Award className="w-6 h-6 text-blue-600" />
     },
@@ -105,7 +105,7 @@ const TrustSignals: React.FC<TrustSignalsProps> = ({ lang }) => {
     {
       step: '4',
       title: 'We Handle Everything On Arrival',
-      desc: 'From VIP premium airport transfers to luxury local accommodation in historic Peja, our team welcomes you completely.',
+      desc: 'We help with the airport transfer and accommodation in Peja where we can, and one team member stays in touch on WhatsApp.',
       icon: <ShieldCheck className="w-5 h-5" />
     },
     {
@@ -221,7 +221,7 @@ const TrustSignals: React.FC<TrustSignalsProps> = ({ lang }) => {
             <span className="text-blue-600 font-extrabold text-xs uppercase tracking-widest block mb-2">Straightforward Process</span>
             <h3 className="text-4xl font-display font-black text-slate-900 tracking-tight">Your Journey to Medident</h3>
             <p className="text-slate-500 text-base max-w-xl mx-auto mt-2 font-medium">
-              We handle every step for international patients — scan review, airport pickup, accommodation, and aftercare.
+              We guide international patients through every step: scan review, travel and accommodation help, and aftercare.
             </p>
           </div>
 

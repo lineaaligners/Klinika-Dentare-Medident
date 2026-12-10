@@ -32,8 +32,8 @@ const getUSPs = (lang: 'en' | 'sq') => [
     icon: <Globe size={28} />,
     title: lang === 'en' ? "A Real Person Coordinates Your Trip" : "Një Person i Vërtetë Koordinon Udhëtimin Tuaj",
     description: lang === 'en' 
-      ? "Airport pickup from Prishtina, Hotel Dukagjini in Pejë, and a team member who answers on WhatsApp — not a call centre." 
-      : "Marrje nga aeroporti i Prishtinës, Hotel Dukagjini në Pejë dhe një anëtar ekipi që përgjigjet në WhatsApp — jo qendër thirrjesh."
+      ? "Help with the airport transfer and accommodation in some cases, and a team member who answers on WhatsApp — not a call centre." 
+      : "Ndihmë për transferin nga aeroporti dhe akomodimin në disa raste, dhe një anëtar ekipi që përgjigjet në WhatsApp — jo qendër thirrjesh."
   },
   {
     icon: <ShieldCheck size={28} />,

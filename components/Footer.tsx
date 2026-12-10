@@ -79,7 +79,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenGuide, onOpenMaterials, onBlogCli
                 <span className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
                 Mon–Fri 09:00–18:00
               </li>
-              <li className="text-slate-500">Sat 09:00–17:00</li>
+              <li className="text-slate-500">Sat 09:00–18:00</li>
             </ul>
           </div>
         </div>

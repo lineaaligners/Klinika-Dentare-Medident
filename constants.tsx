@@ -12,7 +12,7 @@ export const ACADEMY_BENEFITS = (lang: 'en' | 'sq') => [
   {
     icon: <ShieldCheck className="w-6 h-6" />,
     title: lang === 'en' ? 'High-Fidelity Hands-on Workshops' : 'Punëtori Praktike me Saktësi të Lartë',
-    description: lang === 'en' ? 'Go beyond theory. Train on high-fidelity anatomical models and observe live surgical cases in our ISO-certified clinical environment under the direct supervision of world-class experts.' : 'Shkoni përtej teorisë. Trajnohuni në modele anatomike dhe vëzhgoni raste kirurgjikale live në mjedisin tonë të certifikuar nga ISO nën mbikëqyrjen e ekspertëve.'
+    description: lang === 'en' ? 'Go beyond theory. Train on high-fidelity anatomical models and observe live surgical cases in our clinic under the direct supervision of world-class experts.' : 'Shkoni përtej teorisë. Trajnohuni në modele anatomike dhe vëzhgoni raste kirurgjikale live në klinikën tonë nën mbikëqyrjen e ekspertëve.'
   },
   {
     icon: <Award className="w-6 h-6" />,
@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
     icon: 'Shield',
     image: '/photos/lendita-operating.jpg',
     badge: { en: 'Dr. Lendita · Specialist', sq: 'Dr. Lendita · Specialiste' },
-    highlight: { en: '27 years of experience', sq: '27 vite përvojë' }
+    highlight: { en: '30 years of experience', sq: '30 vite përvojë' }
   },
   {
     id: '4',
@@ -265,17 +265,17 @@ export const TOURISM_STEPS = (lang: 'en' | 'sq') => [
   },
   {
     title: lang === 'en' ? 'Logistical Protocol' : 'Protokolli Logjistik',
-    description: lang === 'en' ? 'VIP transit from PRN Airport to Peja.' : 'Transit VIP nga Aeroporti i PRN në Pejë.',
+    description: lang === 'en' ? 'Airport transfer from Prishtina, in some cases.' : 'Transfer nga aeroporti i Prishtinës, në disa raste.',
     icon: <Plane className="w-8 h-8 text-blue-600" />
   },
   {
-    title: lang === 'en' ? 'Institutional Stay' : 'Qëndrimi Institucional',
-    description: lang === 'en' ? 'Luxury partner hotels in the heart of Peja.' : 'Hotele partnere luksoze në zemër të Pejës.',
+    title: lang === 'en' ? 'Stay in Peja' : 'Qëndrimi në Pejë',
+    description: lang === 'en' ? 'Help finding accommodation in central Peja.' : 'Ndihmë për akomodim në qendër të Pejës.',
     icon: <Hotel className="w-8 h-8 text-blue-600" />
   },
   {
     title: lang === 'en' ? 'Surgical Execution' : 'Ekzekutimi Kirurgjikal',
-    description: lang === 'en' ? 'Specialized surgery in an ISO-certified environment.' : 'Kirurgji e specializuar në një mjedis të certifikuar ISO.',
+    description: lang === 'en' ? 'Oral surgery planned in 3D with CBCT in the clinic.' : 'Kirurgji orale e planifikuar në 3D me CBCT në klinikë.',
     icon: <Shield className="w-8 h-8 text-blue-600" />
   }
 ];
@@ -355,8 +355,8 @@ export const BLOG_POSTS: BlogPost[] = [
       sq: 'Pse e Planifikoj Çdo Implant në 3D Para se të Filloj'
     },
     excerpt: {
-      en: 'After 27 years in oral surgery, the single biggest shift in my practice has not been a new implant system — it has been the moment I stopped working from a 2D X-ray and started planning in three dimensions.',
-      sq: 'Pas 27 vitesh në kirurgji orale, ndryshimi më i madh në praktikën time nuk ka qenë një sistem i ri implantesh — ka qenë momenti kur ndalova së punuari nga një radiografi 2D dhe fillova të planifikoj në tre dimensione.'
+      en: 'After 30 years in oral surgery, the single biggest shift in my practice has not been a new implant system — it has been the moment I stopped working from a 2D X-ray and started planning in three dimensions.',
+      sq: 'Pas 30 vitesh në kirurgji orale, ndryshimi më i madh në praktikën time nuk ka qenë një sistem i ri implantesh — ka qenë momenti kur ndalova së punuari nga një radiografi 2D dhe fillova të planifikoj në tre dimensione.'
     },
     content: {
       en: `I still remember the first implant I placed in 2004. I was the first woman in Kosovo to perform the procedure. We had a periapical radiograph, a probe, and a great deal of determination. That was the standard at the time — and it worked. But "working" and "optimal" are two different things.
@@ -371,7 +371,7 @@ For me as a surgeon, it means I can take on more complex cases safely — patien
 
 The systems I trust: I work with Hiossen (USA) and MegaGen implants. I chose them because of their surface technology and their documented osseointegration rates — the process by which the implant fuses with the bone. A well-placed implant in well-prepared bone, with the right surface treatment, should last a lifetime. That is what I aim for with every patient.
 
-Technology does not replace experience — it amplifies it. A 3D plan is only as good as the surgeon interpreting it. After 27 years and more than 4,000 implants placed, I have learned to read anatomy, anticipate complications, and make decisions under pressure. The digital workflow gives me more information. My experience tells me what to do with it.
+Technology does not replace experience — it amplifies it. A 3D plan is only as good as the surgeon interpreting it. After 30 years and more than 4,000 implants placed, I have learned to read anatomy, anticipate complications, and make decisions under pressure. The digital workflow gives me more information. My experience tells me what to do with it.
 
 If you are considering implants, or if you have been told your case is complicated, I would like to see your scan personally. We can talk through the plan together before anything else happens.
 
@@ -388,7 +388,7 @@ Për mua si kirurge, do të thotë se mund t'i marr përsipër me siguri edhe ra
 
 Sistemet që u besoj: punoj me implante Hiossen (SHBA) dhe MegaGen. I zgjodha për shkak të teknologjisë së sipërfaqes dhe shkallës së dokumentuar të osteointegrimit — procesit me të cilin implanti bashkohet me kockën. Një implant i vendosur mirë, në kockë të përgatitur mirë, me trajtimin e duhur të sipërfaqes, duhet të zgjasë gjithë jetën. Këtë synoj me çdo pacient.
 
-Teknologjia nuk e zëvendëson përvojën — e përforcon atë. Një plan 3D është aq i mirë sa kirurgu që e interpreton. Pas 27 vitesh dhe më shumë se 4.000 implanteve të vendosura, kam mësuar ta lexoj anatominë, t'i parashikoj komplikimet dhe të marr vendime nën presion. Puna digjitale më jep më shumë informacion. Përvoja ime më tregon çka të bëj me të.
+Teknologjia nuk e zëvendëson përvojën — e përforcon atë. Një plan 3D është aq i mirë sa kirurgu që e interpreton. Pas 30 vitesh dhe më shumë se 4.000 implanteve të vendosura, kam mësuar ta lexoj anatominë, t'i parashikoj komplikimet dhe të marr vendime nën presion. Puna digjitale më jep më shumë informacion. Përvoja ime më tregon çka të bëj me të.
 
 Nëse po mendoni për implante, ose nëse ju kanë thënë se rasti juaj është i komplikuar, do të doja ta shihja skanimin tuaj personalisht. Mund ta bisedojmë planin së bashku para se të ndodhë çfarëdo tjetër.
 
@@ -602,13 +602,13 @@ export const FAQS: FAQ[] = [
   {
     id: '1',
     question: { en: 'Is it safe to have dental treatment in Kosovo?', sq: 'A është e sigurt të kryhet trajtimi dentar në Kosovë?' },
-    answer: { en: 'Yes. Klinika Dentare Medident is ISO 9001 certified and has been operating since 1999. Dr. Lendita Islami Nallbani, our lead surgeon, has placed 4,000+ implants. We use FDA-cleared (Hiossen) and CE-certified (MegaGen) implant systems, and every surgical case is 3D-planned before the procedure.', sq: 'Po. Klinika Dentare Medident është e çertifikuar ISO 9001 dhe është operative që nga 1999. Ne përdorim sisteme implantesh të aprovuara nga FDA dhe CE, dhe çdo rast kirurgjikal planifikohet në 3D para procedurës.' },
+    answer: { en: 'Yes. Klinika Dentare Medident has been operating since 1999. Dr. Lendita Islami Nallbani, our lead surgeon, has placed 4,000+ implants. We use FDA-cleared (Hiossen) and CE-certified (MegaGen) implant systems, and every surgical case is 3D-planned before the procedure.', sq: 'Po. Klinika Dentare Medident është operative që nga 1999. Ne përdorim sisteme implantesh të aprovuara nga FDA dhe CE, dhe çdo rast kirurgjikal planifikohet në 3D para procedurës.' },
     category: 'clinical'
   },
   {
     id: '2',
     question: { en: 'Do you provide airport transfers?', sq: 'A ofroni transport nga aeroporti?' },
-    answer: { en: 'Yes. We pick up international patients from Prishtina International Airport (PRN) and drive them directly to Pejë — around 1 hour. Just send us your flight details on WhatsApp (+383 49 772 307) before you travel.', sq: 'Po. I marrim pacientët ndërkombëtarë nga Aeroporti Ndërkombëtar i Prishtinës dhe i çojmë direkt në Pejë — rreth 1 orë. Na dërgoni detajet e fluturimit në WhatsApp (+383 49 772 307) para se të udhëtoni.' },
+    answer: { en: 'In some cases, yes: we can arrange the transfer from Prishtina International Airport (PRN) to Pejë, about 1 hour 15 minutes by car. Just send us your flight details on WhatsApp (+383 49 772 307) before you travel.', sq: 'Në disa raste po: mund ta organizojmë transferin nga Aeroporti Ndërkombëtar i Prishtinës në Pejë, rreth 1 orë e 15 minuta me makinë. Na dërgoni detajet e fluturimit në WhatsApp (+383 49 772 307) para se të udhëtoni.' },
     category: 'logistics'
   },
   {
@@ -632,7 +632,7 @@ export const FAQS: FAQ[] = [
   {
     id: '6',
     question: { en: 'Where can I stay while I am in Pejë?', sq: 'Ku mund të qëndroj ndërkohë që jam në Pejë?' },
-    answer: { en: 'We work with Hotel Dukagjini in central Pejë, a short walk from the clinic. We can coordinate your booking on request. Pejë also sits at the edge of Rugova Canyon — a beautiful area to rest and recover during your stay.', sq: 'Bashkëpunojmë me Hotel Dukagjini në qendër të Pejës, pak minuta larg klinikës. Mund të koordinojmë rezervimin tuaj me kërkesë. Peja ndodhet gjithashtu pranë Kanionit të Rugovës — një zonë e bukur për të pushuar.' },
+    answer: { en: 'Most patients stay in central Pejë, for example at Hotel Dukagjini (an independent hotel about 500 m from the clinic, booked directly) or in a private apartment. We are happy to help you find accommodation. Pejë also sits at the edge of Rugova Canyon — a beautiful area to rest and recover during your stay.', sq: 'Shumica e pacientëve qëndrojnë në qendër të Pejës, p.sh. në Hotel Dukagjini (hotel i pavarur, rreth 500 m nga klinika, rezervohet drejtpërdrejt) ose në apartament privat. Ju ndihmojmë me kënaqësi të gjeni akomodim. Peja ndodhet gjithashtu pranë Kanionit të Rugovës — një zonë e bukur për të pushuar.' },
     category: 'logistics'
   },
   {
@@ -657,12 +657,6 @@ export const FAQS: FAQ[] = [
     id: '10',
     question: { en: 'What is the difference between zirconia and Emax crowns?', sq: 'Cili është ndryshimi midis kurorave zirkoni dhe Emax?' },
     answer: { en: 'Zirconia is stronger and better for back teeth or patients who grind their teeth. Emax (lithium disilicate) has superior translucency and is the preferred choice for front teeth where natural aesthetics matter most. Dr. Faton Loci selects the material based on the tooth position, bite forces, and the aesthetic result the patient wants — it is not a one-size-fits-all decision.', sq: 'Zirkoni është më i fortë dhe më i mirë për dhëmbët e pasëm ose pacientëve që kërcasin dhëmbët. Emax (lithium disilicate) ka translucencë superiore dhe është zgjedhja e preferuar për dhëmbët e përparmë ku estetika natyrale ka rëndësi më të madhe. Dr. Faton Loci zgjedh materialin bazuar në pozicionin e dhëmbit, forcat e kafshimit dhe rezultatin estetik që dëshiron pacienti.' },
-    category: 'clinical'
-  },
-  {
-    id: '11',
-    question: { en: 'Is Medident ISO certified?', sq: 'A është Medident ISO e çertifikuar?' },
-    answer: { en: 'Yes. Klinika Dentare Medident is ISO 9001 certified. We use sterilisation protocols that meet EU standards, and every material we use — implants, ceramics, bonding agents — is a documented, traceable product from certified manufacturers (Hiossen USA, MegaGen South Korea, Ivoclar Liechtenstein).', sq: 'Po. Klinika Dentare Medident është e çertifikuar ISO 9001. Përdorim protokolle sterilizimi që plotësojnë standardet e BE-së, dhe çdo material që përdorim — implante, qeramikë, agjentë bonding — është produkt i dokumentuar, i gjurmueshëm nga prodhues të çertifikuar (Hiossen SHBA, MegaGen Kore e Jugut, Ivoclar Lihtenshtajn).' },
     category: 'clinical'
   },
   {
