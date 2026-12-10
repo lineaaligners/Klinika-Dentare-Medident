@@ -83,6 +83,7 @@
   }
   if (!src) src = (ss('md_src') === 'g' || ss('md_src') === 'm') ? ss('md_src') : '';
   var tag = src === 'g' || src === 'google' ? ' (G)' : src === 'm' || src === 'meta' || src === 'facebook' || src === 'instagram' ? ' (M)' : '';
+  w.mdTag = tag; /* the WhatsApp forms on static pages append it to their message too */
 
   /* ---- market the page targets (from its URL) ---- */
   var MARKETS = [
