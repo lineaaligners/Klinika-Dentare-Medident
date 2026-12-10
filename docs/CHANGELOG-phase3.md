@@ -49,3 +49,9 @@ Prices left on purpose: Croatian veneer range "350–620 €" (foreign compariso
 
 - Saturday hours: Google Business Profile says 09:00–18:00, the website 09:00–17:00.
 - GA4 Measurement ID, Vercel Web Analytics enablement, Search Console submission, Google Business Profile edits, any PR sending.
+
+## Found during the release checks (pre-existing errors, fixed)
+
+- Homepage FAQ schema gave the phone as "+383 49 772 803"; corrected to "+383 49 272 803".
+- 9 regional pages (Bar/Ulcinj, Berane, Bijelo Polje, Nikšić, Novi Pazar, Podgorica, Sjenica, Tutin, Crna Gora hub) had a broken FAQ answer "od 600 €.300 €." / ".200 €." left over from an earlier removal of local price comparisons; now "od 600 €." (18 places, schema and visible text).
+- German comparison page: savings for 4 implants 7.620 € → 7.600 € (10.000 − 2.400).
