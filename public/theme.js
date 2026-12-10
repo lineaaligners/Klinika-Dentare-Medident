@@ -1,6 +1,6 @@
 /* Medident 2026: progressive layout upgrade for static pages */
 (function(){
-  var d=document,WA='https://wa.me/38349272803';
+  var d=document,WA='https://wa.me/38349772307';
   var lang=(d.documentElement.lang||'sq').slice(0,2);
   var T={sq:['Rezervo konsultim','Konsultimi është falas','Pacientë','Implante','Vjet përvojë','Kontakt'],
          en:['Book consultation','Free consultation','Patients','Implants','Years','Contact'],
