@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 const WA_LINK =
-  'https://wa.me/38349772307?text=Zdravo%2C%20zanima%20me%20zubna%20njega%20u%20Medident%20Peja.';
+  'https://wa.me/38349772307?text=Pozdrav%2C%20dolazim%20iz%20Ro%C5%BEaja%20i%20zanimaju%20me%20zubni%20implantati%20i%20drugi%20tretmani%20u%20Medidentu.%20%C5%BDelim%20besplatan%20plan.';
 
 const USLUGE = [
   {

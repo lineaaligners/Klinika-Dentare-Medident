@@ -1,4 +1,4 @@
-# Medident – analytics events (track.js v2)
+# Medident – analytics events (track.js v3)
 
 Source: `public/track.js`, loaded on every static page and on the React homepage (`index.html`).
 Destinations: `window.dataLayer` (GTM-ready) · GA4 (only when `GA4_ID` in track.js is set) · Vercel Web Analytics custom events.
@@ -7,8 +7,8 @@ Vercel page views keep working as before (`/_vercel/insights/script.js`). No sec
 ## Turning GA4 on
 1. Create a GA4 property (Admin → Create property, time zone Europe/Belgrade, currency EUR) and a Web data stream for `https://medident-ks.com`.
 2. Copy the Measurement ID (`G-XXXXXXXXXX`) into `GA4_ID` at the top of `public/track.js`, commit, deploy. Nothing else is needed.
-3. In GA4 → Admin → Events, mark `whatsapp_click`, `phone_click`, `contact_form_submit` and `treatment_inquiry` as **key events**.
-4. In GA4 → Admin → Custom definitions, register these event-scoped dimensions: `market_country`, `market_city`, `page_lang`, `landing_page`, `treatment_interest`, `town`, `channel`.
+3. In GA4 → Admin → Events, mark `whatsapp_click`, `phone_click`, `contact_form_submit` and `appointment_inquiry` as **key events**.
+4. In GA4 → Admin → Custom definitions, register these event-scoped dimensions: `market_country`, `market_city`, `page_lang`, `landing_page`, `treatment_interest`, `town`, `channel`, `conversion_status`.
    (`utm_source`, `utm_medium`, `utm_campaign` are covered by GA4's own session source / medium / campaign.)
 
 ## Events
@@ -16,11 +16,20 @@ Vercel page views keep working as before (`/_vercel/insights/script.js`). No sec
 | Event | Fires when | Extra params |
 |---|---|---|
 | `regional_page_view` | a page that targets a regional market loads (Montenegro, Serbia/Sandžak, BiH, Croatia, regional hubs) | – |
-| `whatsapp_click` | any `wa.me` / `api.whatsapp.com` link is clicked | `link_url`, `town` (from "ja sam iz …" in the prefilled message) |
-| `phone_click` | any `tel:` link is clicked | `phone` |
+| `whatsapp_click` | any `wa.me` / `api.whatsapp.com` link is clicked | `link_url`, `town` (read from "dolazim iz …", "ja sam iz …", "vij nga …" in the prefilled message, normalised to the town's name) |
+| `phone_click` | any `tel:` link is clicked | `phone` (the clinic's number) |
 | `email_click` | any `mailto:` link is clicked | – |
 | `contact_form_submit` | any `<form>` is submitted | `form_class` |
-| `treatment_inquiry` | together with a WhatsApp, phone, e-mail or form event, when a treatment interest is known (from the prefilled message, the form's selected option, or the page URL) | `channel` (whatsapp / phone / email / contact_form) |
+| `treatment_interest` | with any of the four lead events above, when the treatment is known (prefilled message, selected form option, or page URL) | `channel` |
+| `appointment_inquiry` | with a lead event whose message or action asks for a plan, consultation or appointment (all prefilled "besplatan plan / planin falas / free plan" messages, every phone click, every form) | `channel` |
+
+Lead events carry `conversion_status`: `clicked` (lead events, `treatment_interest`) or `requested` (`appointment_inquiry`). What happens next (contacted, consultation booked, attended, treatment accepted) is not visible to the website: staff record it in the patient-acquisition sheet.
+
+## Privacy and consent
+
+- No message text, name, phone number of the patient, or medical detail is sent anywhere. Only categories: page, language, the town a page or message names, treatment type, campaign source.
+- Vercel Web Analytics is cookieless and needs no consent.
+- GA4 sets cookies, so track.js loads it only after the visitor clicks Accept on a small consent bar (shown in the page's language, only once a GA4 ID is set). The choice is kept in localStorage (`md_consent`). Ads storage stays denied. The bar links to /privatesia.html.
 
 ## Params on every event
 

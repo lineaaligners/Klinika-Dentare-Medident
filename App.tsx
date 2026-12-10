@@ -14,9 +14,6 @@ import Footer from './components/Footer';
 import PatientGuideModal from './components/PatientGuideModal';
 import MaterialRegistryModal from './components/MaterialRegistryModal';
 import VideoModal from './components/VideoModal';
-import BlogPage from './components/BlogPage';
-import AcademyPage from './components/AcademyPage';
-import TourismPage from './components/TourismPage';
 import ExitIntentPopup from './components/ExitIntentPopup';
 import TechnologyShowcase from './components/TechnologyShowcase';
 import Testimonials from './components/Testimonials';
@@ -33,6 +30,9 @@ const DoctorPortal = React.lazy(() => import('./components/portal/DoctorPortal')
 const VerifyCertificatePage = React.lazy(() => import('./components/portal/VerifyCertificatePage'));
 const ZahnbehandlungPage = React.lazy(() => import('./components/ZahnbehandlungPage'));
 const RozajePage = React.lazy(() => import('./components/RozajePage'));
+const BlogPage = React.lazy(() => import('./components/BlogPage'));
+const AcademyPage = React.lazy(() => import('./components/AcademyPage'));
+const TourismPage = React.lazy(() => import('./components/TourismPage'));
 
 type View = 'home' | 'blog' | 'academy' | 'tourism' | 'portal' | 'verify' | 'de' | 'mne';
 type DeepRoute = { view: View; id?: string };
@@ -208,19 +208,19 @@ const App: React.FC = () => {
       {/* Blog */}
       {(currentView === 'blog' || mounted.has('blog')) && (
         <div style={vis('blog')}>
-          <BlogPage
+          <React.Suspense fallback={<div className="min-h-screen bg-white" />}><BlogPage
             onBack={() => navigateTo('home')}
             lang={lang}
             initialPostId={initialPostId}
             onNavigatePost={(id) => navigateTo('blog', id)}
-          />
+          /></React.Suspense>
         </div>
       )}
 
       {/* Academy */}
       {(currentView === 'academy' || mounted.has('academy')) && (
         <div style={vis('academy')}>
-          <AcademyPage
+          <React.Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage
             onBack={() => navigateTo('home')}
             lang={lang}
             onOpenMaterials={() => setIsMaterialsOpen(true)}
@@ -228,7 +228,7 @@ const App: React.FC = () => {
             onNavigateCourse={(id) => navigateTo('academy', id)}
             onOpenPortal={() => navigateTo('portal')}
             active={currentView === 'academy'}
-          />
+          /></React.Suspense>
         </div>
       )}
 
@@ -249,12 +249,12 @@ const App: React.FC = () => {
       {/* Tourism */}
       {(currentView === 'tourism' || mounted.has('tourism')) && (
         <div style={vis('tourism')}>
-          <TourismPage
+          <React.Suspense fallback={<div className="min-h-screen bg-white" />}><TourismPage
             onBack={() => navigateTo('home')}
             lang={lang}
             onOpenGuide={() => setIsGuideOpen(true)}
             onOpenMaterials={() => setIsMaterialsOpen(true)}
-          />
+          /></React.Suspense>
         </div>
       )}
 

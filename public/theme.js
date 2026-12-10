@@ -15,7 +15,7 @@
     d.body.classList.add('md26');
     var top=d.querySelector('header .top');
     if(top&&!top.querySelector('.mdpill')){
-      var a=d.createElement('a');a.className='mdpill';a.href=WA;a.textContent=T[0]+' →';top.appendChild(a);
+      var pre=d.querySelector('a[href*="wa.me/"][href*="text="]');var a=d.createElement('a');a.className='mdpill';a.href=pre?pre.getAttribute('href'):WA;a.target='_blank';a.rel='noopener';a.textContent=T[0]+' →';top.appendChild(a);
       var nav=top.querySelector('nav');
       if(nav){var bt=d.createElement('button');bt.className='mdburger';bt.setAttribute('aria-label','Menu');bt.innerHTML='<i></i><i></i><i></i>';
         bt.onclick=function(){top.classList.toggle('open')};top.insertBefore(bt,a);}
