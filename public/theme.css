@@ -49,6 +49,7 @@ img{border-radius:18px}
 .mdn{display:block;font-style:normal;font-weight:700;font-size:64px;line-height:.8;color:#fff;letter-spacing:-.05em;margin:-4px 0 14px -6px}
 .md26 .cd:nth-child(3n+1){background:#0028e0!important;color:#dfe6ff}
 .md26 .cd:nth-child(3n+1) b,.md26 .cd:nth-child(3n+1) span{color:#fff!important}
+.cd:nth-child(3n+1) a{color:#fff!important}
 .md26 .cd:nth-child(3n+1) .mdn{color:rgba(255,255,255,.22)}
 .md26 ol.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:14px}
 .md26 ol.steps li{counter-increment:s;background:#eef0f7;border-radius:20px;padding:22px 24px 22px 86px;position:relative}
