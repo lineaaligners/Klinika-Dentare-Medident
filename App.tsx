@@ -149,15 +149,17 @@ const App: React.FC = () => {
     const titles: Record<View, string> = {
       home: 'Dentist në Pejë – Medident | Implant 450 €, Kurorë zirkoni 150 €',
       blog: 'Blog — Klinika Dentare Medident',
-      academy: 'Medident Academy — Clinical Courses, Pejë',
-      tourism: 'Dental Tourism Kosovo — Medident, Pejë',
+      academy: lang === 'en' ? 'Medident Academy — Clinical Courses, Pejë' : 'Medident Academy: kurse në implantologji në Pejë',
+      tourism: lang === 'en' ? 'Dental Tourism Kosovo — Medident, Pejë' : 'Turizëm dental në Pejë, Kosovë – Medident',
       portal: 'Medident Academy — Doctor Portal',
       verify: 'Verify a certificate — Medident Academy',
       de: 'Zahnbehandlung im Kosovo — Medident Peja | Implantat ab 450 €',
       mne: 'Zubar za pacijente iz Crne Gore — Medident Peć',
     };
+    // Academy course pages (/academy/c1 …) keep the course title from their prerendered HTML.
+    if (currentView === 'academy' && /^\/academy\/[^/]+\/?$/.test(window.location.pathname)) return;
     document.title = titles[currentView];
-  }, [currentView]);
+  }, [currentView, lang]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
