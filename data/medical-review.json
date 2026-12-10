@@ -1,0 +1,215 @@
+{
+  "_readme": "Approval register for medical content. scripts/medical-review.mjs reads this file at build time. A page gets the visible byline ('Shkruar nga … · Rishikuar nga … · Rishikimi i fundit: …'), the reference list and reviewedBy/lastReviewed schema ONLY when its status is 'approved' and author, approvedBy and reviewedOn are filled in. Nothing is published while status is 'pending'. Do not set a reviewedOn date the reviewer did not actually sign off on. See docs/medical-content-review-register.md for the checklist.",
+  "reviewer": {
+    "name": "Dr. Lendita Islami Nallbani",
+    "url": "https://medident-ks.com/dr-lendita-islami-nallbani.html",
+    "id": "https://medident-ks.com/dr-lendita-islami-nallbani.html#person"
+  },
+  "references": {
+    "howe2019": {
+      "text": "Howe MS, Keys W, Richards D. Long-term (10-year) dental implant survival: a systematic review and sensitivity meta-analysis. J Dent. 2019;84:9-21.",
+      "doi": "10.1016/j.jdent.2019.03.008",
+      "pmid": "30904559"
+    },
+    "chrcanovic2015": {
+      "text": "Chrcanovic BR, Albrektsson T, Wennerberg A. Smoking and dental implants: a systematic review and meta-analysis. J Dent. 2015;43(5):487-498.",
+      "doi": "10.1016/j.jdent.2015.03.003",
+      "pmid": "25778741"
+    },
+    "ec172": {
+      "text": "European Commission. Radiation Protection No 172: Cone beam CT for dental and maxillofacial radiology. Evidence-based guidelines. 2012.",
+      "url": "https://energy.ec.europa.eu/system/files/2014-11/172_1.pdf"
+    },
+    "sailer2015": {
+      "text": "Sailer I, Makarov NA, Thoma DS, Zwahlen M, Pjetursson BE. All-ceramic or metal-ceramic tooth-supported fixed dental prostheses (FDPs)? A systematic review of the survival and complication rates. Part I: Single crowns (SCs). Dent Mater. 2015;31(6):603-623.",
+      "doi": "10.1016/j.dental.2015.02.011",
+      "pmid": "25842099"
+    },
+    "pjetursson2018": {
+      "text": "Pjetursson BE, Valente NA, Strasding M, Zwahlen M, Liu S, Sailer I. A systematic review of the survival and complication rates of zirconia-ceramic and metal-ceramic single crowns. Clin Oral Implants Res. 2018;29 Suppl 16:199-214.",
+      "doi": "10.1111/clr.13306",
+      "pmid": "30328190"
+    },
+    "soto2017": {
+      "text": "Soto-Penaloza D, Zaragozí-Alonso R, Penarrocha-Diago M, Penarrocha-Diago M. The all-on-four treatment concept: systematic review. J Clin Exp Dent. 2017;9(3):e474-e488.",
+      "doi": "10.4317/jced.53613",
+      "pmid": "28298995"
+    },
+    "pjetursson2008": {
+      "text": "Pjetursson BE, Tan WC, Zwahlen M, Lang NP. A systematic review of the success of sinus floor elevation and survival of implants inserted in combination with sinus floor elevation. J Clin Periodontol. 2008;35(8 Suppl):216-240.",
+      "doi": "10.1111/j.1600-051X.2008.01272.x",
+      "pmid": "18724852"
+    },
+    "tan2008": {
+      "text": "Tan WC, Lang NP, Zwahlen M, Pjetursson BE. A systematic review of the success of sinus floor elevation and survival of implants inserted in combination with sinus floor elevation. Part II: transalveolar technique. J Clin Periodontol. 2008;35(8 Suppl):241-254.",
+      "doi": "10.1111/j.1600-051X.2008.01273.x",
+      "pmid": "18724853"
+    },
+    "ghaeminia2020": {
+      "text": "Ghaeminia H, Nienhuijs ME, Toedtling V, et al. Surgical removal versus retention for the management of asymptomatic disease-free impacted wisdom teeth. Cochrane Database Syst Rev. 2020;5(5):CD003879.",
+      "doi": "10.1002/14651858.CD003879.pub5",
+      "pmid": "32368796"
+    },
+    "alqutaibi2025": {
+      "text": "Alqutaibi AY, Saker S, Alghauli MA, Algabri RS, AbdElaziz MH. Clinical survival and complication rate of ceramic veneers bonded to different substrates: a systematic review and meta-analysis. J Prosthet Dent. 2025;134(4):1030-1039.",
+      "doi": "10.1016/j.prosdent.2024.03.019",
+      "pmid": "38604905"
+    },
+    "gdc-abroad": {
+      "text": "General Dental Council (UK). Going abroad for dental treatment.",
+      "url": "https://gdc-uk.org/patients/what-is-dentistry/going-abroad"
+    },
+    "nhs-checklist": {
+      "text": "NHS (England). Treatment abroad checklist.",
+      "url": "https://www.nhs.uk/using-the-nhs/healthcare-abroad/going-abroad-for-treatment/treatment-abroad-checklist/"
+    }
+  },
+  "pages": [
+    {
+      "path": "/implante-dentare.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "howe2019",
+        "chrcanovic2015",
+        "ec172"
+      ]
+    },
+    {
+      "path": "/dental-implants-kosovo.html",
+      "lang": "en",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "howe2019",
+        "chrcanovic2015",
+        "ec172"
+      ]
+    },
+    {
+      "path": "/kurora-zirkoni.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "sailer2015",
+        "pjetursson2018"
+      ]
+    },
+    {
+      "path": "/cmimet.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": []
+    },
+    {
+      "path": "/all-on-4.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "soto2017",
+        "chrcanovic2015"
+      ]
+    },
+    {
+      "path": "/all-on-4-kosovo.html",
+      "lang": "en",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "soto2017",
+        "chrcanovic2015"
+      ]
+    },
+    {
+      "path": "/guide-is-dental-treatment-in-kosovo-safe.html",
+      "lang": "en",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "gdc-abroad",
+        "nhs-checklist",
+        "ec172"
+      ]
+    },
+    {
+      "path": "/graft-kockor-sinus-lift.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "pjetursson2008",
+        "tan2008"
+      ]
+    },
+    {
+      "path": "/dhembi-i-pjekurise.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "ghaeminia2020"
+      ]
+    },
+    {
+      "path": "/veneers-kosovo.html",
+      "lang": "en",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "alqutaibi2025"
+      ]
+    },
+    {
+      "path": "/faseta.html",
+      "lang": "sq",
+      "status": "pending",
+      "author": null,
+      "approvedBy": null,
+      "reviewedOn": null,
+      "references": [
+        "alqutaibi2025"
+      ]
+    }
+  ],
+  "legacyReviewerClaims": {
+    "_note": "These pages already carried a reviewer line or reviewedBy schema before this register existed (commits up to 9 Dec 2026). No written record of Dr. Lendita's sign-off was found. Confirm each one with her: if approved, move it to 'pages' with a real reviewedOn date; if not, remove the claim. The build accepts them for now but lists them on every build.",
+    "paths": [
+      "/best-dentist-kosovo.html",
+      "/bester-zahnarzt-kosovo.html",
+      "/dental-implants-kosovo-vs-turkey.html",
+      "/dentist-urgjent-peje.html",
+      "/dentisti-me-i-mire-ne-kosove.html",
+      "/emergency-dentist-kosovo.html",
+      "/english-speaking-dentist-kosovo.html",
+      "/plav-gucia.html",
+      "/plav-gusinje.html",
+      "/rozaje.html",
+      "/rozhaje.html",
+      "/zahnimplantate-kosovo-vs-tuerkei.html"
+    ]
+  }
+}
