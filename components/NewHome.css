@@ -453,3 +453,46 @@ body:has(.mdl) #contact h2,body:has(.mdl) #contact h3{font-family:'Instrument Se
 .mdl .tr{font-size:14px}
 }
 .mdl .duo img{object-position:center top}
+
+/* Quiet centred opening, photo strip, film, doctors on deep olive */
+.mdl .op{text-align:center;padding-top:72px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center}
+.mdl .op h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(58px,8vw,124px);line-height:.95;letter-spacing:-.015em;color:#262b1d}
+.mdl .op h1 em{color:var(--c)}
+.mdl .op p{margin-top:24px;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:#555b49;max-width:27em;text-wrap:balance}
+.mdl .op .ctas{justify-content:center;margin-top:30px}
+.mdl .pill.line{background:#fff;color:#262b1d;border:1.5px solid #cbd1bb}
+.mdl .rate{margin-top:22px;font-size:15px;color:#555b49;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.mdl .rate b{color:#262b1d;font-weight:700}
+.mdl .strip{overflow:hidden}
+.mdl .track{display:flex;width:max-content;animation:mdstrip 70s linear infinite}
+.mdl .track>div{display:flex;gap:20px;padding-right:20px}
+.mdl .track img{width:clamp(190px,19vw,290px);max-width:none;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
+.mdl .strip:hover .track{animation-play-state:paused}
+@keyframes mdstrip{to{transform:translateX(-50%)}}
+.mdl .film{padding-top:120px;padding-bottom:120px;text-align:center}
+.mdl .film video{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:20px;display:block;margin-top:44px;background:#e8ecdc}
+.mdl .story.dark{background:#262b1d;padding:110px 0}
+.mdl .dk2{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.mdl .dark .stx{display:block;position:sticky;top:60px;margin:0}
+.mdl .dark .stx h2{color:#fff;font-size:clamp(46px,5vw,76px)!important}
+.mdl .dark .stx p{color:#d5dcc2;margin-top:26px}
+.mdl .dark .duo b{color:#fff}.mdl .dark .duo span{color:#d5dcc2}
+.mdl .team{margin-top:110px}
+.mdl .cards{gap:0}
+.mdl .card,.mdl .card.blue{background:none;color:inherit;border-radius:0;border-left:1px solid #cbd1bb;padding:4px 28px 4px 28px}
+.mdl .card.blue p{color:var(--g)}.mdl .card.blue .inc{color:#3a412c}.mdl .card.blue .pr{border-color:#dadfcc}
+.mdl .card h3,.mdl .card .pr b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#262b1d}
+.mdl .card h3{font-size:32px}.mdl .card .pr b{font-size:44px!important;line-height:1}
+.mdl .card:last-child .pr b{font-size:28px!important}
+.mdl .card .pr a{color:var(--c)!important;opacity:1!important;font-weight:600;font-size:15px!important}
+@media(prefers-reduced-motion:reduce){.mdl .track{animation:none}.mdl .strip{overflow-x:auto}}
+@media(max-width:820px){
+.mdl .op{padding-top:40px;padding-bottom:40px}
+.mdl .op .ctas{flex-direction:column;width:100%}.mdl .op .ctas a{flex:none;width:100%}
+.mdl .track>div{gap:12px;padding-right:12px}
+.mdl .film{padding-top:72px;padding-bottom:72px}.mdl .film video{aspect-ratio:4/5;margin-top:28px}
+.mdl .story.dark{padding:64px 0}
+.mdl .dk2{display:block}.mdl .dark .stx{position:static;margin-bottom:30px}
+.mdl .team{margin-top:64px}
+.mdl .cards{gap:34px}.mdl .card{min-height:0;padding:2px 0 2px 20px}
+}
