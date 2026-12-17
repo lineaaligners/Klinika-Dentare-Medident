@@ -389,3 +389,4 @@
 .mdl .lh .pill.ol{background:rgba(5,10,30,.45);border-color:rgba(255,255,255,.7)}
 .mdl .lhvid::after{background:linear-gradient(90deg,rgba(5,10,30,.68) 0%,rgba(5,10,30,.4) 45%,rgba(5,10,30,0) 78%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 10%)}
 @media(max-width:900px){.mdl .res{padding-top:70px}.mdl .lhvid::after{background:linear-gradient(180deg,rgba(5,10,30,.3),rgba(5,10,30,.6) 60%,rgba(5,10,30,.35) 88%,#fff)}}
+@media(min-width:821px){.mdl .g2{margin-top:40px;margin-bottom:-50px}}
