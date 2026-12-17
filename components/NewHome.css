@@ -426,7 +426,7 @@ body:has(.mdl){--color-blue-50:#f4f5ef;--color-blue-100:#e8ecdc;--color-blue-200
 .mdl .tgrid>div:first-child .ph{aspect-ratio:1/.95}
 .mdl .sec{padding-top:64px!important}
 }
-body:has(.mdl) #contact .bg-slate-900{background:#333c24}
+body:has(.mdl) #contact .bg-slate-900,body:has(.mdl) #contact .bg-slate-800{background:#333c24}
 body:has(.mdl) #contact .bg-slate-900 svg{color:#d5dcc2}
 body:has(.mdl) #contact button svg{color:#fff}
 body:has(.mdl) #contact h2,body:has(.mdl) #contact h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}

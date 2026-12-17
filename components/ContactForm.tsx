@@ -142,7 +142,7 @@ I found you on medident-ks.com`
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{labels.interestLabel}</label>
                   <select className="w-full bg-slate-50 border-slate-200 border rounded-xl p-4 outline-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none font-medium">
-                    <option>{lang === 'en' ? 'Select Surgical Treatment' : 'Zgjidh Trajtimin Kirurgjikal'}</option>
+                    <option>{lang === 'en' ? 'Select Surgical Treatment' : 'Zgjidh trajtimin'}</option>
                     <option>Dental Implants / Bone Grafting</option>
                     <option>All-on-4 / All-on-6 Restoration</option>
                     <option>Hollywood Smile / Veneers</option>
