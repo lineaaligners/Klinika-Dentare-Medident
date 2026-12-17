@@ -16,7 +16,6 @@ import MaterialRegistryModal from './components/MaterialRegistryModal';
 import VideoModal from './components/VideoModal';
 import ExitIntentPopup from './components/ExitIntentPopup';
 import TechnologyShowcase from './components/TechnologyShowcase';
-import Testimonials from './components/Testimonials';
 import TrustSignals from './components/TrustSignals';
 import FAQ from './components/FAQ';
 import MobileBottomBar from './components/MobileBottomBar';
@@ -281,7 +280,6 @@ const App: React.FC = () => {
           <div id="cursor-spotlight" ref={spotlightRef} />
           <motion.div className="fixed top-0 left-0 right-0 h-0.5 bg-blue-600 origin-left z-[100]" style={{ scaleX }} />
           <NewHome />
-          <Testimonials lang={lang} />
           <FAQ lang={lang} />
           <ContactForm lang={lang} />
           <Footer
