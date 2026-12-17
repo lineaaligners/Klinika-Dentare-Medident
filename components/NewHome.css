@@ -547,3 +547,15 @@
 .mdl .tkaw{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .mdl .tkaw li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:15px;line-height:1.35;font-weight:600;color:#4c5a35}
 .mdl .tkaw li::before{content:"";width:18px;height:18px;margin-top:1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Aftercare */
+.mdl .afc{background:#f4f5ef;padding:110px 0}
+.mdl .afc>.w{display:grid;grid-template-columns:.85fr 1.05fr;gap:72px;align-items:center}
+.mdl .afc figure{margin:0}
+.mdl .afc img{width:100%;height:auto;aspect-ratio:9/10;object-fit:cover;object-position:60% 0;border-radius:20px;display:block}
+.mdl .afc figcaption{margin-top:14px;font-size:16px;color:#656b59}
+.mdl .afc ul{list-style:none;padding:0;margin:40px 0 36px}
+.mdl .afc li{border-top:1px solid #cbd1bb;padding:22px 0}
+.mdl .afc h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;color:#262b1d;margin:0 0 6px}
+.mdl .afc li p{color:#555b49;font-size:18px;line-height:1.5;max-width:34em}
+.mdl .afc .pill{display:inline-block}
+@media(max-width:820px){.mdl .afc{padding:72px 0}.mdl .afc>.w{grid-template-columns:1fr;gap:36px}.mdl .afc img{aspect-ratio:1/1}.mdl .afc ul{margin:28px 0}.mdl .afc li p{font-size:17px}.mdl .afc .pill{display:block;text-align:center}}
