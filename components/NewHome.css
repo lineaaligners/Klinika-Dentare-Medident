@@ -601,3 +601,7 @@
 }
 .mdl .how{padding-bottom:110px}.mdl .team{background:#fff}
 @media(max-width:820px){.mdl .how{padding-bottom:72px}}
+/* Diaspora list: no box, hairlines only */
+.mdl .intl .ilist{background:none!important;border:0;gap:0 48px}
+.mdl .intl .ilist div{background:none!important;padding:24px 0;border-top:1px solid rgba(255,255,255,.28)}
+@media(max-width:820px){.mdl .intl .ilist{gap:0 24px}.mdl .intl .ilist div{padding:18px 0}}
