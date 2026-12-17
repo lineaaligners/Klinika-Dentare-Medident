@@ -99,7 +99,7 @@ const FAQS = [
   },
   {
     q: 'Koliko dugo treba ostati u Peji?',
-    a: 'Za krunice i veneere dovoljno je 4–6 dana. Za implante obično su potrebne dvije posjete: prva (~5 dana, postavljanje implanta), druga 3–4 mjeseca kasnije (~4 dana, finalna krunica). Planiramo obje posjete zajedno s vama.',
+    a: 'Za krunice i veneere dovoljno je 4–6 dana. Za implante obično su potrebne dvije posjete: prva (~5 dana, postavljanje implanta), druga 4–6 mjeseci kasnije (~4 dana, finalna krunica). Planiramo obje posjete zajedno s vama.',
   },
   {
     q: 'Kako zakazati termin?',

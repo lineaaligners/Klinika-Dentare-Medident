@@ -140,7 +140,7 @@ const TourismPage: React.FC<TourismPageProps> = ({ onBack, lang, onOpenGuide, on
                         </label>
                         <div className="mt-6 flex items-center gap-3 p-4 bg-blue-50 border border-blue-100 rounded-xl">
                           <MessageSquare size={16} className="text-blue-600 flex-shrink-0" />
-                          <p className="text-xs text-blue-700 font-medium">{lang === 'en' ? 'Prefer WhatsApp? Send directly to +383 49 272 803' : 'Preferoni WhatsApp? Dërgoni drejtpërdrejt te +383 49 272 803'}</p>
+                          <p className="text-xs text-blue-700 font-medium">{lang === 'en' ? 'Prefer WhatsApp? Send directly to +383 49 772 307' : 'Preferoni WhatsApp? Dërgoni drejtpërdrejt te +383 49 772 307'}</p>
                         </div>
                       </motion.div>
                     )}

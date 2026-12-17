@@ -69,7 +69,7 @@ const FAQS = [
   },
   {
     q: 'Wie lange muss ich in Kosovo bleiben?',
-    a: 'Für einfachere Behandlungen (Kronen, Veneers) reichen 5–7 Tage. Implantate brauchen zwei Reisen: Visit 1 (~7 Tage, Implantateinsetzen) und Visit 2 nach 3–4 Monaten (~5 Tage, finale Krone). Wir planen beide Besuche gemeinsam mit Ihnen.',
+    a: 'Für einfachere Behandlungen (Kronen, Veneers) reichen 5–7 Tage. Implantate brauchen zwei Reisen: Visit 1 (~7 Tage, Implantateinsetzen) und Visit 2 nach 4–6 Monaten (~5 Tage, finale Krone). Wir planen beide Besuche gemeinsam mit Ihnen.',
   },
   {
     q: 'Gibt es Direktflüge von Deutschland und der Schweiz nach Prishtina?',
