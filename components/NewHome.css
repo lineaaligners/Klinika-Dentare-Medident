@@ -430,3 +430,26 @@ body:has(.mdl) #contact .bg-slate-900,body:has(.mdl) #contact .bg-slate-800{back
 body:has(.mdl) #contact .bg-slate-900 svg{color:#d5dcc2}
 body:has(.mdl) #contact button svg{color:#fff}
 body:has(.mdl) #contact h2,body:has(.mdl) #contact h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+.mdl .story{display:block}
+.mdl .stx{display:flex;justify-content:space-between;align-items:end;gap:60px;margin-bottom:48px}
+.mdl .stx h2{font-size:clamp(48px,6vw,92px)!important;max-width:7em}
+.mdl .stx p{margin:0;max-width:26em}
+.mdl .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mdl .duo figure{margin:0}
+.mdl .duo img{width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:center 20%;border-radius:20px;display:block}
+.mdl .duo b{display:block;margin-top:20px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:#262b1d}
+.mdl .duo span{display:block;margin-top:6px;color:#555b49;font-size:17px;line-height:1.45}
+.mdl .tgrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){
+.mdl .stx{flex-direction:column;align-items:start;gap:18px;margin-bottom:28px}
+.mdl .duo{gap:12px}
+.mdl .duo img{aspect-ratio:4/5}
+.mdl .duo b{font-size:23px;margin-top:12px}
+.mdl .duo span{font-size:15px}
+.mdl .tgrid{grid-template-columns:repeat(3,1fr);gap:10px}
+.mdl .tgrid>div:first-child{grid-column:auto}
+.mdl .tgrid>div:first-child .ph,.mdl .ph{aspect-ratio:4/5}
+.mdl .tr{font-size:14px}
+}
+.mdl .duo img{object-position:center top}
