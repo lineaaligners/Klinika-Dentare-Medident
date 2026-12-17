@@ -86,14 +86,14 @@ const Footer: React.FC<FooterProps> = ({ onOpenGuide, onOpenMaterials, onBlogCli
         
         <nav aria-label="Medident pages" className="mb-12 pt-10 border-t border-slate-200 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {SEO_LINKS.map(group => (
-            <div key={group.g}>
-              <h4 className="font-black text-slate-900 mb-3 uppercase tracking-[0.15em] text-[10px]">{group.g}</h4>
+            <details key={group.g}>
+              <summary className="font-bold text-slate-900 mb-3 text-sm cursor-pointer py-2">{group.g}</summary>
               <ul className="space-y-1.5 text-slate-500 text-xs leading-snug">
                 {group.l.map(link => (
                   <li key={link.h}><a href={link.h} className="hover:text-blue-600 transition-colors">{link.t}</a></li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
           <div><a href="/harta-e-faqes.html" className="text-xs font-bold text-blue-600 hover:underline">Harta e faqes / Sitemap</a></div>
         </nav>

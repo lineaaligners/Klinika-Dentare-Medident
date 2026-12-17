@@ -354,3 +354,38 @@
 .mdl .langs.reg{margin-top:10px}
 .mdl .apt{margin:48px 0 0}.mdl .apt img{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px;display:block}.mdl .apt figcaption{font-size:13px;color:#c7d3ff;margin-top:8px}
 @media (max-width:900px){.mdl .apt img{aspect-ratio:3/2}}
+
+/* Patient-first homepage */
+.mdl .lh .hp{color:#fff;font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:30em;text-shadow:0 1px 16px rgba(0,0,0,.35)}
+.mdl .lh .ctas{margin-top:0}
+.mdl .how{padding-top:96px;padding-bottom:0}
+.mdl .steps3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.mdl .steps3 li{counter-increment:s;border-top:2px solid var(--c);padding-top:20px}
+.mdl .steps3 li::before{content:counter(s);display:block;font-size:40px;font-weight:300;color:var(--c);line-height:1}
+.mdl .steps3 h3{font-size:26px;font-weight:600;line-height:1.15;margin:14px 0 8px;color:#0b1440}
+.mdl .steps3 p{color:#4a5275;font-size:17px;line-height:1.5}
+.mdl .wbox{margin-top:56px;background:var(--c);color:#fff;border-radius:24px;padding:34px 40px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.mdl .wbox h3{font-size:26px;font-weight:600;line-height:1.15}
+.mdl .wbox p{color:#dfe6ff;font-size:17px;line-height:1.5;margin-top:8px;max-width:34em}
+.mdl .wbox .ctas{margin-top:0;flex-wrap:nowrap}
+.mdl .card .inc{margin-top:16px;color:#2a3566;font-size:15px}
+.mdl .card.blue .inc{color:#fff}
+.mdl .card .pr{margin-top:14px}
+.mdl .card>div:first-child{flex:1}
+.mdl .more{margin-top:26px}
+.mdl .more summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:10px}
+.mdl .more summary::-webkit-details-marker{display:none}
+.mdl .more summary::after{content:"+";font-size:22px;font-weight:400}
+.mdl .more[open] summary::after{content:"\2212"}
+.mdl .more .langs{margin-top:8px}
+@media(max-width:820px){
+.mdl .how{padding-top:56px}
+.mdl .steps3{grid-template-columns:1fr;gap:26px}
+.mdl .wbox{flex-direction:column;align-items:stretch;padding:26px 22px;margin-top:36px;border-radius:20px}
+.mdl .wbox .ctas,.mdl .lh .ctas{flex-direction:column}
+.mdl .wbox .ctas a,.mdl .lh .ctas a{flex:none;width:100%}
+}
+.mdl .res{padding-top:120px}
+.mdl .lh .pill.ol{background:rgba(5,10,30,.45);border-color:rgba(255,255,255,.7)}
+.mdl .lhvid::after{background:linear-gradient(90deg,rgba(5,10,30,.68) 0%,rgba(5,10,30,.4) 45%,rgba(5,10,30,0) 78%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 10%)}
+@media(max-width:900px){.mdl .res{padding-top:70px}.mdl .lhvid::after{background:linear-gradient(180deg,rgba(5,10,30,.3),rgba(5,10,30,.6) 60%,rgba(5,10,30,.35) 88%,#fff)}}
