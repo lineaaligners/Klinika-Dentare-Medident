@@ -147,7 +147,7 @@ const App: React.FC = () => {
   // Update page title per view
   useEffect(() => {
     const titles: Record<View, string> = {
-      home: 'Dentist në Pejë – Medident | Implant 450 €, Kurorë zirkoni 150 €',
+      home: 'Dentist në Pejë – Klinika Dentare Medident | Konsultë falas',
       blog: 'Blog — Klinika Dentare Medident',
       academy: lang === 'en' ? 'Medident Academy — Clinical Courses, Pejë' : 'Medident Academy: kurse në implantologji në Pejë',
       tourism: lang === 'en' ? 'Dental Tourism Kosovo — Medident, Pejë' : 'Turizëm dental në Pejë, Kosovë – Medident',

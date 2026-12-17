@@ -64,6 +64,11 @@
   ],
   "redirects": [
     {
+      "source": "/:path(.*\\.html)/",
+      "destination": "/:path",
+      "permanent": true
+    },
+    {
       "source": "/implants.html",
       "destination": "/dental-implants-kosovo.html",
       "permanent": true
