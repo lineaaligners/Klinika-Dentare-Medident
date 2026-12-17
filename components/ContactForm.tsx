@@ -33,10 +33,10 @@ I found you on medident-ks.com`
   };
 
   const labels = {
-    title: lang === 'en' ? "Let's Design Your Smile Together" : "Le të Dizajnojmë Buzëqeshjen tuaj Së bashku",
+    title: lang === 'en' ? "Let's Design Your Smile Together" : "Na tregoni si mund t’ju ndihmojmë",
     desc: lang === 'en' 
       ? "Fill out the form and we will contact you on WhatsApp. Dr. Lendita reviews every case personally." 
-      : "Plotësoni formularin për një vlerësim kirurgjikal falas. Kryekirurgja jonë specialiste do të rishikojë rastin tuaj.",
+      : "Plotësoni formularin dhe ekipi ynë ju përgjigjet me hapin e radhës. Konsulta e parë është falas.",
     call: lang === 'en' ? "Call/WhatsApp" : "Telefon/WhatsApp",
     location: lang === 'en' ? "Location" : "Lokacioni",
     prishtina: lang === 'en' ? "Rr. Bajram Kelmendi, Pejë, Kosovo" : "Rr. Bajram Kelmendi, Pejë, Kosovë",
