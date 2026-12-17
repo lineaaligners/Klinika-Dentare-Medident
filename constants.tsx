@@ -352,7 +352,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'b1',
     title: {
       en: 'Why I Plan Every Implant in 3D Before I Touch the Patient',
-      sq: 'Pse e Planifikoj Çdo Implant në 3D Para se të Filloj'
+      sq: 'Pse e planifikoj çdo implant në 3D para se të filloj'
     },
     excerpt: {
       en: 'After 30 years in oral surgery, the single biggest shift in my practice has not been a new implant system — it has been the moment I stopped working from a 2D X-ray and started planning in three dimensions.',
@@ -404,7 +404,7 @@ Nëse po mendoni për implante, ose nëse ju kanë thënë se rasti juaj është
     id: 'b3',
     title: {
       en: 'From 16 Square Metres to 200. What 25 Years of Running This Clinic Taught Me.',
-      sq: 'Nga 16 Metra Katrorë në 200. Çfarë më Mësuan 25 Vite Drejtimi i Kësaj Klinike.'
+      sq: 'Nga 16 metra katrorë në 200. Çfarë më mësuan 25 vite drejtimi i kësaj klinike.'
     },
     excerpt: {
       en: 'In 1999 we had one dentist, one room, and a waiting area barely big enough for three chairs. I did not know then that I would still be here 25 years later — or that the clinic would grow into something none of us had dared to imagine.',
@@ -464,7 +464,7 @@ Që nga viti 1999`
     },
     authorId: '6',
     date: 'Jul 19, 2025',
-    image: '/team/arjeta-manager.jpg',
+    image: '/landing/blog-arjeta.jpg',
     category: { en: 'Our Story', sq: 'Historia Jonë' },
     readTime: { en: '5 min read', sq: '5 min lexim' }
   },
@@ -472,11 +472,11 @@ Që nga viti 1999`
     id: 'b4',
     title: {
       en: 'I Did Not Plan to Be Here. But I Chose to Stay.',
-      sq: 'Nuk E Kisha Planifikuar të Jem Këtu. Por Zgjodha të Qëndroj.'
+      sq: 'Nuk e kisha planifikuar të jem këtu. Por zgjodha të qëndroj.'
     },
     excerpt: {
       en: 'I was a dental student in Sarajevo when the war started. I finished my degree in Istanbul, came back to Kosovo, built a clinic from nothing, and in 2017 lost my husband to cancer. I kept going. This is not a story about success. It is a story about not stopping.',
-      sq: 'Isha studentë stomatologjie në Sarajevë kur filloi lufta. E mbarova diplomën në Istanbul, u ktheva në Kosovë dhe ndërtova një klinikë nga hiçi. Në vitin 2017 humba burrin nga kanceri. Vazhdova. Kjo nuk është një histori suksesi. Është një histori rreth mosndalesës.'
+      sq: 'Isha studente stomatologjie në Sarajevë kur filloi lufta. E mbarova diplomën në Istanbul, u ktheva në Kosovë dhe ndërtova një klinikë nga hiçi. Në vitin 2017 humba burrin nga kanceri. Vazhdova. Kjo nuk është një histori suksesi. Është një histori rreth mosndalesës.'
     },
     content: {
       en: `I was a dental student in Sarajevo when the war started. I was young, I was in the middle of my studies, and suddenly everything stopped. The city I had gone to in order to build a future became a place I had to leave. That is not a moment you plan for. That is a moment that plans you.
@@ -536,7 +536,7 @@ Themeluese, Klinika Dentare Medident, Pejë`
     id: 'b5',
     title: {
       en: 'What Changed When We Brought Aligners Into the Clinic.',
-      sq: 'Çfarë Ndryshoi Kur Sollëm Alignerët në Klinikë.'
+      sq: 'Çfarë ndryshoi kur sollëm alignerët në klinikë.'
     },
     excerpt: {
       en: 'For years, if a patient at Medident needed orthodontic treatment, we referred them. They would leave, spend months somewhere else, and come back. We never fully knew what happened in between. Linea Aligners changed that.',

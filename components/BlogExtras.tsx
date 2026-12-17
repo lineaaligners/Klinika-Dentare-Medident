@@ -40,7 +40,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
   },
   b4: {
     stats: [
-      { from: 1999, to: 2026, suffix: { en: '', sq: '' }, label: { en: 'the clinic since 1999', sq: 'klinika që nga 1999' } },
+      { from: 2026, to: 1999, suffix: { en: '', sq: '' }, label: { en: 'the year the clinic opened', sq: 'viti kur u hap klinika' } },
       { from: 0, to: 4000, suffix: { en: '+', sq: '+' }, label: { en: 'implants placed', sq: 'implante të vendosura' } },
       { from: 1990, to: 2004, suffix: { en: '', sq: '' }, label: { en: 'first implant by a woman in Kosovo', sq: 'implanti i parë nga një grua në Kosovë' } },
     ],
@@ -92,54 +92,31 @@ const CountUp: React.FC<{ from: number; to: number; suffix?: string }> = ({ from
 export const BlogStats: React.FC<{ extra?: BlogExtra; lang: string }> = ({ extra, lang }) => {
   if (!extra?.stats?.length) return null;
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-12 not-prose">
+    <div className="bp-stats">
       {extra.stats.map((s, i) => (
-        <Reveal key={i} delay={i * 0.12} className="bg-slate-900 text-white rounded-2xl p-6">
-          <div className="text-4xl md:text-5xl font-display font-black tracking-tight text-blue-400"><CountUp from={s.from} to={s.to} suffix={s.suffix?.[lang] ?? ''} /></div>
-          <div className="text-[10px] font-black uppercase tracking-widest text-slate-300 mt-2">{s.label[lang]}</div>
-        </Reveal>
+        <div key={i}>
+          <b><CountUp from={s.from} to={s.to} suffix={s.suffix?.[lang] ?? ''} /></b>
+          <span className="l">{s.label[lang]}</span>
+        </div>
       ))}
     </div>
   );
 };
 
-export const BlogQuote: React.FC<{ extra?: BlogExtra; lang: string }> = ({ extra, lang }) => {
-  if (!extra?.quote) return null;
-  return (
-    <motion.blockquote initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7, ease: 'easeOut' }}
-      className="not-prose my-14 py-10 px-8 md:px-12 border-l-8 border-blue-600 bg-blue-50 rounded-r-3xl">
-      <p className="text-2xl md:text-4xl font-display font-black text-slate-900 leading-tight tracking-tight">“{extra.quote[lang]}”</p>
-    </motion.blockquote>
-  );
-};
+export const BlogQuote: React.FC<{ extra?: BlogExtra; lang: string }> = ({ extra, lang }) =>
+  extra?.quote ? <blockquote><p>{extra.quote[lang]}</p></blockquote> : null;
 
 export const BlogTimeline: React.FC<{ extra?: BlogExtra; lang: string }> = ({ extra, lang }) => {
   if (!extra?.timeline?.length) return null;
-  return <TimelineInner extra={extra} lang={lang} />;
-};
-
-const TimelineInner: React.FC<{ extra: BlogExtra; lang: string }> = ({ extra, lang }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   return (
-    <div className="not-prose my-16 overflow-x-clip">
-      <p className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-600 mb-8">{lang === 'en' ? 'Timeline' : 'Rrugëtimi'}</p>
-      <div ref={ref} className="relative pl-10">
-        <div className="absolute left-3 top-0 bottom-0 w-[3px] bg-slate-200 rounded" />
-        <motion.div style={{ scaleY, transformOrigin: 'top' }} className="absolute left-3 top-0 bottom-0 w-[3px] bg-blue-600 rounded" />
-        <div className="space-y-10">
-          {extra.timeline!.map((t, i) => (
-            <motion.div key={i} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: 'easeOut' }} className="relative">
-              <motion.span initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }}
-                className="absolute -left-[35px] top-1 w-5 h-5 rounded-full bg-white border-4 border-blue-600" />
-              <div className="text-3xl md:text-4xl font-display font-black text-slate-900 tracking-tight">{t.year[lang]}</div>
-              <div className="text-sm font-black uppercase tracking-widest text-blue-600 mt-1">{t.title[lang]}</div>
-              <p className="text-slate-600 mt-2 leading-relaxed">{t.text[lang]}</p>
-            </motion.div>
-          ))}
+    <section className="bp-tl">
+      <h2>{lang === 'en' ? 'The path so far' : 'Rrugëtimi'}</h2>
+      {extra.timeline.map((t, i) => (
+        <div key={i}>
+          <b className="y">{t.year[lang]}</b>
+          <div><h3>{t.title[lang]}</h3><p>{t.text[lang]}</p></div>
         </div>
-      </div>
-    </div>
+      ))}
+    </section>
   );
 };

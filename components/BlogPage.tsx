@@ -2,19 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BLOG_POSTS, DOCTORS } from '../constants';
 import { BlogPost } from '../types';
 import { BLOG_EXTRAS, ReadingProgress, Reveal, BlogStats, BlogQuote, BlogTimeline } from './BlogExtras';
-import { 
-  ArrowLeft, 
-  Clock, 
-  Calendar, 
-  ChevronRight, 
-  BookOpen, 
-  Search, 
-  Filter, 
-  FileText,
-  UserCheck,
-  Tag,
-  Share2
-} from 'lucide-react';
+import './BlogPage.css';
 
 interface BlogPageProps {
   onBack: () => void;
@@ -23,226 +11,169 @@ interface BlogPageProps {
   onNavigatePost?: (id: string) => void;
 }
 
-const BlogPage: React.FC<BlogPageProps> = ({ onBack, lang, initialPostId, onNavigatePost }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [copied, setCopied] = useState(false);
-  const [activePost, setActivePost] = useState<BlogPost | null>(() => {
-    if (initialPostId) return BLOG_POSTS.find(p => p.id === initialPostId) ?? null;
-    return null;
-  });
+const WA = 'https://wa.me/38349772307';
+const FEATURED = 'b4';
+// Where the face sits in photos that get cropped.
+const POS: Record<string, React.CSSProperties> = { b1: { objectPosition: '50% 62%' } };
 
-  // Article title in the browser tab (and for Google, which reads the rendered title).
+const ARTICLES: [string, string][] = [
+  ['/artikuj/sa-kushton-implanti-ne-kosove.html', 'Sa kushton implanti në Kosovë në 2026?'],
+  ['/artikuj/a-dhemb-implanti.html', 'A dhemb implanti dentar?'],
+  ['/artikuj/implant-apo-ure.html', 'Implant apo urë dentare?'],
+  ['/artikuj/sa-zgjat-kurora-zirkoni.html', 'Sa zgjat kurora e zirkonit dhe si ta ruani'],
+];
+
+const MONTHS: Record<'en' | 'sq', string[]> = {
+  sq: ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+const fmtDate = (s: string, lang: 'en' | 'sq') => {
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? s : `${d.getDate()} ${MONTHS[lang][d.getMonth()]} ${d.getFullYear()}`;
+};
+const t = (r: Record<string, string>, lang: string) => r[lang] || r.en;
+const plain = (e: React.MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
+
+const BlogPage: React.FC<BlogPageProps> = ({ onBack, lang, initialPostId, onNavigatePost }) => {
+  const [copied, setCopied] = useState(false);
+  const [activePost, setActivePost] = useState<BlogPost | null>(() => BLOG_POSTS.find(p => p.id === initialPostId) ?? null);
+  const sq = lang === 'sq';
+
   // Deferred so it runs after the app-level title effect.
   useEffect(() => {
     if (!activePost) return;
-    const t = setTimeout(() => { document.title = `${activePost.title[lang] || activePost.title['en']} | Medident Blog`; }, 0);
-    return () => clearTimeout(t);
+    const id = setTimeout(() => { document.title = `${t(activePost.title, lang)} | Medident`; }, 0);
+    return () => clearTimeout(id);
   }, [activePost, lang]);
 
-  const categories = Array.from(new Set(BLOG_POSTS.map(post => post.category[lang])));
+  // Browser back/forward between the index and a post.
+  useEffect(() => {
+    const onPop = () => {
+      const m = window.location.pathname.match(/^\/blog(?:\/([^/]+))?\/?$/);
+      if (m) setActivePost(BLOG_POSTS.find(p => p.id === m[1]) ?? null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
-  const filteredPosts = BLOG_POSTS.filter(post => 
-    post.title[lang].toLowerCase().includes(searchQuery.toLowerCase()) ||
-    post.category[lang].toLowerCase().includes(searchQuery.toLowerCase())
+  const open = (post: BlogPost | null) => (e: React.MouseEvent) => {
+    if (!plain(e)) return;
+    e.preventDefault();
+    setActivePost(post);
+    onNavigatePost?.(post?.id ?? '');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+  const home = (e: React.MouseEvent) => { if (plain(e)) { e.preventDefault(); onBack(); } };
+
+  const header = (
+    <header className="bp-nav">
+      <a href="/" onClick={home}><img src="/landing/faffc33a18.png" alt="Medident" /></a>
+      <nav>
+        <a href="/" onClick={home}>{sq ? 'Klinika' : 'Clinic'}</a>
+        <a href="/blog" onClick={open(null)}>Blog</a>
+        <a className="bp-pill" href={WA}>{sq ? 'Rezervo konsultë falas' : 'Book a free consultation'}</a>
+      </nav>
+    </header>
+  );
+
+  const cta = (
+    <section className="bp-cta">
+      <h2>{sq ? 'Keni një pyetje për rastin tuaj?' : 'Have a question about your case?'}</h2>
+      <p>{sq ? 'Na shkruani në WhatsApp. Ju përgjigjet ekipi i klinikës, dhe konsulta e parë është falas.' : 'Write to us on WhatsApp. The clinic team answers, and the first consultation is free.'}</p>
+      <a className="bp-pill wh" href={WA}>{sq ? 'Na shkruani në WhatsApp' : 'Message us on WhatsApp'}</a>
+    </section>
+  );
+
+  const card = (post: BlogPost) => (
+    <a key={post.id} className="bp-card" href={`/blog/${post.id}`} onClick={open(post)}>
+      <img src={post.image} style={POS[post.id]} alt="" loading="lazy" decoding="async" />
+      <small>{t(post.category, lang)}</small>
+      <h3>{t(post.title, lang)}</h3>
+    </a>
   );
 
   if (activePost) {
     const author = DOCTORS.find(d => d.id === activePost.authorId);
+    const title = t(activePost.title, lang);
+    const ex = BLOG_EXTRAS[activePost.id];
+    const paras = t(activePost.content, lang).split('\n\n');
+    const qAt = Math.min(3, paras.length - 1);
+    const url = `${window.location.origin}/blog/${activePost.id}`;
+    const copy = () => {
+      const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done).catch(() => window.prompt('Link:', url));
+      else window.prompt('Link:', url);
+    };
     return (
-      <div className="min-h-screen bg-white animate-in fade-in duration-500">
-        <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <button 
-              onClick={() => { setActivePost(null); onNavigatePost?.(''); }}
-              className="flex items-center space-x-2 text-slate-400 hover:text-blue-600 transition-colors group"
-            >
-              <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-              <span className="text-[9px] font-black uppercase tracking-widest">{lang === 'en' ? 'Return to Feed' : 'Kthehu te Blogu'}</span>
-            </button>
-            <span className="text-lg font-display font-black tracking-tighter text-slate-900">
-              MEDIDENT<span className="text-blue-600">.</span>READ
-            </span>
-            <div className="hidden md:flex items-center space-x-4 text-[9px] font-black text-slate-400 uppercase tracking-widest">
-              <span>PRN-01 • ARTICLE</span>
+      <div className="bp">
+        <ReadingProgress />
+        {header}
+        <main>
+          <article>
+            <div className="bp-head">
+              <small>{t(activePost.category, lang)}</small>
+              <h1>{title}</h1>
+              <p className="bp-by">
+                {author && <img src={author.image} alt="" />}
+                <span><b>{author?.name}</b>{fmtDate(activePost.date, lang)}, {t(activePost.readTime, lang)}</span>
+              </p>
             </div>
-          </div>
-        </header>
-
-        <main className="pt-32 pb-32">
-          <article className="max-w-4xl mx-auto px-6">
-          <ReadingProgress />
-            <div className="mb-12 text-center">
-              <span className="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full mb-8">
-                {activePost.category[lang]}
-              </span>
-              <h1 className="text-4xl md:text-6xl font-display font-black text-slate-900 leading-[1.1] tracking-tight mb-8">
-                {activePost.title[lang] || activePost.title['en']}
-              </h1>
-              <div className="flex items-center justify-center space-x-8 text-[9px] font-black text-slate-400 uppercase tracking-widest">
-                <span className="flex items-center space-x-2"><Calendar size={12} /> <span>{activePost.date}</span></span>
-                <span className="flex items-center space-x-2"><Clock size={12} /> <span>{activePost.readTime[lang]}</span></span>
-              </div>
-            </div>
-
-            <div className="aspect-video rounded-3xl overflow-hidden mb-16 shadow-2xl">
-              <img src={activePost.image} className="w-full h-full object-cover" alt={activePost.title[lang] || activePost.title['en']} />
-            </div>
-
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-16">
-              <div className="lg:col-span-8">
-                <div className="prose prose-slate prose-lg max-w-none">
-                  <p className="text-xl font-medium text-slate-600 leading-relaxed mb-12 border-l-4 border-blue-600 pl-8 italic">
-                    {activePost.excerpt[lang] || activePost.excerpt['en']}
-                  </p>
-                  <div className="text-slate-700 leading-loose space-y-6 font-medium">
-                    {(() => {
-                      const paras = (activePost.content[lang] || activePost.content['en']).split('\n\n');
-                      const ex = BLOG_EXTRAS[activePost.id];
-                      const qAt = Math.min(3, paras.length - 1);
-                      return paras.map((para, i) => (
-                        <React.Fragment key={i}>
-                          <Reveal><p className="text-base md:text-lg leading-relaxed">{para}</p></Reveal>
-                          {i === 0 && <BlogStats extra={ex} lang={lang} />}
-                          {i === qAt && <BlogQuote extra={ex} lang={lang} />}
-                        </React.Fragment>
-                      ));
-                    })()}
-                  </div>
-                  <BlogTimeline key={activePost.id} extra={BLOG_EXTRAS[activePost.id]} lang={lang} />
-                </div>
-              </div>
-
-              <div className="lg:col-span-4">
-                <div className="sticky top-40 space-y-12">
-                  <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
-                    <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-[0.2em] mb-6">{lang === 'en' ? 'Author' : 'Autori'}</h4>
-                    <div className="flex items-center space-x-4 mb-6">
-                      <img src={author?.image} className="w-14 h-14 rounded-xl object-cover object-top" alt={author?.name} />
-                      <div>
-                        <p className="text-xs font-black text-slate-900 leading-none mb-1.5">{author?.name}</p>
-                        <p className="text-[9px] font-black text-blue-600 uppercase tracking-widest">{author?.role[lang]}</p>
-                      </div>
-                    </div>
-                    <p className="text-[10px] text-slate-500 font-medium leading-relaxed">
-                      {author?.bio[lang]}
-                    </p>
-                    <div className="mt-8 pt-8 border-t border-slate-100">
-                       <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest text-center">Klinika Dentare Medident · Pejë</p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                  <button
-                    onClick={() => {
-                      const url = `${window.location.origin}/blog/${activePost.id}?lang=${lang}`;
-                      const title = activePost.title[lang] || activePost.title['en'];
-                      if (navigator.share) {
-                        navigator.share({ title, url }).catch(() => {});
-                      } else {
-                        navigator.clipboard.writeText(url).then(() => alert(lang === 'en' ? 'Link copied!' : 'Linku u kopjua!'));
-                      }
-                    }}
-                    className="w-full flex items-center justify-center space-x-3 bg-slate-900 text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 transition-all">
-                    <Share2 size={16} />
-                    <span>{lang === 'en' ? 'Share' : 'Shpërndaje'}</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      const url = `${window.location.origin}/blog/${activePost.id}?lang=${lang}`;
-                      const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2000); };
-                      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done).catch(() => window.prompt('Copy link:', url)); } else { window.prompt('Copy link:', url); }
-                    }}
-                    className="w-full flex items-center justify-center space-x-3 border border-slate-300 text-slate-900 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:border-blue-600 hover:text-blue-600 transition-all">
-                    <span>{copied ? (lang === 'en' ? 'Copied ✓' : 'U kopjua ✓') : (lang === 'en' ? 'Copy link' : 'Kopjo linkun')}</span>
-                  </button>
-                  </div>
-                </div>
+            <img className="bp-cover" src={activePost.image} style={POS[activePost.id]} alt={title} />
+            <div className="bp-text">
+              <p className="bp-lead">{t(activePost.excerpt, lang)}</p>
+              {paras.map((para, i) => (
+                <React.Fragment key={i}>
+                  <Reveal><p>{para}</p></Reveal>
+                  {i === 0 && <BlogStats extra={ex} lang={lang} />}
+                  {i === qAt && <BlogQuote extra={ex} lang={lang} />}
+                </React.Fragment>
+              ))}
+              <BlogTimeline key={activePost.id} extra={ex} lang={lang} />
+              <div className="bp-share">
+                {typeof navigator !== 'undefined' && 'share' in navigator && (
+                  <button className="bp-pill" onClick={() => navigator.share({ title, url }).catch(() => {})}>{sq ? 'Shpërndaje' : 'Share'}</button>
+                )}
+                <button className="bp-pill line" onClick={copy}>{copied ? (sq ? 'U kopjua' : 'Copied') : (sq ? 'Kopjo linkun' : 'Copy link')}</button>
               </div>
             </div>
           </article>
+          <section className="bp-more">
+            <h2>{sq ? 'Lexoni edhe' : 'Read next'}</h2>
+            <div className="bp-grid">{BLOG_POSTS.filter(p => p.id !== activePost.id).map(card)}</div>
+          </section>
+          {cta}
         </main>
       </div>
     );
   }
 
+  const first = BLOG_POSTS.find(p => p.id === FEATURED) ?? BLOG_POSTS[0];
   return (
-    <div className="min-h-screen bg-white animate-in fade-in duration-500">
-      <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <button 
-            onClick={onBack}
-            className="flex items-center space-x-2 text-slate-400 hover:text-blue-600 transition-colors group"
-          >
-            <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-            <span className="text-[9px] font-black uppercase tracking-widest">{lang === 'en' ? 'Return to Clinic' : 'Kthehu në Klinikë'}</span>
-          </button>
-          <span className="text-lg font-display font-black tracking-tighter text-slate-900">
-            MEDIDENT<span className="text-blue-600">.</span>BLOG
-          </span>
-          <div className="hidden md:flex items-center space-x-4">
-            
-          </div>
+    <div className="bp">
+      {header}
+      <main>
+        <div className="bp-title">
+          <h1>{sq ? 'Nga klinika' : 'From the clinic'}</h1>
+          <p>{sq ? 'Histori dhe përvoja, të shkruara nga njerëzit që ju presin në Medident.' : 'Stories and experience, written by the people who welcome you at Medident.'}</p>
         </div>
-      </header>
-
-      <main className="pt-28 pb-32">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-16 border-b border-slate-100 pb-12">
-            <h1 className="text-4xl md:text-6xl font-display font-black text-slate-900 leading-[1.1] tracking-tight mb-6">
-              {lang === 'en' ? 'From the Clinic.' : 'Nga Klinika.'}
-            </h1>
-            <p className="text-slate-500 text-lg font-medium max-w-2xl">
-              {lang === 'en' ? 'Stories and clinical perspectives from the Medident team.' : 'Tregime dhe perspektiva klinike nga ekipi Medident.'}
-            </p>
+        <a className="bp-first" href={`/blog/${first.id}`} onClick={open(first)}>
+          <img src={first.image} alt="" decoding="async" />
+          <div>
+            <small>{DOCTORS.find(d => d.id === first.authorId)?.name}</small>
+            <h2>{t(first.title, lang)}</h2>
+            <p>{t(first.excerpt, lang)}</p>
+            <span className="bp-link">{sq ? 'Lexoni historinë' : 'Read the story'}</span>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-8 space-y-20">
-              {filteredPosts.map((post, idx) => {
-                const author = DOCTORS.find(d => d.id === post.authorId);
-                return (
-                  <article key={post.id} className="group border-b border-slate-50 pb-20 last:border-0">
-                    <div className="flex flex-col gap-6">
-                      <div className="w-full aspect-[16/9] rounded-xl overflow-hidden shadow-sm bg-slate-100 cursor-pointer" onClick={() => { setActivePost(post); onNavigatePost?.(post.id); }}>
-                        <img src={post.image} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={post.title[lang] || post.title['en']} />
-                      </div>
-                      <div className="flex flex-col h-full">
-                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-blue-600 bg-blue-50 px-3 py-1 rounded w-fit mb-4">{post.category[lang]}</span>
-                        <h2 className="text-2xl font-display font-black text-slate-900 mb-4 tracking-tight leading-tight group-hover:text-blue-600 transition-colors cursor-pointer" onClick={() => { setActivePost(post); onNavigatePost?.(post.id); }}>
-                          {post.title[lang] || post.title['en']}
-                        </h2>
-                        <p className="text-slate-500 text-sm font-medium mb-6 line-clamp-3">{post.excerpt[lang] || post.excerpt['en']}</p>
-                        <div className="mt-auto pt-6 flex items-center justify-between border-t border-slate-50">
-                          <div className="flex items-center space-x-3">
-                            <img src={author?.image} className="w-6 h-6 rounded-full object-cover object-top" alt={author?.name} />
-                            <span className="text-[9px] font-black text-slate-900 uppercase tracking-widest">{author?.name}</span>
-                          </div>
-                          <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest">{post.readTime[lang]}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            <aside className="lg:col-span-4 space-y-12">
-              <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
-                <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-[0.2em] mb-6 flex items-center"><Search size={14} className="mr-2 text-blue-600" /> {lang === 'en' ? 'Search' : 'Kërko'}</h4>
-                <input type="text" placeholder="..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs outline-none focus:ring-1 focus:ring-blue-600" />
-              </div>
-              <div className="p-8">
-                <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-[0.2em] mb-8 flex items-center"><Tag size={14} className="mr-2 text-blue-600" /> {lang === 'en' ? 'Taxonomy' : 'Taksonomia'}</h4>
-                <div className="space-y-4">
-                  {categories.map((cat, i) => (
-                    <button key={i} onClick={() => setSearchQuery(cat)} className="w-full flex justify-between text-xs font-bold text-slate-500 hover:text-blue-600 uppercase tracking-widest">
-                      <span>{cat}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </aside>
+        </a>
+        <div className="bp-grid">{BLOG_POSTS.filter(p => p.id !== first.id).map(card)}</div>
+        <section className="bp-arts">
+          <h2>{sq ? 'Përgjigje për trajtimet' : 'Treatment answers'}</h2>
+          <div>
+            {ARTICLES.map(([u, n]) => <a key={u} href={u}>{n}</a>)}
+            <a className="bp-link" href="/artikuj.html">{sq ? 'Të gjithë artikujt' : 'All articles'}</a>
           </div>
-        </div>
+        </section>
+        {cta}
       </main>
     </div>
   );
