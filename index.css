@@ -55,7 +55,10 @@
   z-index: 50;
   background: radial-gradient(
     600px circle at var(--x) var(--y),
-    rgba(37, 99, 235, 0.05),
+    rgba(76, 90, 53, 0.05),
     transparent 80%
   );
 }
+
+/* Brand olive replaces the old cobalt everywhere in the app */
+:root{--color-blue-50:#f4f5ef;--color-blue-100:#e8ecdc;--color-blue-200:#d5dcc2;--color-blue-400:#93a274;--color-blue-500:#66764a;--color-blue-600:#4c5a35;--color-blue-700:#3c4829;--color-blue-800:#2f381f;--color-blue-900:#262b1d}

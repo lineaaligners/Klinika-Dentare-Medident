@@ -16,9 +16,9 @@
   '.mdl .gal img,.md26 main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}',
   
   '.mdl .pill,.mdpill,.md26 .btn{transition:transform .25s,box-shadow .25s}',
-  '.mdl .pill:hover,.mdpill:hover,.md26 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,40,224,.28)}',
+  '.mdl .pill:hover,.mdpill:hover,.md26 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(62,74,43,.28)}',
   '.mdl .play i{animation:mdpulse 2.4s infinite}',
-  '@keyframes mdpulse{0%{box-shadow:0 0 0 0 rgba(0,40,224,.35)}70%{box-shadow:0 0 0 14px rgba(0,40,224,0)}100%{box-shadow:0 0 0 0 rgba(0,40,224,0)}}',
+  '@keyframes mdpulse{0%{box-shadow:0 0 0 0 rgba(62,74,43,.35)}70%{box-shadow:0 0 0 14px rgba(62,74,43,0)}100%{box-shadow:0 0 0 0 rgba(62,74,43,0)}}',
   '.mdhl h1 .wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .12em;margin-bottom:-.12em}.mdhl h1 .wd>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}',
   '.mdhl.in h1 .wd>span{transform:none}'
   ].join('');

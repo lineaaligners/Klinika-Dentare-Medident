@@ -392,7 +392,7 @@
 @media(min-width:821px){.mdl .g2{margin-top:40px;margin-bottom:-50px}}
 
 /* Boutique direction: olive from the clinic's own logo and walls, serif headings, people first */
-body:has(.mdl){--color-blue-50:#f4f5ef;--color-blue-100:#e8ecdc;--color-blue-200:#d5dcc2;--color-blue-400:#93a274;--color-blue-500:#66764a;--color-blue-600:#4c5a35;--color-blue-700:#3c4829;--color-blue-800:#2f381f;--color-blue-900:#262b1d}
+
 .mdl h2,.mdl .bigr{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;font-size:clamp(42px,4.8vw,72px)!important;line-height:1.02!important;letter-spacing:-.01em!important;color:#262b1d}
 .mdl .intl h2{color:#fff}
 .mdl .lnav .dk{filter:brightness(0) opacity(.82)}
@@ -426,10 +426,10 @@ body:has(.mdl){--color-blue-50:#f4f5ef;--color-blue-100:#e8ecdc;--color-blue-200
 .mdl .tgrid>div:first-child .ph{aspect-ratio:1/.95}
 .mdl .sec{padding-top:64px!important}
 }
-body:has(.mdl) #contact .bg-slate-900,body:has(.mdl) #contact .bg-slate-800{background:#333c24}
-body:has(.mdl) #contact .bg-slate-900 svg{color:#d5dcc2}
-body:has(.mdl) #contact button svg{color:#fff}
-body:has(.mdl) #contact h2,body:has(.mdl) #contact h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+#contact .bg-slate-900,#contact .bg-slate-800{background:#333c24}
+#contact .bg-slate-900 svg{color:#d5dcc2}
+#contact button svg{color:#fff}
+#contact h2,#contact h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
 
 .mdl .story{display:block}
 .mdl .stx{display:flex;justify-content:space-between;align-items:end;gap:60px;margin-bottom:48px}
