@@ -113,8 +113,8 @@ export const DOCTORS: Doctor[] = [
     image: '/team/lendita-nallbani.jpg',
     specialties: ['Oral Surgery', 'Implantology'],
     education: {
-      en: ['Dentistry, Istanbul University (Çapa)', 'Specialization in Oral Surgery'],
-      sq: ['Stomatologji, Universiteti i Stambollit (Çapa)', 'Specializimi në Kirurgji Orale']
+      en: ['Dentistry, Istanbul University (Çapa)', 'Specialization in Oral Surgery, Prishtina'],
+      sq: ['Stomatologji, Universiteti i Stambollit (Çapa)', 'Specializimi në Kirurgji Orale, Prishtinë']
     },
     experience: { en: 'Founder & Chief Oral Surgeon', sq: 'Themeluese & Kryekirurge Orale' },
     languages: ['Albanian', 'English'],
