@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirë se vini në Medident · Wi-Fi</title>
+<meta name="robots" content="noindex, nofollow"><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fc;color:#14213d;line-height:1.55}
+.w{max-width:520px;margin:0 auto;padding:0 18px}
+header{background:#0b3d91;color:#fff;padding:34px 0 30px;text-align:center}
+.logo{font-weight:800;font-size:1.7rem;letter-spacing:.02em}.sub{font-size:.72rem;letter-spacing:.25em;opacity:.8}
+h1{font-size:1.45rem;margin:18px 0 4px}.ok{display:inline-block;background:#fff;color:#0b3d91;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:30px;margin-top:10px}
+header p{margin:6px 0 0;opacity:.9}
+.lang{display:flex;justify-content:center;gap:8px;margin:16px 0 0}.lang button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}.lang button.a{background:#fff;color:#0b3d91}
+.c{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 12px rgba(11,61,145,.08)}
+.c h2{font-size:1.1rem;margin:0 0 6px}.c p{margin:0 0 12px;color:#4a5670;font-size:.95rem}
+.btn{display:block;text-align:center;background:#0b3d91;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin-top:8px}
+.btn.g{background:#1f9d55}.btn.o{background:#fff;color:#0b3d91;border:2px solid #0b3d91}
+ul{margin:0;padding-left:18px;color:#4a5670;font-size:.95rem}li{margin:4px 0}
+footer{text-align:center;color:#7a859c;font-size:.85rem;padding:10px 0 34px}footer a{color:#0b3d91}
+[data-l]{display:none}body.sq [data-l=sq],body.en [data-l=en]{display:block}body.sq span[data-l=sq],body.en span[data-l=en]{display:inline}
+</style></head>
+<body class="sq">
+<header><div class="w">
+<div class="logo">medident</div><div class="sub">KLINIKA DENTARE · PEJË</div>
+<div class="ok"><span data-l="sq">✓ Jeni lidhur me Wi-Fi</span><span data-l="en">✓ You're connected</span></div>
+<h1 data-l="sq">Mirë se vini!</h1><h1 data-l="en">Welcome!</h1>
+<p data-l="sq">Faleminderit që jeni te ne. Shfletoni lirshëm gjatë pritjes.</p>
+<p data-l="en">Thank you for being with us. Enjoy browsing while you wait.</p>
+<div class="lang"><button class="a" onclick="L('sq',this)">Shqip</button><button onclick="L('en',this)">English</button></div>
+</div></header>
+<main class="w">
+<div class="c">
+<h2 data-l="sq">⭐ Si po ju duket vizita?</h2><h2 data-l="en">⭐ How is your visit?</h2>
+<p data-l="sq">Një vlerësim i sinqertë në Google u ndihmon pacientëve të tjerë dhe neve të përmirësohemi. Zgjat 30 sekonda.</p>
+<p data-l="en">An honest Google review helps other patients and helps us improve. It takes 30 seconds.</p>
+<a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJffIry8P9UhMRcuKvEDtfxnA" target="_blank" rel="noopener" onclick="E('wifi_review')"><span data-l="sq">Lini një vlerësim në Google</span><span data-l="en">Leave a Google review</span></a>
+</div>
+<div class="c">
+<h2 data-l="sq">💬 Na shkruani në WhatsApp</h2><h2 data-l="en">💬 Message us on WhatsApp</h2>
+<p data-l="sq">Për termine, pyetje ose kontroll pas trajtimit. Përgjigjemi brenda 15 minutave në orarin e punës.</p>
+<p data-l="en">For appointments, questions or aftercare. We reply within 15 minutes during opening hours.</p>
+<a class="btn g" href="https://wa.me/38349272803" onclick="E('wifi_whatsapp')">WhatsApp +383 49 272 803</a>
+</div>
+<div class="c">
+<h2 data-l="sq">🦷 Shërbimet tona</h2><h2 data-l="en">🦷 Our services</h2>
+<ul data-l="sq"><li>Implante dentare me pasaportë implanti</li><li>Kurora zirkoni</li><li>Aligners transparentë</li><li>Pastrim profesional dhe kontrolle falas</li></ul>
+<ul data-l="en"><li>Dental implants with an implant passport</li><li>Zirconia crowns</li><li>Clear aligners</li><li>Professional cleaning and free check-ups</li></ul>
+<a class="btn o" href="/" onclick="E('wifi_site')"><span data-l="sq">Shiko faqen e Medident</span><span data-l="en">Visit the Medident website</span></a>
+</div>
+</main>
+<footer>Klinika Dentare Medident · Rruga "Bajram Kelmendi", Pejë<br><span data-l="sq">Që nga 1999</span><span data-l="en">Since 1999</span> · <a href="/privatesia.html">Privatësia</a></footer>
+<script>
+function L(l,b){document.body.className=l;document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('a'));b.classList.add('a')}
+function E(n){try{window.va&&window.va('event',{name:n})}catch(e){}}
+if(!/^sq/i.test(navigator.language||'sq'))L('en',document.querySelectorAll('.lang button')[1]);
+</script>
+<script src="/track.js" defer></script></body></html>
