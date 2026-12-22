@@ -2402,6 +2402,20 @@ const LOOKS = [
     cm: [[0, .02], [.3, .27], [.75, .79], [1, .975]], ts: [0.006, -0.022], th: [0.006, 0.020], fx: { grain: 22, grainSize: 26, grainRough: 45 } },
   { id: 'amber', legacy: true, fam: 'Warm', name: 'Amberline', tag: 'warm print', adj: { contrast: 8, highlights: -12, shadows: 8, temp: 14, vibrance: 6 }, mtx: xt([.06, -.02], [.03, .02], [-.02, .08]), sat: .02,
     cm: [[0, .02], [.3, .29], [.75, .79], [1, .98]], cr: [[0, .01], [.5, .53], [1, 1]], cb: [[0, 0], [.5, .46], [1, .93]], ts: [0.010, 0.004], th: [0.004, 0.026], fx: { grain: 12, grainSize: 22, grainRough: 35, bloom: 8 } },
+  // Digicam: compact-camera looks (Canon G7X style): on-camera flash, punchy CCD colour, cool-bright whites
+  { id: 'g7x', fam: 'Digicam', name: 'G7X Flash', tag: 'flash, glossy', adj: { exposure: 0.12, contrast: 22, highlights: -8, shadows: -6, whites: 18, blacks: -14, clarity: 6, vibrance: 10, temp: -3 }, mtx: xt([-.02, .0], [.0, -.01], [.01, .02]), sat: .08,
+    hsl: [[0, 6, 2], [-2, -4, 6], [-6, 4, 2], [0, 6, -4], [0, 8, 0], [-4, 12, -6], [0, 0, 0], [0, 6, 0]],
+    cm: [[0, 0], [.18, .13], [.5, .52], [.82, .9], [1, 1]], cb: [[0, .02], [.5, .5], [1, 1]], ts: [-0.006, 0.004], th: [-0.004, 0.006], fx: { grain: 6, grainSize: 10, grainRough: 25, vignette: -18, bloom: 6 } },
+  { id: 'g7xday', fam: 'Digicam', name: 'G7X Daylight', tag: 'clean, bright', adj: { exposure: 0.15, contrast: 14, highlights: -16, shadows: 10, whites: 10, vibrance: 12, temp: 2 }, mtx: xt([.0, .0], [.0, .0], [.0, .02]), sat: .06,
+    hsl: [[0, 4, 0], [0, -2, 4], [-4, 6, 2], [-6, 10, -4], [0, 10, 0], [-6, 14, -6], [0, 0, 0], [0, 0, 0]],
+    cm: [[0, .01], [.25, .23], [.5, .52], [.8, .85], [1, 1]], ts: [0.0, 0.0], th: [0.004, 0.008], fx: { grain: 4, grainSize: 10, grainRough: 20, vignette: -8 } },
+  { id: 'ccd', fam: 'Digicam', name: 'CCD 2005', tag: 'Y2K digicam', adj: { contrast: 18, highlights: 6, shadows: -4, whites: 14, blacks: -6, clarity: -4, temp: -6, tint: 4 }, mtx: xt([-.04, .03], [.02, -.04], [.06, .02]), sat: .14,
+    hsl: [[0, 10, 0], [4, 6, 4], [-8, 10, 4], [10, 14, -6], [-6, 16, 0], [-8, 18, -4], [0, 10, 0], [0, 10, 0]],
+    cm: [[0, .02], [.2, .17], [.5, .53], [.85, .94], [1, 1]], cb: [[0, .04], [.5, .52], [1, .99]], ts: [-0.008, 0.010], th: [-0.002, -0.004], fx: { grain: 14, grainSize: 12, grainRough: 55, vignette: -10, bloom: 14, ca: 10 } },
+  { id: 'nightflash', fam: 'Digicam', name: 'Night Flash', tag: 'party flash', adj: { exposure: 0.05, contrast: 30, highlights: -4, shadows: -20, whites: 22, blacks: -30, vibrance: 8, temp: -4 }, mtx: xt([-.02, .0], [.0, -.02], [.02, .04]), sat: .06,
+    cm: [[0, 0], [.2, .1], [.5, .5], [.85, .93], [1, 1]], cb: [[0, .03], [.4, .42], [1, 1]], ts: [-0.010, 0.006], th: [0.0, 0.004], fx: { grain: 10, grainSize: 12, grainRough: 40, vignette: -34, bloom: 10, halation: 6 } },
+  { id: 'pocket', fam: 'Digicam', name: 'Pocket Faded', tag: 'soft compact', adj: { contrast: -6, highlights: -20, shadows: 14, exposure: 0.1, temp: 4, vibrance: -4 }, mtx: xt([.05, .02], [.04, .03], [.03, .06]), sat: -.08,
+    cm: [[0, .06], [.3, .32], [.75, .78], [1, .95]], cb: [[0, .03], [.5, .48], [1, .93]], ts: [0.006, 0.004], th: [0.010, 0.014], fx: { grain: 12, grainSize: 14, grainRough: 40, vignette: -12, bloom: 12 } },
   // round 5: looks with a distinct sky and foliage response each (hsl bands: red, orange, yellow, green, aqua, blue, purple, magenta)
   { id: 'saturday', fam: 'Classic', name: 'Saturday 64', tag: 'rich colour', adj: { contrast: 14, highlights: -12, shadows: 4, vibrance: 6 }, mtx: xt([-.03, -.01], [-.02, -.02], [-.01, -.04]), sat: .02,
     hsl: [[2, 10, -4], [0, 0, 0], [-4, 6, -2], [-8, 10, -8], [0, 6, -4], [-4, 16, -8], [0, 0, 0], [0, 6, 0]],
@@ -4773,7 +4787,7 @@ function dialCfg(k, extra) {
 const SNAME = { exposure: 'Brightness', temp: 'Warmth', lookAmt: 'Intensity', vignette: 'Vignette', ca: 'Fringe', diffuse: 'Soft focus', tilt: 'Tilt-shift', motion: 'Motion', leak: 'Light leak' };
 
 // ---- looks in families ------------------------------------------------------------------------
-const FAMS = ['Classic', 'Warm', 'Cool', 'Faded', 'Cinematic', 'Night', 'Mono'];
+const FAMS = ['Digicam', 'Classic', 'Warm', 'Cool', 'Faded', 'Cinematic', 'Night', 'Mono'];
 function stripLooks() { const out = [LOOKS[0]]; if (S.cur && S.cur.claudeLooks) out.push(...S.cur.claudeLooks); for (const L of LOOKS) if (L.fam === MY_FAM) out.push(L); for (const f of FAMS) for (const L of LOOKS) if (L.fam === f && !L.legacy && !L.mine) out.push(L); return out; }
 let SL = null;   // the strip's state
 function lookThumbDone(id) { if (!SL) return; const c = SL.cells.find(c => c.L.id === id); if (!c) return; const src = lookCanvas[id], x = c.cv.getContext('2d'); if (!src || !src.width) return;
