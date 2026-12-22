@@ -1,6 +1,37 @@
 <!doctype html><html><head>
 <base href="/studio/">
-<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="/studio/manifest.webmanifest">
+<meta name="theme-color" content="#0c0c0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Photo Studio">
+<link rel="apple-touch-icon" href="/studio/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/studio/icon-192.png">
+<style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+#mps-inst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:99999;display:none;align-items:center;gap:10px;background:#1d1d1d;color:#eee;border:1px solid #333;border-radius:14px;padding:10px 12px;font:500 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+#mps-inst img{width:36px;height:36px;border-radius:9px}#mps-inst b{display:block;font-weight:600}#mps-inst span{color:#aaa;font-size:12px}#mps-inst button{border:0;border-radius:9px;height:34px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer}#mps-inst .y{background:#2fb5a9;color:#05211f}#mps-inst .n{background:transparent;color:#999}</style>
+<script>
+(function(){
+  var standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator) addEventListener('load', function(){ navigator.serviceWorker.register('/studio/sw.js', { scope: '/studio' }).catch(function(){}); });
+  if (standalone) return;
+  var dismissed = false; try { dismissed = localStorage.getItem('mps-inst-off') === '1'; } catch (e) {}
+  if (dismissed) return;
+  var deferred = null, ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function bar(text, sub, cta){
+    var d = document.getElementById('mps-inst'); if (!d) { d = document.createElement('div'); d.id = 'mps-inst'; document.body.appendChild(d); }
+    d.innerHTML = '<img src="/studio/icon-192.png" alt=""><div style="flex:1;min-width:0"><b>' + text + '</b><span>' + sub + '</span></div>' + (cta ? '<button class="y">' + cta + '</button>' : '') + '<button class="n">✕</button>';
+    d.style.display = 'flex';
+    d.querySelector('.n').onclick = function(){ d.style.display = 'none'; try { localStorage.setItem('mps-inst-off', '1'); } catch (e) {} };
+    var y = d.querySelector('.y'); if (y) y.onclick = function(){ d.style.display = 'none'; if (deferred) { deferred.prompt(); deferred = null; } };
+  }
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; bar('Install Photo Studio', 'Opens full screen like an app', 'Install'); });
+  if (ios && matchMedia('(pointer: coarse)').matches) addEventListener('load', function(){ setTimeout(function(){ bar('Add to Home Screen', 'Tap Share \u2191 then \u201cAdd to Home Screen\u201d'); }, 1500); });
+})();
+</script>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Medident Photo Studio Pro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A professional photo editor in the style of Lightroom, set up for dental clinical photography. Import photos including RAW, adjust light, colour and detail, crop and straighten, cull a library and export. Dark neutral workbench.">
