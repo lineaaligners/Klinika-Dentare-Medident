@@ -1,5 +1,5 @@
 // Medident Photo Studio: works offline after the first visit. Page: network first; library files: cache first.
-const C = 'mps-v1';
+const C = 'mps-v2';
 const CORE = ['/studio', '/studio/manifest.webmanifest', '/studio/icon-192.png', '/studio/icon-512.png',
   '/studio/lib/flashraw/browser.js', '/studio/lib/flashraw/core.js', '/studio/lib/flashraw/errors.js', '/studio/lib/flashraw/flashraw_bindgen.js',
   '/studio/lib/flashraw/threads.js', '/studio/lib/flashraw/worker-entry.browser.js', '/studio/lib/flashraw/worker-protocol.js', '/studio/lib/flashraw/worker.browser.js'];
