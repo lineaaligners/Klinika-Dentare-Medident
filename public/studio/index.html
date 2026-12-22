@@ -4482,7 +4482,7 @@ const BUILTIN_PRESETS = [
   { name: 'Matte fade', P: { contrast: -8, saturation: -14, curve: { rgb: [[0, 0.08], [0.28, 0.27], [0.75, 0.78], [1, 0.95]], r: [[0, 0], [1, 1]], g: [[0, 0], [1, 1]], b: [[0, 0.03], [1, 0.96]] }, grain: 22, vignette: -12 } },
   { name: 'Teal and amber', P: { contrast: 12, vibrance: 14, hsl: [[0, 0, 0], [-6, 12, 0], [-14, -10, 0], [30, -30, -8], [8, 10, -6], [-12, 6, -8], [0, -30, 0], [0, -20, 0]], grade: { sh: [215, 22, 0], mid: [0, 0, 0], hi: [72, 18, 0], blend: 55, balance: 6 } } }
 ];
-const DENTAL_PRESETS = [{"name": "Clinical intraoral", "note": "Neutral record shot: even light, true colour, crisp detail. Safe for clinical records.", "group": "Dental", "P": {"exposure": 0.15, "contrast": 12, "highlights": -25, "shadows": 25, "whites": 12, "blacks": -8, "vibrance": 6, "texture": 15, "sharpen": 35, "sharpMask": 40, "hsl": [[0, -8, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Polarized shade", "note": "For cross-polarized shade photos to the lab: no glare look, more internal detail, colour left alone.", "group": "Dental", "P": {"contrast": 10, "highlights": -20, "clarity": 20, "texture": 25, "dehaze": 8, "sharpen": 40, "sharpMask": 35}}, {"name": "Contrastor black", "note": "Dramatic anterior shot on a black contrastor: deep blacks, bright enamel, strong texture.", "group": "Dental", "P": {"contrast": 28, "highlights": -35, "shadows": -10, "whites": 15, "blacks": -45, "clarity": 12, "texture": 18, "sharpen": 45, "sharpMask": 30, "vibrance": 8, "vignette": -15, "hsl": [[0, 0, 0], [0, -10, 0], [0, -25, 10], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Enamel mono", "note": "Black and white that shows enamel texture, cracks and translucency.", "group": "Dental", "P": {"saturation": -100, "contrast": 30, "clarity": 25, "texture": 35, "blacks": -30, "whites": 10, "sharpen": 40}}, {"name": "Occlusal mirror", "note": "Brightens mirror occlusals and buccals and lifts the shadows at the back.", "group": "Dental", "P": {"exposure": 0.25, "contrast": 10, "highlights": -30, "shadows": 30, "dehaze": 10, "sharpen": 35, "temp": -4}}, {"name": "Smile portrait soft", "note": "Extraoral smile portrait: soft skin, warm natural tones.", "group": "Dental", "P": {"exposure": 0.1, "contrast": -6, "highlights": -20, "shadows": 15, "texture": -12, "clarity": -8, "vibrance": 10, "hsl": [[0, 0, 0], [0, -4, 8], [0, -20, 8], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Smile for social", "note": "Bright, punchy look for Instagram. Cleans up yellow on teeth, so don't use it for clinical records or honest before/afters.", "group": "Dental", "P": {"exposure": 0.2, "contrast": 14, "highlights": -15, "shadows": 18, "whites": 18, "vibrance": 12, "clarity": 8, "hsl": [[0, 6, 0], [0, -8, 0], [0, -35, 18], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}];
+const DENTAL_PRESETS = [{"name": "Clinical intraoral", "note": "Neutral record shot: even light, true colour, crisp detail. Safe for clinical records.", "group": "Dental", "P": {"exposure": 0.15, "contrast": 12, "highlights": -25, "shadows": 25, "whites": 12, "blacks": -8, "vibrance": 6, "texture": 15, "sharpen": 35, "sharpMask": 40, "hsl": [[0, -8, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Polarized shade", "note": "For cross-polarized shade photos to the lab: no glare look, more internal detail, colour left alone.", "group": "Dental", "P": {"contrast": 10, "highlights": -20, "clarity": 20, "texture": 25, "dehaze": 8, "sharpen": 40, "sharpMask": 35}}, {"name": "Contrastor black", "note": "Dramatic anterior shot on a black contrastor: deep blacks, bright enamel, strong texture.", "group": "Dental", "P": {"contrast": 28, "highlights": -35, "shadows": -10, "whites": 15, "blacks": -45, "clarity": 12, "texture": 18, "sharpen": 45, "sharpMask": 30, "vibrance": 8, "vignette": -15, "hsl": [[0, 0, 0], [0, -10, 0], [0, -25, 10], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Enamel mono", "note": "Black and white that shows enamel texture, cracks and translucency.", "group": "Dental", "P": {"saturation": -100, "contrast": 30, "clarity": 25, "texture": 35, "blacks": -30, "whites": 10, "sharpen": 40}}, {"name": "Occlusal mirror", "note": "Brightens mirror occlusals and buccals and lifts the shadows at the back.", "group": "Dental", "P": {"exposure": 0.25, "contrast": 10, "highlights": -30, "shadows": 30, "dehaze": 10, "sharpen": 35, "temp": -4}}, {"name": "Smile portrait soft", "note": "Extraoral smile portrait: soft skin, warm natural tones.", "group": "Dental", "P": {"exposure": 0.1, "contrast": -6, "highlights": -20, "shadows": 15, "texture": -12, "clarity": -8, "vibrance": 10, "hsl": [[0, 0, 0], [0, -4, 8], [0, -20, 8], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "Smile for social", "note": "Bright, punchy look for Instagram. Cleans up yellow on teeth, so don't use it for clinical records or honest before/afters.", "group": "Dental", "P": {"exposure": 0.2, "contrast": 14, "highlights": -15, "shadows": 18, "whites": 18, "vibrance": 12, "clarity": 8, "hsl": [[0, 6, 0], [0, -8, 0], [0, -35, 18], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "DP Contrastor pro", "note": "Dentiphoto style on a black contrastor: deep black, bright enamel, pink gingiva, crisp edges. Use step 2 in Photography for a pure black background.", "group": "Dental", "P": {"contrast": 30, "highlights": -35, "shadows": -15, "whites": 20, "blacks": -60, "clarity": 15, "texture": 25, "sharpen": 50, "sharpMask": 30, "vibrance": 6, "hsl": [[0, 6, 2], [0, -12, 0], [0, -18, 6], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "DP Honest before / after", "note": "The same light on before and after: neutral colour, recovered highlights, a little detail. Apply to both photos so the change you show is real.", "group": "Dental", "P": {"exposure": 0.1, "contrast": 8, "highlights": -25, "shadows": 18, "whites": 8, "texture": 12, "sharpen": 35, "sharpMask": 40}}, {"name": "DP Veneer detail", "note": "Close-up of veneers and crowns: surface texture, incisal translucency and margins without glare.", "group": "Dental", "P": {"contrast": 14, "highlights": -45, "shadows": 10, "clarity": 20, "texture": 40, "dehaze": 6, "sharpen": 55, "sharpMask": 35, "hsl": [[0, 0, 0], [0, -6, 0], [0, -10, 4], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "DP Pink gingiva", "note": "Healthy-looking soft tissue for aesthetic cases: cleaner pinks and less yellow-orange cast. Not for perio records.", "group": "Dental", "P": {"exposure": 0.08, "contrast": 10, "highlights": -20, "shadows": 12, "vibrance": 8, "hsl": [[4, 10, 4], [0, -14, 2], [0, -15, 6], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "DP White studio portrait", "note": "Face and smile portrait for a white background: airy light, soft skin, clean whites. Pair with White background in Photography.", "group": "Dental", "P": {"exposure": 0.3, "contrast": 6, "highlights": -12, "shadows": 22, "whites": 25, "blacks": -6, "texture": -12, "clarity": -6, "vibrance": 8, "hsl": [[0, 0, 0], [0, -4, 6], [0, -12, 6], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]}}, {"name": "DP Dark studio portrait", "note": "Moody portrait on black for reels and covers: rich contrast, dark edges, smile stays bright.", "group": "Dental", "P": {"exposure": -0.05, "contrast": 22, "highlights": -25, "shadows": -8, "whites": 15, "blacks": -40, "clarity": 10, "texture": 6, "vignette": -25, "vibrance": 4}}, {"name": "DP Retractor frontal", "note": "Frontal shot with cheek retractors: lifts the dark corners, keeps true tooth colour, sharp midline.", "group": "Dental", "P": {"exposure": 0.18, "contrast": 10, "highlights": -28, "shadows": 32, "whites": 10, "dehaze": 6, "texture": 15, "sharpen": 40, "sharpMask": 35, "vignette": 10}}];
 function applyDevelop(d, label) { // replace the develop settings, keep framing and masks, as one undoable step
   cancelTweens(); const base = newP(); base.geo = JSON.parse(JSON.stringify(P.geo)); base.masks = cloneP(P).masks; base.spots = cloneP(P).spots;
   const t = sanitizeRecipe(Object.assign({}, d, { geo: undefined, masks: undefined }), base); t.geo = base.geo; t.masks = base.masks;
@@ -9069,7 +9069,7 @@ function openDental(tab) {
 .dseg{display:flex;flex-wrap:wrap;gap:4px}.dseg button{border:1px solid var(--ln2);background:var(--bg2);border-radius:7px;height:34px;padding:0 10px}.dseg button.on{background:var(--t1);color:var(--bg0)}
 .dent .dt{font-size:12px;color:var(--t3)}@media(max-width:700px){.dent{grid-template-columns:minmax(0,1fr)}}</style>
 <div class="pv"><canvas id="d-cv"></canvas><input type="range" id="d-pos" min="0.05" max="0.95" step="0.01" value="${DENT.pos}" aria-label="Split position"></div>
-<div class="sd">${seg('d-tab', [['ph', 'Photography'], ['ba', 'Before / after'], ['se', 'Series sheet'], ['sd', 'Smile design']], tab || 'ba')}
+<div class="sd">${seg('d-tab', [['ph', 'Photography'], ['vd', 'Video reel'], ['ba', 'Before / after'], ['se', 'Series sheet'], ['sd', 'Smile design']], tab || 'ba')}
 <div id="d-ba"><label>Before<select id="d-a">${opts(DENT.a)}</select></label><label>After<select id="d-b">${opts(DENT.b)}</select></label>
 <span class="dt">Layout</span>${seg('d-lay', [['side', 'Side by side'], ['stack', 'Stacked'], ['split', 'Slider']], DENT.lay)}
 <span class="dt">Format</span>${seg('d-fmt', [[1350, 'Feed 4:5'], [1080, 'Square'], [1920, 'Story 9:16']], DENT.h)}
@@ -9085,7 +9085,7 @@ function openDental(tab) {
   const draw = async () => { const my = ++n; q('#d-ba').hidden = mode !== 'ba'; q('#d-se').hidden = mode !== 'se'; q('#d-pos').hidden = !(mode === 'ba' && DENT.lay === 'split');
     const c = mode === 'ba' ? await dCompBA(val()) : await dCompSeries(1500, val()); if (my !== n) return; const t = q('#d-cv'); t.width = c.width; t.height = c.height; t.getContext('2d').drawImage(c, 0, 0); };
   const segOn = (id, f) => q('#' + id).addEventListener('click', e => { const v = e.target.dataset && e.target.dataset.v; if (v == null) return; q('#' + id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === e.target)); f(v); draw(); });
-  segOn('d-tab', v => { if (v === 'sd') { closeDialog(); openSmile(); return; } if (v === 'ph') { closeDialog(); openDPhoto(); return; } mode = v; }); segOn('d-lay', v => DENT.lay = v); segOn('d-fmt', v => DENT.h = +v);
+  segOn('d-tab', v => { if (v === 'sd') { closeDialog(); openSmile(); return; } if (v === 'ph') { closeDialog(); openDPhoto(); return; } if (v === 'vd') { closeDialog(); openDVideo(); return; } mode = v; }); segOn('d-lay', v => DENT.lay = v); segOn('d-fmt', v => DENT.h = +v);
   q('#d-a').onchange = e => { DENT.a = +e.target.value || null; draw(); }; q('#d-b').onchange = e => { DENT.b = +e.target.value || null; draw(); };
   q('#d-pos').oninput = e => { DENT.pos = +e.target.value; draw(); };
   q('#d-se').addEventListener('change', e => { const i = e.target.dataset.slot; if (i != null) { DENT.slots[i] = +e.target.value || null; draw(); } });
@@ -9335,6 +9335,99 @@ ${step(7, 'Export in several sizes', 'Edited photo, resized on the long edge.', 
   DEXP.forEach(([k, l, long]) => q('#dx-' + k).onclick = async () => { const png = q('#dx-fmt').value === 'png'; say('Rendering ' + l + '…');
     try { const c = await renderPhotoCanvas(S.cur, long), blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', .92)); say('');
       msg.textContent = await deliver(blob, (S.cur.name || 'photo').replace(/\.[^.]+$/, '') + '-' + k + (png ? '.png' : '.jpg'), ft); } catch (e) { say('Could not export'); } });
+}
+// ---- Medident video reels: before/after animations in the style of the three Dentiphoto templates ----------------
+const DV = { a: null, b: null, f: null, style: 'reveal', fmt: '916', dur: 9, title: '', sub: '' };
+const DV_STYLES = [['reveal', 'Smile reveal (Template 1)', 'Face, zoom to the smile, a light stroke sweeps across and reveals the result'], ['morph', 'Morph (Template 2)', 'Before melts into after with a soft flash, then the face after treatment'], ['tooth', 'Tooth by tooth (Template 3)', 'The result appears tooth by tooth from the midline outwards']];
+const dvEase = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+function dvSize() { return DV.fmt === '45' ? [1080, 1350] : DV.fmt === '11' ? [1080, 1080] : [1080, 1920]; }
+function dvPhoto(x, c, W, H, zoom, cx, cy, alpha) { // the photo as a card in the middle of a dark frame, full width
+  if (!c) return; const top = H * .17, bot = H * .14, aw = W, ah = H - top - bot, k = Math.min(aw / c.width, ah / c.height), w = c.width * k, h = c.height * k;
+  const X = (W - w) / 2, Y = top + (ah - h) / 2; x.save(); x.globalAlpha = alpha == null ? 1 : alpha; x.beginPath(); x.rect(X, Y, w, h); x.clip();
+  const z = zoom || 1, sw = c.width / z, sh = c.height / z, sx = clamp((cx == null ? .5 : cx) * c.width - sw / 2, 0, c.width - sw), sy = clamp((cy == null ? .5 : cy) * c.height - sh / 2, 0, c.height - sh);
+  x.drawImage(c, sx, sy, sw, sh, X, Y, w, h); x.restore(); return [X, Y, w, h];
+}
+function dvText(x, W, H, t, title, sub) { x.save(); x.textAlign = 'center'; x.fillStyle = '#fff'; x.globalAlpha = dvEase(t * 3);
+  x.font = `700 ${Math.round(W * .062)}px Inter,sans-serif`; x.fillText(title || 'Your new smile', W / 2, H * .085);
+  if (sub) { x.fillStyle = '#9fd8d2'; x.font = `500 ${Math.round(W * .034)}px Inter,sans-serif`; x.fillText(sub.slice(0, 48), W / 2, H * .125); } x.restore(); }
+function dvBrand(x, W, H) { x.save(); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 ${Math.round(W * .055)}px Inter,sans-serif`; x.fillText('Medident', W / 2, H - H * .075);
+  x.fillStyle = '#9fd8d2'; x.font = `400 ${Math.round(W * .028)}px Inter,sans-serif`; x.fillText('Klinika Dentare · Pejë · since 1999', W / 2, H - H * .04); x.restore(); }
+function dvLabel(x, r, t, a) { if (!r || a <= 0) return; x.save(); x.globalAlpha = Math.min(1, a); const fs = Math.round(r[2] * .045); dPill(x, t, r[0] + fs, r[1] + fs, fs, true); x.restore(); }
+function dvEnd(x, W, H, a) { x.save(); x.globalAlpha = a; x.fillStyle = '#071c1f'; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.fillStyle = '#fff';
+  x.font = `700 ${Math.round(W * .11)}px Inter,sans-serif`; x.fillText('Medident', W / 2, H * .46); x.fillStyle = '#9fd8d2'; x.font = `500 ${Math.round(W * .04)}px Inter,sans-serif`;
+  x.fillText('Klinika Dentare · Pejë', W / 2, H * .52); x.fillStyle = '#fff'; x.font = `600 ${Math.round(W * .038)}px Inter,sans-serif`; x.fillText('Free consultation · medident-ks.com', W / 2, H * .6); x.restore(); }
+function dvFrame(x, W, H, t, C) { // t in seconds
+  const D = DV.dur, end = D - 1.4; x.fillStyle = '#0b0f12'; x.fillRect(0, 0, W, H); dvText(x, W, H, t, DV.title, DV.sub); dvBrand(x, W, H);
+  const A = C.a, B = C.b, F = C.f;
+  if (DV.style === 'reveal') {
+    const t0 = F ? 1.6 : 0, t1 = t0 + 1.8, t2 = t1 + 1.6;
+    if (F && t < t0) { const z = 1 + dvEase(t / t0) * 1.6; dvPhoto(x, F, W, H, z, .5, .62); }
+    else if (t < t1) { const r = dvPhoto(x, A, W, H, 1 + .08 * dvEase((t - t0) / (t1 - t0))); dvLabel(x, r, 'Before', (t - t0) * 3); }
+    else { const p = dvEase((t - t1) / (t2 - t1)), r = dvPhoto(x, A, W, H, 1.08);
+      x.save(); x.beginPath(); x.rect(r[0], r[1], r[2] * p, r[3]); x.clip(); dvPhoto(x, B, W, H, 1.08 - .05 * dvEase((t - t1) / (end - t1))); x.restore();
+      if (p > 0 && p < 1) { const sx = r[0] + r[2] * p; x.save(); x.globalCompositeOperation = 'lighter'; for (const [lw, a] of [[r[2] * .04, .18], [r[2] * .012, .55], [3, 1]]) { x.strokeStyle = `rgba(120,255,240,${a})`; x.lineWidth = lw; x.beginPath();
+        for (let i = 0; i <= 40; i++) { const yy = r[1] + r[3] * i / 40; x.lineTo(sx + Math.sin(i / 40 * Math.PI * 2 + t * 6) * r[2] * .012, yy); } x.stroke(); } x.restore(); }
+      dvLabel(x, r, p < .5 ? 'Before' : 'After', 1); }
+  } else if (DV.style === 'morph') {
+    const t0 = 2.4, t1 = 4, tf = F ? 6.2 : end;
+    if (t < t0) { const r = dvPhoto(x, A, W, H, 1 + .06 * dvEase(t / t0)); dvLabel(x, r, 'Before', t * 3); }
+    else if (t < t1) { const p = dvEase((t - t0) / (t1 - t0)); x.save(); x.filter = `blur(${Math.round(Math.sin(p * Math.PI) * 6)}px)`; dvPhoto(x, A, W, H, 1.06 + .04 * p, .5, .5, 1 - p); const r = dvPhoto(x, B, W, H, 1.1 - .04 * p, .5, .5, p); x.restore();
+      x.save(); x.globalAlpha = Math.sin(p * Math.PI) * .35; x.fillStyle = '#fff'; x.fillRect(r[0], r[1], r[2], r[3]); x.restore(); }
+    else if (t < tf || !F) { const r = dvPhoto(x, B, W, H, 1.06 - .04 * dvEase((t - t1) / 2)); dvLabel(x, r, 'After', (t - t1) * 3); }
+    else { const p = dvEase((t - tf) / .6), r = dvPhoto(x, B, W, H, 1.02, .5, .5, 1 - p); dvPhoto(x, F, W, H, 1.05 - .05 * dvEase((t - tf) / 2), .5, .55, p); }
+  } else {
+    const t0 = 2.2, t1 = t0 + 3.2, n = 8, r = dvPhoto(x, A, W, H, 1.04); if (t < t0) dvLabel(x, r, 'Before', t * 3);
+    if (t >= t0) { const span = r[2] * .7, x0 = r[0] + (r[2] - span) / 2, sw = span / n;
+      x.save(); x.beginPath(); for (let i = 0; i < n; i++) { const k = Math.abs(i - (n - 1) / 2), order = Math.floor(k), p = dvEase((t - t0 - order * (t1 - t0) / 5) / .5); if (p > 0) x.rect(x0 + i * sw, r[1] + r[3] * (1 - p) * .5, sw + 1, r[3] * p + (p >= 1 ? 0 : 0)); }
+      if (t > t1) x.rect(r[0], r[1], r[2] * dvEase((t - t1) / .6) > 0 ? r[2] : 0, r[3] * dvEase((t - t1) / .6)); x.clip(); dvPhoto(x, B, W, H, 1.04); x.restore();
+      x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const k = Math.abs(i - (n - 1) / 2), order = Math.floor(k), q = (t - t0 - order * (t1 - t0) / 5) / .5; if (q > 0 && q < 1.4) { x.fillStyle = `rgba(120,255,240,${.35 * Math.sin(Math.min(1, q) * Math.PI)})`; x.fillRect(x0 + i * sw, r[1], 3, r[3]); } } x.restore();
+      dvLabel(x, r, t > t1 ? 'After' : 'Before', 1); }
+  }
+  if (t > end) dvEnd(x, W, H, dvEase((t - end) / .5));
+}
+async function openDVideo() {
+  const pool = dPool(); if (pool.length < 2) { toast('Open a before and an after photo first'); return; }
+  if (DV.a == null || !pool.some(i => i.id === DV.a)) DV.a = pool[0].id;
+  if (DV.b == null || !pool.some(i => i.id === DV.b)) DV.b = (pool[1] || pool[0]).id;
+  const opts = (sel, none) => (none ? '<option value="">None</option>' : '') + pool.map(i => `<option value="${i.id}"${i.id === sel ? ' selected' : ''}>${dEsc(i.name)}</option>`).join('');
+  const seg = (id, items, on) => `<div class="dseg" id="${id}">` + items.map(([v, l]) => `<button type="button" data-v="${v}"${String(v) === String(on) ? ' class="on"' : ''}>${l}</button>`).join('') + '</div>';
+  const b = document.createElement('div'); b.className = 'dent';
+  b.innerHTML = `<style>.dent{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.dent .pv{display:grid;place-items:center;background:#2a2c2c;border-radius:10px;padding:10px}.dent canvas{max-width:100%;max-height:70vh;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.dent .sd{display:grid;gap:8px;align-content:start;max-height:72vh;overflow:auto}.dent label{display:grid;gap:3px;font-size:12px;color:var(--t2)}.dent select,.dent input{height:38px;border-radius:8px;border:1px solid var(--ln2);background:var(--bg2);padding:0 8px;font-size:16px;color:var(--t1)}
+.dseg{display:flex;flex-wrap:wrap;gap:4px}.dseg button{border:1px solid var(--ln2);background:var(--bg2);border-radius:7px;min-height:34px;padding:4px 10px;text-align:left}.dseg button.on{background:var(--t1);color:var(--bg0)}.dent .dt{font-size:12px;color:var(--t3)}@media(max-width:700px){.dent{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="pv"><canvas id="v-cv"></canvas></div><div class="sd">
+<span class="dt">Style</span>${seg('v-st', DV_STYLES.map(([v, l]) => [v, l]), DV.style)}<span class="dt" id="v-about"></span>
+<label>Before (close-up)<select id="v-a">${opts(DV.a)}</select></label><label>After (close-up)<select id="v-b">${opts(DV.b)}</select></label>
+<label>Face photo (optional)<select id="v-f">${opts(DV.f, 1)}</select></label>
+<span class="dt">Format</span>${seg('v-fmt', [['916', 'Reel 9:16'], ['45', 'Feed 4:5'], ['11', 'Square']], DV.fmt)}
+<label>Title<input id="v-t" value="${dEsc(DV.title)}" placeholder="Your new smile"></label><label>Line under the title<input id="v-s" value="${dEsc(DV.sub)}" placeholder="e.g. Zirconia veneers, 4 days"></label>
+<p class="dt">Edit the photos first (crop, contrastor, colour). Use the same preset on before and after so the change is honest.</p></div>`;
+  const ft = document.createElement('div'); ft.className = 'ft'; const msg = document.createElement('span'); msg.className = 'dt'; msg.style.flex = '1';
+  const pl = document.createElement('button'); pl.className = 'btn ln'; pl.textContent = 'Play preview'; const ex = document.createElement('button'); ex.className = 'btn pri'; ex.textContent = 'Export video'; ft.append(msg, pl, ex);
+  openDialog('Medident video reel', b, ft); dFull(b);
+  const q = s => b.querySelector(s), cv = q('#v-cv'), cx = cv.getContext('2d'); let C = {}, raf = 0, rec = null;
+  const load = async () => { msg.textContent = 'Preparing photos…'; const find = id => pool.find(i => i.id === id);
+    C = { a: await dCanvas(find(DV.a), 1600), b: await dCanvas(find(DV.b), 1600), f: DV.f ? await dCanvas(find(DV.f), 1600) : null }; msg.textContent = ''; still(); };
+  const still = () => { const [W, H] = dvSize(); cv.width = W; cv.height = H; q('#v-about').textContent = (DV_STYLES.find(s => s[0] === DV.style) || [])[2] || ''; dvFrame(cx, W, H, DV.style === 'tooth' ? 4.6 : 4.4, C); };
+  const play = (onEnd) => { cancelAnimationFrame(raf); const t0 = performance.now(), [W, H] = dvSize(); cv.width = W; cv.height = H;
+    const step = () => { const t = (performance.now() - t0) / 1000; dvFrame(cx, W, H, Math.min(t, DV.dur), C); if (t < DV.dur) raf = requestAnimationFrame(step); else if (onEnd) onEnd(); }; step(); };
+  const segOn = (id, f) => q('#' + id).addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; q('#' + id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bt)); f(bt.dataset.v); still(); });
+  segOn('v-st', v => DV.style = v); segOn('v-fmt', v => DV.fmt = v);
+  q('#v-a').onchange = e => { DV.a = +e.target.value; load(); }; q('#v-b').onchange = e => { DV.b = +e.target.value; load(); }; q('#v-f').onchange = e => { DV.f = +e.target.value || null; load(); };
+  q('#v-t').oninput = e => { DV.title = e.target.value; still(); }; q('#v-s').oninput = e => { DV.sub = e.target.value; still(); };
+  pl.onclick = () => play(() => {});
+  ex.onclick = async () => {
+    if (!window.MediaRecorder || !cv.captureStream) { msg.textContent = 'This browser cannot record video. Try Chrome or Safari.'; return; }
+    const mime = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+    if (!mime) { msg.textContent = 'This browser cannot record video.'; return; }
+    ex.disabled = pl.disabled = true; msg.textContent = 'Recording (' + DV.dur + ' s)… keep this window open';
+    const stream = cv.captureStream(30), chunks = []; rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12e6 });
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = async () => { const isMp4 = mime.indexOf('mp4') >= 0, blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
+      msg.textContent = await deliver(blob, 'medident-reel-' + DV.style + (isMp4 ? '.mp4' : '.webm'), ft) + (isMp4 ? '' : ' (WebM: open in Chrome or convert to MP4 before Instagram)'); ex.disabled = pl.disabled = false; };
+    rec.start(200); play(() => setTimeout(() => rec.state !== 'inactive' && rec.stop(), 150));
+  };
+  await load();
 }
 
 $('#b-dental').onclick = () => openDental();
