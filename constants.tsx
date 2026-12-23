@@ -332,7 +332,7 @@ export const GALLERY: BeforeAfter[] = [
   {
     id: '4',
     category: { en: 'Zirconia Crowns — Dr. Faton Loci', sq: 'Kurora Zirkoni — Dr. Faton Loci' },
-    before: '/photos/faton-crowns-before.jpg', after: '/photos/faton-crowns-after.jpg',
+    before: '/photos/kurora-zirkoni-para.jpg', after: '/photos/kurora-zirkoni-pas.jpg',
     labelBefore: 'Before', labelAfter: 'After',
     procedure: {
       title: { en: 'Anterior Zirconia Crown Restoration', sq: 'Restaurim me Kurora Zirkoni Anterior' },

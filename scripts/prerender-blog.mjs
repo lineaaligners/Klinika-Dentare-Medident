@@ -97,7 +97,7 @@ async function main() {
   fs.writeFileSync(path.join(dist, 'blog', 'index.html'), page({
     url: `${SITE}/blog`, title: 'Blogu i Medident — histori nga klinika në Pejë', type: 'website',
     ld: crumbs([['Medident', `${SITE}/`], ['Blog', `${SITE}/blog`]]),
-    desc: 'Artikuj nga Dr. Lendita Islami Nallbani, Dr. Faton Loci dhe ekipi i Klinikës Dentare Medident në Pejë: implante, plan 3D, alignerë dhe historia e klinikës që nga viti 1999.',
+    desc: 'Artikuj nga Dr. Lendita Islami Nallbani, Dr. Faton Loci dhe ekipi i Medident në Pejë: implante, plan 3D, alignerë dhe historia e klinikës që nga 1999.',
     image: abs(BLOG_POSTS[0]?.image || '/photos/clinic-hero.jpg'),
     body: wrap(`<h1>Blogu i Medident</h1><ul>${list}</ul>`),
   }));
