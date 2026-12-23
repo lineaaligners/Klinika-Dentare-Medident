@@ -31,7 +31,7 @@ export const SERVICES: Service[] = [
     id: '1',
     title: { en: 'Dental Implants', sq: 'Implante Dentare' },
     description: {
-      en: 'Hiossen (USA) and MegaGen implant systems. Every case starts with a CBCT 3D scan — Dr. Lendita plans the exact angle, depth, and position before surgery. A 3D-printed surgical guide ensures the implant goes exactly where it was planned. Immediate loading available: temporary crown placed within 24 hours. Flapless when possible: less swelling, faster recovery.',
+      en: 'Hiossen (USA) and MegaGen implant systems. Every case starts with a CBCT 3D scan — Dr. Lendita plans the exact angle, depth, and position before surgery. A 3D-printed surgical guide ensures the implant goes exactly where it was planned. In some cases a temporary crown can be placed within 24 hours (immediate loading). Flapless when possible: less swelling, faster recovery.',
       sq: 'Sisteme Hiossen (SHBA) dhe MegaGen. Çdo rast fillon me skanim 3D CBCT — Dr. Lendita planifikon këndin, thellësinë dhe pozicionin e saktë para kirurgjisë. Udhëzuesi kirurgjikal i printuar 3D siguron se implanti shkon saktësisht ku u planifikua. Flapless kur është e mundur: më pak ënjtje, rikuperim më i shpejtë.'
     },
     icon: 'Activity',
@@ -638,7 +638,7 @@ export const FAQS: FAQ[] = [
   {
     id: '7',
     question: { en: 'How long does a dental implant take to complete?', sq: 'Sa kohë duhet për të kompletuar një implant dentar?' },
-    answer: { en: 'The surgical placement takes 45–60 minutes per implant. After surgery, the implant needs 4–6 months to fuse with the bone (osseointegration). In most cases you leave with a temporary tooth the same day. You return for your permanent zirconia crown once osseointegration is confirmed — this usually takes 1–2 appointments over 5–7 days.', sq: 'Vendosja kirurgjikale merr 45–60 minuta për implant. Pas kirurgjisë, implanti ka nevojë për 4–6 muaj të bashkohet me kockën (osseointegrim). Në shumicën e rasteve largoheni me dhëmb të përkohshëm të njëjtën ditë. Ktheheni për kurorën permanente zirkoni pasi osseointegrimet konfirmohet — zakonisht 1–2 takime gjatë 5–7 ditëve.' },
+    answer: { en: 'The surgical placement takes 45–60 minutes per implant. After surgery, the implant needs 4–6 months to fuse with the bone (osseointegration). In some cases you leave with a temporary tooth the same day. You return for your permanent zirconia crown once osseointegration is confirmed — this usually takes 1–2 appointments over 5–7 days.', sq: 'Vendosja kirurgjikale merr 45–60 minuta për implant. Pas kirurgjisë, implanti ka nevojë për 4–6 muaj të bashkohet me kockën (osseointegrim). Në disa raste largoheni me dhëmb të përkohshëm të njëjtën ditë. Ktheheni për kurorën permanente zirkoni pasi osseointegrimet konfirmohet — zakonisht 1–2 takime gjatë 5–7 ditëve.' },
     category: 'clinical'
   },
   {

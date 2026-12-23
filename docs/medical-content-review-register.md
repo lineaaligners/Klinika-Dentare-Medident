@@ -57,6 +57,7 @@ Genis Nallbani passed on these answers in chat. There is no written sign-off fro
 
 - Implant lifespan: keep "mund të zgjasë dekada".
 - All-on-4 fixed temporary bridge: only in some cases. Pages in five languages and the service card were changed.
+- Single implant, temporary tooth the same day or within 24 hours: only in some cases. Changed in `constants.tsx` and `llms.txt`.
 - Implant in the same session as the graft: often. The contradiction on /graft-kockor-sinus-lift.html was fixed.
 - The other statements asked about (healing times, 10–15 years for crowns and veneers, monolithic zirconia for back teeth, wisdom tooth aftercare): confirmed as written.
 - The 12 older reviewer claims: reported as read by her. They stay on the pages.
