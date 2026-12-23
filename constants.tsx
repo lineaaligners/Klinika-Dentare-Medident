@@ -43,13 +43,13 @@ export const SERVICES: Service[] = [
     id: '2',
     title: { en: 'All-on-4 / All-on-6', sq: 'All-on-4 / All-on-6' },
     description: {
-      en: 'Full arch rehabilitation on 4 or 6 implants — the solution for patients who have lost most or all of their teeth. Planned entirely in 3D before any surgery. Temporary teeth placed the same day; permanent zirconia arch fitted once osseointegration is confirmed.',
-      sq: 'Rehabilitim i plotë i harkut mbi 4 ose 6 implante — zgjidhja për pacientët që kanë humbur shumicën ose të gjithë dhëmbët. Planifikim i plotë 3D para çdo kirurgjie. Dhëmbë temporarë vendosen të njëjtën ditë; harku permanent zirkoni vendoset pasi osseointegrimet konfirmohet.'
+      en: 'Full arch rehabilitation on 4 or 6 implants — the solution for patients who have lost most or all of their teeth. Planned entirely in 3D before any surgery. In some cases a fixed temporary bridge is placed within a few days; the permanent zirconia arch is fitted once osseointegration is confirmed.',
+      sq: 'Rehabilitim i plotë i harkut mbi 4 ose 6 implante — zgjidhja për pacientët që kanë humbur shumicën ose të gjithë dhëmbët. Planifikim i plotë 3D para çdo kirurgjie. Në disa raste vendoset urë e përkohshme fikse brenda pak ditësh; harku permanent zirkoni vendoset pasi osseointegrimet konfirmohet.'
     },
     icon: 'Layers',
     image: 'https://gwzvtrikxkudostserwe.supabase.co/storage/v1/object/public/medident1/522466288_18258761737303287_2709900497171704416_n.jpg',
     badge: { en: 'Full Arch Rehabilitation', sq: 'Rehabilitim i Harkut të Plotë' },
-    highlight: { en: 'Same-day temporaries', sq: 'Temporare të njëjtën ditë' }
+    highlight: { en: 'Fixed teeth on 4–6 implants', sq: 'Dhëmbë fiks mbi 4–6 implante' }
   },
   {
     id: '3',

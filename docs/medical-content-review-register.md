@@ -51,6 +51,17 @@ Twelve pages already say Dr. Lendita reviewed them (visible line or `reviewedBy`
 
 Until then the build lists them on every run ("12 older reviewer claims still to confirm").
 
+## Answers relayed on 23 December 2026
+
+Genis Nallbani passed on these answers in chat. There is no written sign-off from Dr. Lendita in the repository yet, so no page was set to `approved` in `data/medical-review.json`.
+
+- Implant lifespan: keep "mund të zgjasë dekada".
+- All-on-4 fixed temporary bridge: only in some cases. Pages in five languages and the service card were changed.
+- Implant in the same session as the graft: often. The contradiction on /graft-kockor-sinus-lift.html was fixed.
+- The other statements asked about (healing times, 10–15 years for crowns and veneers, monolithic zirconia for back teeth, wisdom tooth aftercare): confirmed as written.
+- The 12 older reviewer claims: reported as read by her. They stay on the pages.
+- The patient in the zirconia before/after case agreed to its use on the site.
+
 ## Review checklist (for every page)
 
 - [ ] Every number (months, days, years, percentages) matches what the clinic actually does and what the evidence supports.
