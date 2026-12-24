@@ -41,7 +41,7 @@ const css=document.createElement('style');css.textContent=`
 .labview{max-width:900px;margin:0 auto;padding:20px 16px 48px}
 .lv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .lv-top h1{margin:0}
-.pcode{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:24px;letter-spacing:-.02em;margin-right:8px}
+.pcode{margin-right:12px}
 .lv-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .lv-filter button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .ocard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
@@ -64,6 +64,17 @@ const css=document.createElement('style');css.textContent=`
 .stbtns button{min-height:40px!important;font-size:14.5px!important;padding:4px 14px!important}.ometa{font-size:15px!important}
 .ocard.late{border-color:var(--urgent)}
 .lphone{font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;min-width:130px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:14px 4px;border-radius:0}
+.orow:first-child{border-top:0}@media (hover:hover){.orow:hover{background:var(--sunk)}}
+.orow b,.ocard .pcode{font-family:var(--f-display);font-weight:900;font-stretch:108%;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.orow small{font-size:15px;color:var(--muted)}.orow .due{font-size:15px;text-align:right}
+.st{font-size:14px;padding:4px 12px}
+.oline{font-size:16.5px;font-weight:600;margin:10px 0 0;line-height:1.45}.oline .shs b{font-weight:700}
+.onote{margin:8px 0 0;font-size:15.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.obtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.obtns .btn{min-height:46px;padding:8px 18px;font-size:16px;display:inline-flex;align-items:center;text-decoration:none}
+.omore{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.omore p{margin:0;font-size:15px;line-height:1.55}.omore p span{color:var(--muted)}
+.due-l{font-weight:700;color:var(--urgent)}
 .nolab{background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media print{.auth,.modal{display:none}}
 `;document.head.appendChild(css);
@@ -263,23 +274,24 @@ window.FP_onHistory=function(){
 async function openServerHistory(start){
   document.querySelectorAll('.modal').forEach(m=>m.remove());
   const md=document.createElement('div');md.className='modal';
-  md.innerHTML=`<div class="modal-card" style="max-width:980px"><div class="mhead"><h2>Porositë</h2><div style="display:flex;gap:6px"><input id="shSearch" placeholder="Kërko…" style="font:inherit;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink)"><button class="btn" type="button" data-x>Mbyll</button></div></div><div class="lv-filter" id="shFilter"></div><div class="htable" id="shTable"><div class="empty2">Po ngarkohen…</div></div></div>`;
+  md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Porositë</h2><button class="btn" type="button" data-x>Mbyll</button></div><input type="text" id="shSearch" placeholder="Kërko pacientin" aria-label="Kërko pacientin" style="margin-bottom:12px" hidden><div class="lv-filter" id="shFilter"></div><div id="shTable"><div class="empty2">Po ngarkohen…</div></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
   const get=()=>sb.from('orders').select('id,no,lab_id,data,patient_code,due_date,status,status_at,files,created_at').order('created_at',{ascending:false}).limit(500);
   const {data,error}=await get();
   if(error){$('#shTable').innerHTML=`<div class="empty2">${esc(error.message)}</div>`;return;}
   orders=data||[];
-  let sf=typeof start==='string'?start:'';
-  const draw=()=>{const q=($('#shSearch').value||'').toLowerCase();
-    $('#shFilter').innerHTML=['',...STATUSES].map(s=>`<button class="btn" type="button" data-sf="${s}" aria-pressed="${sf===s}">${s||'Të gjitha'} ${s?orders.filter(o=>o.status===s).length:orders.length}</button>`).join('');
-    const list=orders.filter(o=>(!sf||o.status===sf)&&(!q||[o.no,o.patient_code,o.data?.pFirst,o.data?.pLast,o.data?.lab,o.data?.doctor].join(' ').toLowerCase().includes(q)));
-    $('#shTable').innerHTML=list.length?`<table><thead><tr><th>Data</th><th>Pacienti</th><th>Dhëmbët</th><th>Laboratori</th><th>Afati</th><th>Statusi</th><th></th></tr></thead><tbody>${list.map(o=>{const d=o.data||{};return `<tr><td>${new Date(o.created_at).toLocaleDateString('sq')}<div class="via">${esc(o.no)}</div></td><td>${esc([d.pFirst,d.pLast].filter(Boolean).join(' ')||'—')}<div class="mono">${esc(o.patient_code)}</div></td><td>${esc(d.summary||'')}<div class="via">${esc(FP.shadeText(d))}</div></td><td>${esc(d.lab||'—')}</td><td>${o.due_date?esc(o.due_date.split('-').reverse().join('.')):'—'}</td><td>${stPill(o.status)}</td><td class="acts"><button class="btn" type="button" data-open="${o.id}">Hap</button> <button class="btn" type="button" data-pdf="${o.id}">PDF</button></td></tr>`;}).join('')}</tbody></table>`:'<div class="empty2">Ende s\'ka porosi të dërguara.</div>';};
+  let sf=start==='Gati'?'ready':'active';
+  const F={active:['Aktive',o=>o.status!=='Dërguar në klinikë'],ready:['Gati',o=>o.status==='Gati'],done:['Të kryera',o=>o.status==='Dërguar në klinikë']};
+  const draw=()=>{const q=($('#shSearch').value||'').trim().toLowerCase();$('#shSearch').hidden=orders.length<8;
+    $('#shFilter').innerHTML=Object.entries(F).map(([k,[l,f]])=>`<button class="btn" type="button" data-sf="${k}" aria-pressed="${sf===k}">${l} ${orders.filter(f).length}</button>`).join('');
+    const list=orders.filter(q?o=>[o.no,o.patient_code,o.data?.pFirst,o.data?.pLast,o.data?.doctor].join(' ').toLowerCase().includes(q):F[sf][1]);
+    if(sf!=='done'||q)list.sort((a,b)=>(b.status==='Gati')-(a.status==='Gati')||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
+    $('#shTable').innerHTML=list.length?list.map(o=>{const d=o.data||{};return `<button type="button" class="orow" data-open="${o.id}"><b>${esc([d.pFirst,d.pLast].filter(Boolean).join(' ')||o.patient_code)}</b>${stPill(o.status)}<small>${esc([shortTeeth(d.summary),d.doctor].filter(Boolean).join(' · '))}</small><span class="due">${dueText(o)}</span></button>`;}).join(''):`<div class="empty2">${sf==='ready'?'Asnjë punë gati ende.':'Nuk ka porosi këtu.'}</div>`;};
   if(!md.isConnected)return;draw();markSeen();
   histReload=async()=>{if(!md.isConnected){histReload=null;return;}const r=await get();if(r.error||!md.isConnected)return;orders=r.data||[];draw();markSeen();};
   $('#shSearch').oninput=draw;$('#shFilter').onclick=e=>{const b=e.target.closest('[data-sf]');if(b){sf=b.dataset.sf;draw();}};
-  $('#shTable').addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){md.remove();openOrderInForm(o.dataset.open);return;}
-    const p=e.target.closest('[data-pdf]');if(p){const w=window.open('','_blank');const u=await pdfUrl(orders.find(x=>x.id===p.dataset.pdf));if(u&&w)w.location.href=u;else if(w)w.close();}});
+  $('#shTable').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){md.remove();openOrderInForm(o.dataset.open);}});
 }
 async function openOrderInForm(id){
   const {data}=await sb.from('orders').select('*').eq('id',id).maybeSingle();if(!data)return;
@@ -290,26 +302,29 @@ async function openOrderInForm(id){
     busy=false;if(FP.state.no===data.no)FP.setPhotos([...ph,...FP.photos()]);}
   FP.status(`Porosia ${data.no} u hap — statusi: ${data.status}.`);window.scrollTo({top:0,behavior:'smooth'});
 }
-const stPill=s=>`<span class="st st-${Math.max(0,STATUSES.indexOf(s))}">${esc(s)}</span>`;
-async function pdfUrl(o){const f=(o?.files||[]).find(x=>x.type==='pdf');if(!f)return null;const r=await sb.storage.from('porosi').createSignedUrl(f.path,3600,{download:false});return r.data?.signedUrl||null;}
+const stPill=(s,k=s)=>`<span class="st st-${Math.max(0,STATUSES.indexOf(k))}">${esc(s)}</span>`;
+const shortTeeth=s=>String(s||'').split('; ').filter(Boolean).map(x=>x.replace(/^((?:Urë|Blok) [^:]+):.*$/,'$1').replace(': ',' ')).join(', ');
+function dueText(o){const n=daysLeft(o.due_date);if(n==null||o.status==='Dërguar në klinikë')return '';const u=o.data?.urgent?'Urgjent, ':'';const h=o.data?.dueTime?' '+esc(o.data.dueTime):'';
+  const tx=n<0?'afati ka kaluar':n===0?'sot'+h:n===1?'nesër'+h:`për ${n} ditë`,s=u+tx;return `<span class="${u||n<=0?'due-l':''}">${s[0].toUpperCase()+s.slice(1)}</span>`;}
 
 /* ======================= LAB ======================= */
-let filter='active',lq='';
-const FILT={new:['Të reja',o=>o.status==='E dërguar'],work:['Në punë',o=>o.status==='Pranuar'||o.status==='Në punë'],ready:['Gati',o=>o.status==='Gati'],active:['Të gjitha aktive',o=>o.status!=='Dërguar në klinikë'],done:['Të dorëzuara',o=>o.status==='Dërguar në klinikë']};
+let filter='active',lq='';const openIds=new Set();
+const FILT={active:['Aktive',o=>o.status!=='Dërguar në klinikë'],done:['Të kryera',o=>o.status==='Dërguar në klinikë']};
+const NEXT={'E dërguar':['Pranuar','Prano'],'Pranuar':['Në punë','Fillo punën'],'Në punë':['Gati','Shëno gati'],'Gati':['Dërguar në klinikë','Dërgo në klinikë']};
 async function bootLab(){
   $('#app').hidden=true;
   let v=$('#labView');if(!v){v=document.createElement('div');v.className='labview';v.id='labView';document.body.appendChild(v);}
   const {data:lab}=await sb.from('labs').select('*').eq('id',me.lab_id).maybeSingle();
-  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div><div class="who" style="margin-top:6px">${esc(lab?.name||'')} · <b>${esc(me.full_name||me.email)}</b></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Konvertuesi i ngjyrave</button><button class="btn primary" style="font-size:15px;padding:6px 12px" type="button" id="lvAsk"${canAsk()?'':' hidden'}>Aktivizo njoftimet</button><button class="btn" type="button" id="lvRefresh">Rifresko</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
-  <div class="lv-tools"><div class="lv-filter" id="lvFilter"></div><input type="text" id="lvSearch" placeholder="Kërko kodin, doktorin, nr." aria-label="Kërko porosi"></div><p class="lv-sum" id="lvSum"></p><div class="miss" id="lvErr" role="status"></div><div id="lvList"><div class="empty2">Po ngarkohen…</div></div>`;
+  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Konverto ngjyrën</button><button class="btn primary" style="font-size:15px;padding:6px 12px" type="button" id="lvAsk"${canAsk()?'':' hidden'}>Aktivizo njoftimet</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
+  <div class="lv-tools"><div class="lv-filter" id="lvFilter"></div><input type="text" id="lvSearch" placeholder="Kërko porosinë" aria-label="Kërko porosinë" hidden></div><div class="miss" id="lvErr" role="status"></div><div id="lvList"><div class="empty2">Po ngarkohen…</div></div>`;
   $('#lvOut').onclick=async()=>{await sb.auth.signOut();location.reload();};
-  $('#lvRefresh').onclick=()=>{lastSig='';loadLabOrders();};
   $('#lvAsk').onclick=e=>askNotify(e.target);
   $('#lvConv').onclick=()=>SHADE.open('A2');
   $('#lvSearch').oninput=e=>{lq=e.target.value.trim().toLowerCase();drawLab();};
   $('#lvFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawLab();}};
   $('#lvList').addEventListener('click',async e=>{
     const c=e.target.closest('[data-conv]');if(c)return SHADE.open(c.dataset.conv);
+    const m=e.target.closest('[data-more]');if(m){const id=m.dataset.more;openIds.has(id)?openIds.delete(id):openIds.add(id);return drawLab();}
     const b=e.target.closest('[data-st]');if(!b)return;b.disabled=true;
     const r=await sb.rpc('set_order_status',{p_order:b.dataset.id,p_status:b.dataset.st});
     if(r.error){b.disabled=false;$('#lvErr').textContent='Statusi nuk u ndryshua: '+r.error.message;return;}$('#lvErr').textContent='';
@@ -328,26 +343,29 @@ async function loadLabOrders(){
   if(fs.length){const r=await sb.storage.from('porosi').createSignedUrls(fs.map(f=>f.path),3600);if(r.error)ok=false;(r.data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl;});}
   if(ok){lastSig=sig;urlsAt=Date.now();}
   drawLab();
-  if(fresh.length){const o=fresh[0];notice(fresh.length>1?`${fresh.length} punë të reja`:'Punë e re',fresh.length>1?'Shiko te "Të reja".':`${o.patient_code} nga ${o.data?.doctor||'klinika'}${o.data?.urgent?', URGJENT':''}`,()=>{filter='new';lq='';$('#lvSearch').value='';drawLab();document.getElementById('o-'+o.id)?.scrollIntoView({block:'center'});},true);}
+  if(fresh.length){const o=fresh[0];notice(fresh.length>1?`${fresh.length} punë të reja`:'Punë e re',fresh.length>1?'Janë në listë.':`${o.patient_code} nga ${o.data?.doctor||'klinika'}${o.data?.urgent?', URGJENT':''}`,()=>{filter='active';lq='';$('#lvSearch').value='';drawLab();document.getElementById('o-'+o.id)?.scrollIntoView({block:'center'});},true);}
 }
 function daysLeft(iso){if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),t=new Date();t.setHours(0,0,0,0);return Math.round((a-t)/864e5);}
 const dlUrl=f=>urls[f.path]+'&download='+encodeURIComponent(f.name);
 function shadeRow(d){const z=[['shadeC','qafa'],['shade','trupi'],['shadeI','incizali']].filter(([k])=>d[k]);
-  return z.length?z.map(([k,l])=>{const e=SHADE.convert(d[k]);return `<span class="shs"><i style="background:${SHADE.color(d[k])}"></i><b>${esc(d[k])}</b>${e&&!e.out?' ≈ '+e.to:''} (${l})</span>`;}).join('')+`<button type="button" class="auth-link" data-conv="${esc(d[z[0][0]])}">Konverto</button>`:'—';}
+  return z.length?z.map(([k,l])=>{const e=SHADE.convert(d[k]);return `<span class="shs"><i style="background:${SHADE.color(d[k])}"></i><b>${esc(d[k])}</b>${e&&!e.out?' ≈ '+e.to:''}${z.length>1||k!=='shade'?' '+l:''}</span>`;}).join('')+'':'—';}
 function drawLab(){
   const hl=(location.hash.match(/^#o=([0-9a-f-]{36})/)||[])[1];
-  const nNew=orders.filter(FILT.new[1]).length;document.title=(nNew?`(${nNew}) `:'')+'Medident Lab';
-  $('#lvFilter').innerHTML=Object.entries(FILT).map(([k,[t,f]])=>`<button class="btn" type="button" data-f="${k}" aria-pressed="${filter===k}">${t} ${orders.filter(f).length}</button>`).join('');
-  const act=orders.filter(FILT.active[1]),late=act.filter(o=>o.due_date&&daysLeft(o.due_date)<0).length,today=act.filter(o=>daysLeft(o.due_date)===0).length;
-  $('#lvSum').innerHTML=[late?`<b>${late} me afat të kaluar</b>`:'',today?`${today} për sot`:''].filter(Boolean).join(' · ');
-  const list=orders.filter(FILT[filter][1]).filter(o=>!lq||[o.no,o.patient_code,o.data?.doctor,o.data?.summary].join(' ').toLowerCase().includes(lq));
-  if(filter!=='done')list.sort((a,b)=>(b.data?.urgent?1:0)-(a.data?.urgent?1:0)||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
-  $('#lvList').innerHTML=list.length?list.map(o=>{const d=o.data||{};const dl=daysLeft(o.due_date),done=o.status==='Dërguar në klinikë';
-    const fs=(o.files||[]).filter(f=>urls[f.path]),pdf=fs.find(f=>f.type==='pdf'),imgs=fs.filter(f=>f.type==='img'),raw=fs.filter(f=>f.type==='file');
-    return `<div class="ocard${o.id===hl?' hl':''}${!done&&dl!=null&&dl<0?' late':''}" id="o-${o.id}"><div class="ohead"><div><span class="pcode">${esc(o.patient_code)}</span><b class="mono">${esc(o.no)}</b> ${d.urgent?'<span class="pill urg">URGJENT</span>':''}</div>${stPill(o.status)}</div>
-    <div class="ometa"><span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}<br><span>Puna:</span> ${esc((d.works||[]).join(', ')||'—')} · <span>Materiali:</span> ${esc([...(d.materials||[]),d.materialOther].filter(Boolean).join(', ')||'—')}${d.stage?` · <span>Faza:</span> ${esc(d.stage)}`:''}<br><span>Ngjyra:</span> ${shadeRow(d)}${d.gradient?`<br><span>Shënim për ngjyrën:</span> ${esc(d.gradient)}`:''}<br><span>Afati:</span> ${o.due_date?esc(FP.fmtDate(o.due_date))+(d.dueTime?', ora '+esc(d.dueTime):''):'—'} ${done||dl==null?'':dl<0?'<span class="pill late">ka kaluar</span>':dl===0?'<span class="pill urg">sot</span>':`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`}${d.desc?`<br><span>Përshkrimi:</span> ${esc(d.desc)}`:''}</div>
-    <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}</div>
-    <div class="stbtns">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${s}" data-id="${o.id}" aria-pressed="${o.status===s}">${s}</button>`).join('')}</div></div>`;}).join(''):`<div class="empty2">${lq?'Asnjë porosi nuk përputhet me kërkimin.':'Nuk ka porosi këtu.'}</div>`;
+  const nNew=orders.filter(o=>o.status==='E dërguar').length;document.title=(nNew?`(${nNew}) `:'')+'Medident Lab';
+  $('#lvSearch').hidden=orders.length<8;
+  $('#lvFilter').innerHTML=Object.entries(FILT).map(([k,[l,f]])=>`<button class="btn" type="button" data-f="${k}" aria-pressed="${filter===k}">${l} ${orders.filter(f).length}</button>`).join('');
+  const list=orders.filter(lq?o=>[o.no,o.patient_code,o.data?.doctor,o.data?.summary].join(' ').toLowerCase().includes(lq):FILT[filter][1]);
+  if(filter!=='done')list.sort((a,b)=>(a.status==='Gati')-(b.status==='Gati')||(b.data?.urgent?1:0)-(a.data?.urgent?1:0)||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
+  $('#lvList').innerHTML=list.length?list.map(o=>{const d=o.data||{},open=openIds.has(o.id),nx=NEXT[o.status];
+    const fs=(o.files||[]).filter(f=>urls[f.path]),pdf=fs.find(f=>f.type==='pdf'),imgs=fs.filter(f=>f.type==='img'),raw=fs.filter(f=>f.type==='file'),miss=(o.files||[]).length-fs.length;
+    const mat=[...(d.materials||[]),d.materialOther].filter(Boolean).join(', '),nf=imgs.length+raw.length;
+    return `<div class="ocard${o.id===hl?' hl':''}" id="o-${o.id}"><div class="ohead"><div><span class="pcode">${esc(o.patient_code)}</span>${dueText(o)}</div>${stPill(o.status==='E dërguar'?'E re':o.status,o.status)}</div>
+    <p class="oline">${esc([shortTeeth(d.summary),mat].filter(Boolean).join(' · ')||'Shiko PDF-në')}</p>${d.shade||d.shadeC||d.shadeI?`<p class="oline">${shadeRow(d)}</p>`:''}
+    ${d.gradient?`<p class="onote">Ngjyra: ${esc(d.gradient)}</p>`:''}${d.desc?`<p class="onote">${esc(d.desc)}</p>`:''}
+    <div class="obtns">${nx?`<button type="button" class="btn primary" data-st="${nx[0]}" data-id="${o.id}">${nx[1]}</button>`:''}${pdf?`<a class="btn" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">PDF</a>`:''}<button type="button" class="btn ghost" data-more="${o.id}" aria-expanded="${open}">${open?'Mbyll':nf?`Detaje dhe skedarë (${nf})`:'Detaje'}</button></div>
+    ${open?`<div class="omore">${nf?`<div class="oacts">${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}</div>`:''}${miss?`<p class="miss">${miss} skedar(ë) nuk u hapën. Rifreskoje faqen.</p>`:''}
+      <p><span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}${(d.works||[]).length?`<br><span>Puna:</span> ${esc(d.works.join(', '))}`:''}${d.stage?`<br><span>Faza:</span> ${esc(d.stage)}`:''}${o.due_date?`<br><span>Afati:</span> ${esc(FP.fmtDate(o.due_date))}${d.dueTime?', ora '+esc(d.dueTime):''}`:''}<br><span>Nr.</span> ${esc(o.no)}</p>
+      <div><p><span>Ndrysho statusin</span></p><div class="stbtns">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${s}" data-id="${o.id}" aria-pressed="${o.status===s}">${s}</button>`).join('')}</div></div></div>`:''}</div>`;}).join(''):`<div class="empty2">${lq?'Asnjë porosi nuk u gjet.':'Nuk ka porosi këtu.'}</div>`;
   if(hl&&!hlDone){hlDone=true;const el=document.getElementById('o-'+hl);if(el)el.scrollIntoView({block:'center'});else if(filter==='active'&&orders.some(o=>o.id===hl)){filter='done';hlDone=false;drawLab();}}
 }
 
