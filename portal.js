@@ -99,9 +99,8 @@ sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){const p=promp
 /* ---------- header chip ---------- */
 function whoChip(){
   let w=$('#who');if(!w){w=document.createElement('div');w.className='who';w.id='who';$('.topr').prepend(w);}
-  w.innerHTML=`<b>${esc(me.full_name||me.email)}</b><span class="role">${me.role==='clinic'?'Klinika':'Laboratori'}</span>${me.role==='clinic'?'<button class="btn" type="button" id="labsBtn">Laboratorët</button>':''}<button class="btn ghost" type="button" id="outBtn">Dil</button>`;
-  $('#outBtn').onclick=async()=>{await sb.auth.signOut();location.reload();};
-  if($('#labsBtn'))$('#labsBtn').onclick=openLabs;
+  w.innerHTML='<button class="btn ghost" type="button" id="labsBtn">Cilësimet</button>';$('.topr').append(w);
+  $('#labsBtn').onclick=openLabs;
 }
 
 /* ---------- boot ---------- */
@@ -117,15 +116,13 @@ async function boot(){
 }
 
 /* ======================= CLINIC ======================= */
-const TEAM=['Dr. Lendita Islami Nallbani','Dr. Faton Loci','Dr. Arbresha Nila','Dr. Muharrem Thaqi','Dr. Fjolla Kelmendi'];
 async function countActive(){const {count}=await sb.from('orders').select('id',{count:'exact',head:true}).neq('status','Dërguar në klinikë');$('#histCount').textContent=count||0;}
 async function loadLabs(){const {data}=await sb.from('labs').select('*').order('name');labs=data||[];}
 async function bootClinic(){
   $('#app').hidden=false;whoChip();await loadLabs();
   $('#labGrid').hidden=true;$('#sendBtn').hidden=false;$('.wato').hidden=true;
   if(FP.state.example)FP.reset();
-  if(!FP.saved.doctors.length){TEAM.forEach(name=>FP.saved.doctors.push({name,clinic:'Medident'}));FP.storeSaved();}
-  const st=FP.state;if(!st.doctor&&me.full_name)st.doctor=me.full_name;if(!st.clinic)st.clinic='Medident';
+  const st=FP.state;st.doctor=FP.docOf(st.doctor)||FP.docOf(me.full_name);st.clinic='Medident';st.docPhone='';
   window.addEventListener('fp:fill',labPicker);FP.fill();countActive();
   const m=location.hash.match(/^#o=([0-9a-f-]{36})/);if(m)openOrderInForm(m[1]);
 }
@@ -137,18 +134,21 @@ function labPicker(){
   const own=labs.find(l=>/medident/i.test(l.name))||(labs.length===1?labs[0]:null);
   if(!st.labId&&own){st.labId=own.id;st.lab=own.name;st.labPhone=own.phone||'';}
   box.innerHTML=`Laboratori<select id="labSel"><option value="">— zgjidh laboratorin —</option>${labs.map(l=>`<option value="${l.id}"${st.labId===l.id?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
+  box.hidden=!!own&&labs.length===1;
   $('#labSel').onchange=()=>{const l=labs.find(x=>x.id===$('#labSel').value);const s=FP.state;
     s.labId=l?l.id:'';if(l){s.lab=l.name;s.labPhone=l.phone||'';}else{s.lab='';s.labPhone='';}FP.fill();FP.save();};
 }
 /* labs admin */
 function openLabs(){
   const md=document.createElement('div');md.className='modal';
-  md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Laboratorët</h2><button class="btn" type="button" data-x>Mbyll</button></div>
+  md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Cilësimet</h2><button class="btn" type="button" data-x>Mbyll</button></div>
   <div id="labRows"></div>
-  <form class="addlab" id="addLab"><input id="alName" placeholder="Emri i laboratorit" required><input id="alPhone" placeholder="WhatsApp (p.sh. 044 123 456)"><button class="btn primary" type="submit">Shto</button></form>
-  <div class="note2">Secili laborator ka kodin e vet. Jepja teknikut kodin: ai regjistrohet te <b>porosi.medident-ks.com</b> dhe sheh vetëm porositë e atij laboratori.<br>Për doktorë të rinj të klinikës, kodi është <span class="codepill" id="clinicCode">—</span></div></div>`;
+  <form class="addlab" id="addLab"${labs.length?" hidden":""}><input id="alName" placeholder="Emri i laboratorit" required><input id="alPhone" placeholder="WhatsApp (p.sh. 044 123 456)"><button class="btn primary" type="submit">Shto</button></form>
+  <div class="set-row" style="margin-top:14px"><span>Je i kyçur si <b>${esc(me.full_name||me.email)}</b></span><button class="btn" type="button" id="outBtn">Dil</button></div>
+  <div class="note2">Tekniku regjistrohet te <b>porosi.medident-ks.com</b> me kodin e laboratorit.<br>Për doktorë të rinj të klinikës, kodi është <span class="codepill" id="clinicCode">—</span></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
+  $('#outBtn').onclick=async()=>{await sb.auth.signOut();location.reload();};
   const rows=()=>{$('#labRows').innerHTML=labs.length?`<table class="ltable"><thead><tr><th>Laboratori</th><th>WhatsApp</th><th>Kodi</th><th></th></tr></thead><tbody>${labs.map(l=>`<tr><td>${esc(l.name)}</td><td><input class="lphone" type="tel" data-phone="${l.id}" value="${esc(l.phone||'')}" placeholder="044 123 456" aria-label="WhatsApp i ${esc(l.name)}"></td><td><span class="codepill">${esc(l.invite_code)}</span></td><td><button class="btn" type="button" data-copy="${esc(l.invite_code)}">Kopjo</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty2">Ende s\'ka laboratorë. Shto të parin më poshtë.</div>';};
   rows();
   sb.rpc('clinic_code').then(r=>{if(r.data)$('#clinicCode').textContent=r.data;});
@@ -192,7 +192,7 @@ async function saveOrder(){
   return data;
 }
 const failMsg=o=>o.failed.length?` Këta skedarë NUK u dërguan (shumë të mëdhenj ose pa lidhje): ${o.failed.join(', ')}.`:'';
-function ready(){const s=FP.state;if(Object.keys(s.teeth).length||s.desc.trim()||PAD.has(s.sketch))return true;FP.status('Shëno dhëmbët, vizato ose shkruaj përshkrimin para dërgimit.',true);return false;}
+function ready(){const s=FP.state;if(!s.doctor){FP.status('Zgjidh doktorin.',true);return false;}if(Object.keys(s.teeth).length||s.desc.trim()||PAD.has(s.sketch))return true;FP.status('Shëno dhëmbët, vizato ose shkruaj përshkrimin para dërgimit.',true);return false;}
 $('#sendBtn').addEventListener('click',async()=>{
   if(busy||!ready())return;const s=FP.state;
   if(!s.labId){FP.status('Zgjidh laboratorin te pjesa "Porosia".',true);$('#labSel')?.focus();return;}
@@ -308,10 +308,9 @@ function drawLab(){
   if(filter!=='done')list.sort((a,b)=>(b.data?.urgent?1:0)-(a.data?.urgent?1:0)||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
   $('#lvList').innerHTML=list.length?list.map(o=>{const d=o.data||{};const dl=daysLeft(o.due_date),done=o.status==='Dërguar në klinikë';
     const fs=(o.files||[]).filter(f=>urls[f.path]),pdf=fs.find(f=>f.type==='pdf'),imgs=fs.filter(f=>f.type==='img'),raw=fs.filter(f=>f.type==='file');
-    const num=normNum(d.docPhone),txt=`Përshëndetje, porosia ${o.no} (pacienti ${o.patient_code}) është gati.`;
     return `<div class="ocard${o.id===hl?' hl':''}${!done&&dl!=null&&dl<0?' late':''}" id="o-${o.id}"><div class="ohead"><div><b>${esc(o.no)}</b> ${d.urgent?'<span class="pill urg">URGJENT</span>':''}</div>${stPill(o.status)}</div>
     <div class="ometa"><span>Pacienti:</span> ${esc(o.patient_code)} · <span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}<br><span>Puna:</span> ${esc((d.works||[]).join(', ')||'—')} · <span>Materiali:</span> ${esc([...(d.materials||[]),d.materialOther].filter(Boolean).join(', ')||'—')}${d.stage?` · <span>Faza:</span> ${esc(d.stage)}`:''}<br><span>Ngjyra:</span> ${shadeRow(d)}${d.gradient?`<br><span>Shënim për ngjyrën:</span> ${esc(d.gradient)}`:''}<br><span>Afati:</span> ${o.due_date?esc(FP.fmtDate(o.due_date))+(d.dueTime?', ora '+esc(d.dueTime):''):'—'} ${done||dl==null?'':dl<0?'<span class="pill late">ka kaluar</span>':dl===0?'<span class="pill urg">sot</span>':`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`}${d.desc?`<br><span>Përshkrimi:</span> ${esc(d.desc)}`:''}</div>
-    <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}${o.status==='Gati'&&num?`<a class="btn" href="https://wa.me/${num}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Njofto doktorin në WhatsApp</a>`:''}</div>
+    <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}</div>
     <div class="stbtns">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${s}" data-id="${o.id}" aria-pressed="${o.status===s}">${s}</button>`).join('')}</div></div>`;}).join(''):`<div class="empty2">${lq?'Asnjë porosi nuk përputhet me kërkimin.':'Nuk ka porosi këtu.'}</div>`;
   if(hl&&!hlDone){hlDone=true;const el=document.getElementById('o-'+hl);if(el)el.scrollIntoView({block:'center'});else if(filter==='active'&&orders.some(o=>o.id===hl)){filter='done';hlDone=false;drawLab();}}
 }

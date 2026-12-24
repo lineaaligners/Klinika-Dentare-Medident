@@ -124,6 +124,13 @@ header.top .brand h1{font-weight:600;color:var(--accent);padding-left:12px;borde
 .cvtab summary{cursor:pointer;font-weight:600;padding:8px 0}
 .cvcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cvcols table{border-collapse:collapse;width:100%}
 .cvcols td,.cvcols th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.more{margin-top:12px}.more summary{cursor:pointer;color:var(--accent);font-weight:600;padding:8px 0;width:max-content;list-style:none}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";display:inline-block;width:18px}.more[open] summary::before{content:"−"}
+.quickdays .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.duerow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.duerow input[type=date]{width:auto;flex:1;min-width:150px;max-width:240px}.duerow .urg{min-height:42px;font-size:15px}
+#shadeConv .cvpair>div{min-height:0;padding:9px 14px}#shadeConv .cvpair b{font-size:22px}#shadeConv .cvalt{display:none}
+.sheet-f .two .btn{width:100%}.sheet-f .two a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:6px 10px;font-size:15px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 /* pad */
 .pad{display:block;width:100%;aspect-ratio:1000/560;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
 .padbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.padg{display:flex;gap:6px;align-items:center}
@@ -272,9 +279,9 @@ label.f,.codebox>span,.blk h3,.row dt{font-size:13.5px;letter-spacing:0;text-tra
   <header class="top">
     <div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div>
     <div class="topr">
-      <button type="button" class="btn" id="convBtn">Konvertuesi i ngjyrave</button>
+      <button type="button" class="btn" id="convBtn">Konverto ngjyrën</button>
       <button type="button" class="btn hbtn" id="histBtn" aria-expanded="false">Porositë <span class="cnt" id="histCount">0</span></button>
-      <div class="ordno">Nr. <b id="ordNo">—</b></div>
+      <b id="ordNo" hidden></b>
     </div>
   </header>
 
@@ -295,22 +302,17 @@ label.f,.codebox>span,.blk h3,.row dt{font-size:13.5px;letter-spacing:0;text-tra
   <div class="layout">
     <form id="form" autocomplete="off" onsubmit="return false">
       <section class="blk">
-        <h2>Porosia</h2>
-        <div class="grid">
-          <label class="f">Doktori<input type="text" id="doctor" placeholder="Dr. …"></label>
-          <label class="f">WhatsApp i doktorit<input type="tel" id="docPhone" inputmode="tel" placeholder="p.sh. 049 123 456"></label>
-          <label class="f">Klinika<input type="text" id="clinic" placeholder="Emri i klinikës"></label>
+        <h2>Doktori</h2>
+        <div class="chips" id="doctors"></div>
+        <h2 style="margin-top:18px"><label for="pName">Pacienti</label></h2>
+        <input type="text" id="pName" placeholder="Emri dhe mbiemri">
+        <div hidden>
+          <input type="text" id="doctor"><input type="tel" id="docPhone"><input type="text" id="clinic"><input type="text" id="pFirst"><input type="text" id="pLast">
+          <b id="pCode"></b><button type="button" id="regen"></button><div id="saved-doctors"></div>
         </div>
-        <div class="saved" id="saved-doctors"></div>
-        <div class="grid" id="labGrid" style="margin-top:10px">
-          <div><label class="f">Laboratori<input type="text" id="lab" placeholder="Emri i laboratorit"></label><div class="saved" id="saved-labs"></div></div>
-          <label class="f">WhatsApp i laboratorit<input type="tel" id="labPhone" inputmode="tel" placeholder="p.sh. 044 123 456"></label>
-        </div>
-        <h3 style="margin-top:16px">Pacienti</h3>
-        <div class="grid">
-          <label class="f">Emri<input type="text" id="pFirst" placeholder="Emri"></label>
-          <label class="f">Mbiemri<input type="text" id="pLast" placeholder="Mbiemri"></label>
-          <div class="codebox"><span>Kodi i pacientit</span><div class="code"><b id="pCode">—</b><button type="button" class="btn ghost" id="regen" title="Gjenero kod tjetër" aria-label="Gjenero kod tjetër">↻</button></div></div>
+        <div class="grid" id="labGrid" style="margin-top:14px">
+          <div><label class="f">Laboratori<input type="text" id="lab"></label><div class="saved" id="saved-labs"></div></div>
+          <label class="f">WhatsApp i laboratorit<input type="tel" id="labPhone" inputmode="tel"></label>
         </div>
       </section>
 
@@ -333,48 +335,51 @@ label.f,.codebox>span,.blk h3,.row dt{font-size:13.5px;letter-spacing:0;text-tra
       </section>
 
       <section class="blk">
-        <h2>Puna dhe materiali</h2>
-        <h3>Lloji i punës</h3>
+        <h2>Puna</h2>
         <div class="chips" id="works"></div>
-        <h3>Materiali</h3>
+        <h2 style="margin-top:18px">Materiali</h2>
         <div class="chips" id="materials"></div>
-        <label class="f" style="margin-top:10px">Specifikim (opsionale)<input type="text" id="materialOther" placeholder="p.sh. Zirkon multilayer, marka…"></label>
+        <details class="more" id="moreWork"><summary>Më shumë</summary>
+          <div class="chips" id="works2"></div>
+          <div class="chips" id="materials2" style="margin-top:12px"></div>
+          <label class="f" style="margin-top:12px">Marka ose specifikimi<input type="text" id="materialOther"></label>
+        </details>
       </section>
 
       <section class="blk">
-        <h2>Ngjyra e dhëmbit</h2>
+        <h2>Ngjyra</h2>
         <div class="seg" role="group" aria-label="Shkalla e ngjyrave">
-          <button type="button" data-sys="classic" aria-pressed="true">VITA classical</button>
-          <button type="button" data-sys="3d" aria-pressed="false">VITA 3D-Master</button>
+          <button type="button" data-sys="classic" aria-pressed="true">Classical</button>
+          <button type="button" data-sys="3d" aria-pressed="false">3D-Master</button>
         </div>
         <div class="zones" id="zones" role="group" aria-label="Zona e dhëmbit"></div>
         <div id="shadeGrid"></div>
         <div id="shadeConv"></div>
-        <p class="note">Ngjyrat në ekran janë orientuese. Përcaktoje ngjyrën me çelësin fizik.</p>
-        <label class="f">Shënim për ngjyrën<input type="text" id="gradient" placeholder="p.sh. incizal pak transparent"></label>
+        <details class="more" id="moreShade"><summary>Qafa, incizali dhe shënim</summary>
+          <p class="tip" style="margin-bottom:10px">Zgjidh zonën lart, pastaj ngjyrën.</p>
+          <label class="f">Shënim për ngjyrën<input type="text" id="gradient" placeholder="p.sh. incizal pak transparent"></label>
+        </details>
       </section>
 
       <section class="blk">
-        <h2>Blloku</h2>
-        <div id="pad"></div>
-        <label class="f" style="margin-top:12px">Përshkrimi<textarea id="desc" placeholder="Forma, kontaktet, okluzioni, dëshirat e pacientit…"></textarea></label>
+        <h2><label for="desc">Shënim për teknikun</label></h2>
+        <textarea id="desc"></textarea>
         <label class="drop" id="drop" style="margin-top:10px">
           <input type="file" id="files" multiple accept="image/*,.stl,.ply,.obj,.pdf,.zip,.dcm,.xml">
-          <strong>Ngarko foto ose skanim</strong> (STL, PLY, OBJ, PDF). Kliko ose tërhiqi këtu
+          <strong>Shto foto ose skanim STL</strong>
         </label>
         <div class="thumbs" id="thumbs"></div>
+        <details class="more" id="morePad"><summary>Vizato</summary><div id="pad"></div></details>
       </section>
 
       <section class="blk">
-        <h2>Faza dhe afati</h2>
-        <h3>Faza e punës</h3>
-        <div class="chips" id="stages" style="margin-bottom:14px"></div>
-        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-          <label class="f">Data<input type="date" id="dueDate"></label>
-          <label class="f">Ora<select id="dueTime"><option value="">—</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option></select></label>
-          <label class="urg"><input type="checkbox" id="urgent">Urgjent</label>
-        </div>
+        <h2>Afati</h2>
         <div class="quickdays" id="quickdays"></div>
+        <div class="duerow"><input type="date" id="dueDate" aria-label="Data"><label class="urg"><input type="checkbox" id="urgent">Urgjent</label></div>
+        <details class="more" id="moreDue"><summary>Ora dhe faza</summary>
+          <label class="f" style="max-width:200px">Ora<select id="dueTime"><option value="">—</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option></select></label>
+          <div class="chips" id="stages" style="margin-top:12px"></div>
+        </details>
       </section>
     </form>
 
@@ -384,22 +389,16 @@ label.f,.codebox>span,.blk h3,.row dt{font-size:13.5px;letter-spacing:0;text-tra
       <div class="sheet-f">
         <div class="miss" id="missing"></div>
         <button class="btn primary" type="button" id="sendBtn" hidden>Dërgo në laborator</button>
-        <button class="btn" type="button" id="pdfBtn">Eksporto PDF</button>
-        <div class="wato" role="group" aria-label="Dërgo te">
-          <span>Dërgo te</span>
-          <button type="button" data-to="lab" aria-pressed="true">Laboratori</button>
-          <button type="button" data-to="doc" aria-pressed="false">Doktori</button>
-          <button type="button" data-to="pick" aria-pressed="false">Zgjidh vetë</button>
-        </div>
-        <a class="btn wa" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">Dërgo në WhatsApp</a>
-        <div class="wahint" id="waHint"></div>
-        <button class="btn" type="button" id="shareFile" hidden>Ndaj PDF-në si skedar</button>
+        <div class="status" id="status" role="status"></div>
         <div class="two">
-          <button class="btn" type="button" id="copyBtn">Kopjo tekstin</button>
-          <button class="btn" type="button" id="newBtn">Porosi e re</button>
+          <button class="btn" type="button" id="pdfBtn">PDF</button>
+          <a class="btn" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
         </div>
-        <div class="status" id="status"></div>
-        <textarea id="copytext" readonly hidden aria-label="Teksti i porosisë"></textarea>
+        <button class="btn" type="button" id="newBtn">Porosi e re</button>
+        <div hidden>
+          <div class="wato"><button type="button" data-to="lab" aria-pressed="true"></button></div>
+          <div id="waHint"></div><button type="button" id="shareFile"></button><button type="button" id="copyBtn"></button><textarea id="copytext" readonly></textarea>
+        </div>
       </div>
     </aside>
   </div>

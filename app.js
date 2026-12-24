@@ -4,6 +4,9 @@ const KEY = 'labOrderDraft.v3', SKEY='labOrderSaved.v1';
 
 const WORKS = ['Kurorë','Urë','Faseta','Inlay / Onlay','Kurorë mbi implant','Abutment individual','Provizor','Splint / Nightguard','Wax-up / Mock-up'];
 const MATERIALS = ['Zirkon monolit','Zirkon multilayer','Zirkon me shtresim','E.max press','E.max CAD','Metalo-qeramikë','Kompozit','PMMA (provizor)','Titan','PEEK'];
+const DOCS = ['Dr. Lendita','Dr. Faton','Dr. Lemi','Dr. Arbresha','Dr. Fjolla'];
+const W1=['Kurorë','Urë','Kurorë mbi implant','Faseta','Inlay / Onlay'], M1=['Zirkon multilayer','Zirkon monolit','E.max CAD','PMMA (provizor)'];
+const docOf=t=>DOCS.find(d=>String(t||'').toLowerCase().includes(d.slice(4).toLowerCase()))||'';
 const STAGES = ['Prova e parë','Prova e dentinës','Para glazurës','Dorëzim'];
 
 const {isClassic,color:shadeColor}=SHADE;
@@ -195,14 +198,14 @@ function unitsGrouped(){
 function buildChips(box,list,key,single){
   box.innerHTML='';
   list.forEach((w,i)=>{const lab=document.createElement('label');lab.className='chip';
-    lab.innerHTML=`<input type="${single?'radio':'checkbox'}" name="${key}" id="${key}-${i}" value="${w}"><span>${w}</span>`;box.appendChild(lab);});
+    lab.innerHTML=`<input type="${single?'radio':'checkbox'}" name="${box.id}" id="${box.id}-${i}" value="${w}"><span>${w}</span>`;box.appendChild(lab);});
   box.addEventListener('click',e=>{ // allow deselecting radio
     const inp=e.target.closest('input'); if(!inp||!single)return;
     if(state[key]===inp.value){inp.checked=false;state[key]='';touch();}
   });
   box.addEventListener('change',()=>{
     if(single){const c=box.querySelector('input:checked');state[key]=c?c.value:'';}
-    else state[key]=[...box.querySelectorAll('input:checked')].map(x=>x.value);
+    else{const own=[...box.querySelectorAll('input')];state[key]=[...state[key].filter(v=>!own.some(x=>x.value===v)),...own.filter(x=>x.checked).map(x=>x.value)];}
     touch();
   });
 }
@@ -210,6 +213,7 @@ function paintChips(box,key){box.querySelectorAll('input').forEach(x=>x.checked=
 
 /* ---------- shades ---------- */
 function buildShades(){
+  $('#zones').hidden=!$('#moreShade').open;
   $('#zones').innerHTML=ZONES.map(([k,l])=>`<button type="button" class="zone" data-zone="${k}" aria-pressed="${zone===k}"><i style="${state[k]?'background:'+shadeColor(state[k]):''}"></i><div><span>${l}</span><b>${state[k]||'—'}</b></div></button>`).join('');
   $('#shadeGrid').innerHTML=SHADE.grid(state.sys,state[zone]);
   $('#shadeConv').innerHTML=state[zone]?SHADE.card(state[zone],'Kaloje në'):'';
@@ -220,6 +224,7 @@ $('#zones').addEventListener('click',e=>{const b=e.target.closest('[data-zone]')
 $('#shadeGrid').addEventListener('click',e=>{const b=e.target.closest('.shade');if(b)setShade(state[zone]===b.dataset.shade?'':b.dataset.shade);});
 $('#shadeConv').addEventListener('click',e=>{const b=e.target.closest('[data-use],[data-alt]');if(b)setShade(b.dataset.use||b.dataset.alt);});
 document.querySelectorAll('.seg [data-sys]').forEach(b=>b.addEventListener('click',()=>{state.sys=b.dataset.sys;buildShades();save();}));
+$('#moreShade').addEventListener('toggle',()=>{if(!$('#moreShade').open)zone='shade';buildShades();});
 $('#convBtn').addEventListener('click',()=>SHADE.open(state[zone]||'A2',c=>{setShade(c);status(`Ngjyra ${c} u vendos te ${ZONES.find(z=>z[0]===zone)[1].toLowerCase()}.`);}));
 
 /* ---------- drawing pad ---------- */
@@ -247,6 +252,7 @@ function paintThumbs(){
 /* ---------- due ---------- */
 $('#quickdays').innerHTML=[['Nesër',1],['3 ditë',3],['1 javë',7],['2 javë',14]].map(([l,n])=>`<button type="button" class="btn" data-d="${n}">${l}</button>`).join('');
 $('#quickdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;state.dueDate=addDays(+b.dataset.d);$('#dueDate').value=state.dueDate;touch();});
+function paintDays(){document.querySelectorAll('#quickdays [data-d]').forEach(b=>b.setAttribute('aria-pressed',state.dueDate===addDays(+b.dataset.d)));}
 
 const FIELDS=['doctor','docPhone','clinic','pFirst','pLast','lab','labPhone','gradient','materialOther','desc','dueDate','dueTime'];
 $('#regen').addEventListener('click',()=>{state.pcode=rnd4();touch();});
@@ -269,8 +275,8 @@ const matText=()=>[...state.materials,state.materialOther].filter(Boolean).join(
 function render(){
   $('#ordNo').textContent=state.no;$('#sheetNo').textContent=state.no;
   $('#exampleBanner').hidden=!state.example;
-  const rows=[],r=(k,v)=>rows.push(`<div class="row"><dt>${k}</dt><dd${v?'':' class="empty"'}>${v||'—'}</dd></div>`);
-  r('Doktori',esc(state.doctor)+(state.clinic?`<br><span style="color:var(--muted)">${esc(state.clinic)}</span>`:''));
+  const rows=[],r=(k,v)=>{if(v)rows.push(`<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`);};
+  r('Doktori',esc(state.doctor));
   r('Pacienti',(pName()?esc(pName())+' ':'')+`<span class="mono">${esc(pCode())}</span>`);
   r('Dhëmbët',unitsGrouped().map(u=>`<div class="unit"><em>${u.label}</em>${u.teeth.map(n=>`<span class="tn ${state.teeth[n]}">${n}</span>`).join(u.joined?'<i class="j"></i>':'')}</div>`).join(''));
   r('Puna',esc(state.works.join(', ')));
@@ -285,10 +291,10 @@ function render(){
   if(PAD.has(state.sketch))r('Blloku','Me vizatim');
   if(photos.length)r('Skedarë',`${photos.length} skedar${photos.length>1?'ë':''}`);
   $('#sheet').innerHTML=rows.join('');
-  const miss=[];if(!Object.keys(state.teeth).length)miss.push('dhëmbët');if(!zoneList().length)miss.push('ngjyra');if(!matText())miss.push('materiali');if(!state.dueDate)miss.push('afati');
+  const miss=[];if(!state.doctor)miss.push('doktori');if(!pName())miss.push('pacienti');if(!Object.keys(state.teeth).length)miss.push('dhëmbët');if(!zoneList().length)miss.push('ngjyra');if(!matText())miss.push('materiali');if(!state.dueDate)miss.push('afati');
   $('#missing').textContent=miss.length?'Mungon: '+miss.join(', '):'';
   $('#pCode').textContent=pCode();
-  paintWA();
+  paintDays();paintWA();
   renderSaved('doctors');renderSaved('labs');
 }
 let waTo='lab';
@@ -301,7 +307,7 @@ function waTarget(){
 function paintWA(){
   document.querySelectorAll('.wato button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.to===waTo)));
   const t=waTarget(),a=$('#waBtn');a.href=waURL();
-  if(!$('#sendBtn').hidden){a.textContent='Dërgo dhe njofto në WhatsApp';$('#waHint').textContent=t.num?'+'+t.num:'';return;}
+  if(!$('#sendBtn').hidden){a.textContent='WhatsApp';return;}
   if(waTo==='pick'){a.textContent='Hap WhatsApp-in — zgjidh kontaktin';$('#waHint').textContent='WhatsApp-i hapet me mesazhin gati; ti zgjedh kujt t\'ia dërgosh.';}
   else if(t.num){a.textContent=`Dërgo në WhatsApp → ${t.name}`;$('#waHint').textContent='+'+t.num;}
   else{a.textContent='Hap WhatsApp-in — zgjidh kontaktin';$('#waHint').textContent=`Nuk ka numër për ${waTo==='lab'?'laboratorin':'doktorin'} — zgjedh kontaktin në WhatsApp.`;}
@@ -367,8 +373,8 @@ async function buildPDF(){
   if(state.urgent){doc.setFillColor(180,35,24);doc.roundedRect(W-M-24,y+1.6,24,6.5,1.5,1.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);doc.text('URGJENT',W-M-12,y+6,{align:'center'});}
   y+=state.urgent?10:6;
   // info boxes
-  const info=[['Doktori',state.doctor],['Klinika',state.clinic],['Pacienti',(pName()||'—')+'\nKodi: '+pCode()],['Laboratori',state.lab]];
-  const bw=(W-2*M-9)/4;
+  const info=[['Doktori',state.doctor],['Pacienti',(pName()||'—')+'\nKodi: '+pCode()],['Laboratori',state.lab]];
+  const bw=(W-2*M-6)/3;
   info.forEach(([k,v],i)=>{const x=M+i*(bw+3);doc.setDrawColor(218,223,204);doc.setFillColor(248,249,244);doc.roundedRect(x,y,bw,17,1.5,1.5,'FD');
     doc.setFont('helvetica','bold');doc.setFontSize(7);mut();doc.text(k.toUpperCase(),x+3,y+4.8);
     doc.setFont('helvetica','normal');doc.setFontSize(9);ink();doc.text([].concat(...String(v||'—').split('\n').map(t=>doc.splitTextToSize(t,bw-6))).slice(0,2),x+3,y+9.6);});
@@ -441,9 +447,10 @@ async function buildPDF(){
 }
 let dlCap=null;
 function status(msg,err){const s=$('#status');s.textContent=msg;s.classList.toggle('err',!!err);}
+$('#pName').addEventListener('input',e=>{const p=e.target.value.trim().split(/\s+/);state.pFirst=p[0]||'';state.pLast=p.slice(1).join(' ');touch();});
 async function savePDF(b,label){
   if(!window.jspdf){status('Moduli i PDF-së nuk u ngarkua. Rifreskoje faqen.',true);return false;}
-  b.disabled=true;b.textContent='Po krijohet PDF…';status('');let ok=false;
+  b.disabled=true;b.textContent='Po krijohet…';status('');let ok=false;
   try{
     remember('doctors');remember('labs');
     const doc=await buildPDF();
@@ -452,7 +459,7 @@ async function savePDF(b,label){
   }catch(e){console.error(e);status('PDF nuk u krijua — provo prapë.',true);}
   b.disabled=false;b.textContent=label;return ok;
 }
-$('#pdfBtn').addEventListener('click',async()=>{if(await savePDF($('#pdfBtn'),'Eksporto PDF')){status('PDF u ruajt.');recordHistory('PDF');}});
+$('#pdfBtn').addEventListener('click',async()=>{if(await savePDF($('#pdfBtn'),'PDF')){status('PDF u ruajt.');recordHistory('PDF');}});
 document.querySelectorAll('.wato button').forEach(b=>b.addEventListener('click',()=>{waTo=b.dataset.to;paintWA();}));
 /* ---------- share PDF straight into WhatsApp (Web Share with files) ---------- */
 const CAN_SHARE=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'t.pdf',{type:'application/pdf'})]}));}catch(e){return false;}})();
@@ -498,7 +505,6 @@ $('#waBtn').addEventListener('click',e=>{
   e.preventDefault();const w=window.open('','_blank');
   (async()=>{await refreshLink();const u=waURL();if(w)w.location.href=u;else location.href=u;status('WhatsApp-i u hap me lidhjen e fletëporosisë.');})();
 });
-if(CAN_SHARE)$('#shareFile').hidden=false;
 $('#shareFile').addEventListener('click',()=>{
   remember('doctors');remember('labs');recordHistory('WhatsApp');
   if(pre.file&&pre.sig===sig()){doShare(pre.file);return;}
@@ -599,21 +605,26 @@ function reset(){
 function touch(){state.example=false;save();paintTeeth();render();if(typeof schedulePrebuild==='function')schedulePrebuild();if(typeof scheduleLink==='function')scheduleLink();}
 function fill(){
   FIELDS.forEach(id=>$('#'+id).value=state[id]||'');$('#urgent').checked=!!state.urgent;
-  paintChips($('#works'),'works');paintChips($('#materials'),'materials');paintChips($('#stages'),'stage');
+  $('#pName').value=pName();
+  [['#doctors','doctor'],['#works','works'],['#works2','works'],['#materials','materials'],['#materials2','materials'],['#stages','stage']].forEach(([b,k])=>paintChips($(b),k));
+  if(!state.shadeC&&!state.shadeI)zone='shade';
+  $('#moreWork').open=!!(state.materialOther||state.works.some(w=>!W1.includes(w))||state.materials.some(m=>!M1.includes(m)));
+  $('#moreShade').open=!!(state.shadeC||state.shadeI||state.gradient);$('#morePad').open=PAD.has(state.sketch);$('#moreDue').open=!!(state.dueTime||state.stage);
   buildShades();pad.refresh();paintTeeth();render();
   window.dispatchEvent(new Event('fp:fill'));
 }
 
 state=load();
 buildArch();
-buildChips($('#works'),WORKS,'works');
-buildChips($('#materials'),MATERIALS,'materials');
+buildChips($('#doctors'),DOCS,'doctor',true);
+buildChips($('#works'),W1,'works');buildChips($('#works2'),WORKS.filter(w=>!W1.includes(w)),'works');
+buildChips($('#materials'),M1,'materials');buildChips($('#materials2'),MATERIALS.filter(m=>!M1.includes(m)),'materials');
 buildChips($('#stages'),STAGES,'stage',true);
 fill();
 renderHistory();
 setTimeout(()=>{schedulePrebuild();refreshLink();},300);
 openReceived();
-window.FP={get state(){return state},set state(v){state=v},fill,save,blank,reset,shadeText,saved,storeSaved,renderSaved,buildPDF,pCode,pName,unitsText,fmtDate,status,recordHistory,
+window.FP={docOf,get state(){return state},set state(v){state=v},fill,save,blank,reset,shadeText,saved,storeSaved,renderSaved,buildPDF,pCode,pName,unitsText,fmtDate,status,recordHistory,
   photos:()=>photos,setPhotos(p){photos=p;paintThumbs();render();}};
 if(!/^#p=/.test(location.hash)){
   $('#app').hidden=true;
