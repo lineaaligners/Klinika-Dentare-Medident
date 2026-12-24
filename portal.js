@@ -21,7 +21,7 @@ const css=document.createElement('style');css.textContent=`
 .auth-tabs button{border:0;background:transparent;color:var(--ink);border-radius:9.5px;min-height:40px;font-size:15px}
 .auth-tabs button[aria-pressed="true"]{background:var(--surface);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .auth-card form{display:flex;flex-direction:column;gap:12px}
-.auth-card input,.addlab input,.lphone,#shSearch{font:inherit;font-size:16px;color:var(--ink);background:var(--sunk);border:0;border-radius:12px;padding:10px 14px;width:100%;min-height:46px}
+.auth-card input,.lphone,#shSearch{font:inherit;font-size:16px;color:var(--ink);background:var(--sunk);border:0;border-radius:12px;padding:10px 14px;width:100%;min-height:46px}
 #shSearch{width:auto;min-height:40px}
 .auth-err{color:var(--urgent);font-size:14px;min-height:1em;margin-top:10px}
 .auth-link{background:none;border:0;color:var(--accent);font-size:15px;padding:8px 0}
@@ -32,8 +32,6 @@ const css=document.createElement('style');css.textContent=`
 .ltable td,.ltable th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .ltable th{font-size:13px;font-weight:500;color:var(--muted)}
 .codepill{color:var(--ink);font-weight:600}
-.addlab{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:16px}
-@media (max-width:560px){.addlab{grid-template-columns:1fr}}
 .note2{font-size:14px;color:var(--muted);margin-top:16px;line-height:1.5}
 .st{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#8E8E93}
@@ -94,7 +92,7 @@ sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){const p=promp
 /* ---------- header chip ---------- */
 function whoChip(){
   let w=$('#who');if(!w){w=document.createElement('div');w.className='who';w.id='who';$('.topr').prepend(w);}
-  w.innerHTML=`<b>${esc(me.full_name||me.email)}</b><span class="role">${me.role==='clinic'?'Klinika':'Laboratori'}</span>${me.role==='clinic'?'<button class="btn" type="button" id="labsBtn">Laboratorët</button>':''}`;
+  w.innerHTML=`<b>${esc(me.full_name||me.email)}</b><span class="role">${me.role==='clinic'?'Klinika':'Laboratori'}</span>${me.role==='clinic'?'<button class="btn" type="button" id="labsBtn">Laboratori</button>':''}`;
   if(!$('#outBtn')){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.id='outBtn';b.textContent='Dil';$('.topr').append(b);}
   $('#outBtn').onclick=async()=>{await sb.auth.signOut();location.reload();};
   if($('#labsBtn'))$('#labsBtn').onclick=openLabs;
@@ -118,43 +116,30 @@ async function countActive(){const {count}=await sb.from('orders').select('id',{
 async function loadLabs(){const {data}=await sb.from('labs').select('*').order('name');labs=data||[];}
 async function bootClinic(){
   $('#app').hidden=false;whoChip();await loadLabs();
-  $('#labGrid').hidden=true;$('#sendBtn').hidden=false;$('.wato').hidden=true;
+  $('#sendBtn').hidden=false;$('.wato').hidden=true;
   if(FP.state.example)FP.reset();
   if(!FP.saved.doctors.length){TEAM.forEach(name=>FP.saved.doctors.push({name,clinic:'Medident'}));FP.storeSaved();}
   const st=FP.state;if(!st.doctor&&me.full_name)st.doctor=me.full_name;if(!st.clinic)st.clinic='Medident';
-  window.addEventListener('fp:fill',labPicker);FP.fill();countActive();
+  window.addEventListener('fp:fill',setLab);FP.fill();countActive();
   const m=location.hash.match(/^#o=([0-9a-f-]{36})/);if(m)openOrderInForm(m[1]);
 }
-function labPicker(){
-  let box=$('#labPick');
-  if(!box){box=document.createElement('label');box.className='f labsel';box.id='labPick';
-    const labInput=$('#labGrid');box.style.marginTop='12px';labInput.parentNode.insertBefore(box,labInput);}
-  const st=FP.state;
-  const own=labs.find(l=>/medident/i.test(l.name))||(labs.length===1?labs[0]:null);
-  if(!st.labId&&own){st.labId=own.id;st.lab=own.name;st.labPhone=own.phone||'';}
-  box.innerHTML=`Laboratori<select id="labSel"><option value="">— zgjidh laboratorin —</option>${labs.map(l=>`<option value="${l.id}"${st.labId===l.id?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
-  $('#labSel').onchange=()=>{const l=labs.find(x=>x.id===$('#labSel').value);const s=FP.state;
-    s.labId=l?l.id:'';if(l){s.lab=l.name;s.labPhone=l.phone||'';}else{s.lab='';s.labPhone='';}FP.fill();FP.save();};
-}
+const ownLab=()=>labs.find(l=>/medident/i.test(l.name))||(labs.length===1?labs[0]:null);
+function setLab(){const l=ownLab(),s=FP.state;s.labId=l?l.id:'';s.labPhone=l&&l.phone||'';}
 /* labs admin */
 function openLabs(){
   const md=document.createElement('div');md.className='modal';
-  md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Laboratorët</h2><button class="btn" type="button" data-x>Mbyll</button></div>
+  md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Laboratori</h2><button class="btn" type="button" data-x>Mbyll</button></div>
   <div id="labRows"></div>
-  <form class="addlab" id="addLab"><input id="alName" placeholder="Emri i laboratorit" required><input id="alPhone" placeholder="WhatsApp (p.sh. 044 123 456)"><button class="btn primary" type="submit">Shto</button></form>
-  <div class="note2">Secili laborator ka kodin e vet. Jepja teknikut kodin: ai regjistrohet te <b>porosi.medident-ks.com</b> dhe sheh vetëm porositë e atij laboratori.<br>Për doktorë të rinj të klinikës, kodi është <span class="codepill" id="clinicCode">—</span></div></div>`;
+  <div class="note2">Jepja teknikut kodin: me të regjistrohet te <b>porosi.medident-ks.com</b> dhe i sheh porositë.<br>Për doktorë të rinj të klinikës, kodi është <span class="codepill" id="clinicCode">—</span></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
-  const rows=()=>{$('#labRows').innerHTML=labs.length?`<table class="ltable"><thead><tr><th>Laboratori</th><th>WhatsApp</th><th>Kodi</th><th></th></tr></thead><tbody>${labs.map(l=>`<tr><td>${esc(l.name)}</td><td><input class="lphone" type="tel" data-phone="${l.id}" value="${esc(l.phone||'')}" placeholder="044 123 456" aria-label="WhatsApp i ${esc(l.name)}"></td><td><span class="codepill">${esc(l.invite_code)}</span></td><td><button class="btn" type="button" data-copy="${esc(l.invite_code)}">Kopjo</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty2">Ende s\'ka laboratorë. Shto të parin më poshtë.</div>';};
+  const rows=()=>{const own=[ownLab()].filter(Boolean);$('#labRows').innerHTML=own.length?`<table class="ltable"><thead><tr><th>Laboratori</th><th>WhatsApp</th><th>Kodi</th><th></th></tr></thead><tbody>${own.map(l=>`<tr><td>${esc(l.name)}</td><td><input class="lphone" type="tel" data-phone="${l.id}" value="${esc(l.phone||'')}" placeholder="044 123 456" aria-label="WhatsApp i ${esc(l.name)}"></td><td><span class="codepill">${esc(l.invite_code)}</span></td><td><button class="btn" type="button" data-copy="${esc(l.invite_code)}">Kopjo</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty2">Laboratori Medident nuk u gjet në sistem.</div>';};
   rows();
   sb.rpc('clinic_code').then(r=>{if(r.data)$('#clinicCode').textContent=r.data;});
   md.querySelector('#labRows').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent='U kopjua';},()=>{});});
   md.querySelector('#labRows').addEventListener('change',async e=>{const b=e.target.closest('[data-phone]');if(!b)return;
     const {error}=await sb.from('labs').update({phone:b.value.trim()}).eq('id',b.dataset.phone);if(error)return alertMsg(error.message);
     const l=labs.find(x=>x.id===b.dataset.phone);l.phone=b.value.trim();if(FP.state.labId===l.id){FP.state.labPhone=l.phone;FP.fill();FP.save();}});
-  $('#addLab').addEventListener('submit',async e=>{e.preventDefault();
-    const {data,error}=await sb.from('labs').insert({name:$('#alName').value.trim(),phone:$('#alPhone').value.trim()}).select().single();
-    if(error)return alertMsg(error.message);labs.push(data);labs.sort((a,b)=>a.name.localeCompare(b.name));rows();FP.fill();$('#alName').value='';$('#alPhone').value='';});
 }
 const alertMsg=m=>FP.status(m,true);
 
@@ -191,7 +176,7 @@ const failMsg=o=>o.failed.length?` Këta skedarë NUK u dërguan (shumë të më
 function ready(){const s=FP.state;if(Object.keys(s.teeth).length||s.desc.trim()||PAD.has(s.sketch))return true;FP.status('Shëno dhëmbët, vizato ose shkruaj përshkrimin para dërgimit.',true);return false;}
 $('#sendBtn').addEventListener('click',async()=>{
   if(busy||!ready())return;const s=FP.state;
-  if(!s.labId){FP.status('Zgjidh laboratorin te pjesa "Porosia".',true);$('#labSel')?.focus();return;}
+  if(!s.labId){FP.status('Laboratori nuk u gjet. Rifreskoje faqen.',true);return;}
   busy=true;const b=$('#sendBtn');b.disabled=true;b.textContent='Po dërgohet…';FP.status('Po ruhet porosia…');
   try{const o=await saveOrder();FP.recordHistory('Laborator');countActive();FP.status(`Porosia ${o.no} u dërgua te ${s.lab}.`+failMsg(o),!!o.failed.length);}
   catch(err){FP.status('Porosia nuk u dërgua: '+(err.message||err),true);}
@@ -201,7 +186,7 @@ window.FP_onSend=function(e){
   if(!me||me.role!=='clinic')return false;
   const s=FP.state;
   if(busy||!ready()){e.preventDefault();return true;}
-  if(!s.labId){FP.status('Zgjidh laboratorin te pjesa "Porosia", që tekniku ta shohë porosinë.',true);e.preventDefault();$('#labSel')?.focus();return true;}
+  if(!s.labId){FP.status('Laboratori nuk u gjet. Rifreskoje faqen.',true);e.preventDefault();return true;}
   e.preventDefault();
   const w=window.open('','_blank');
   FP.status('Po ruhet porosia…');busy=true;
@@ -304,10 +289,10 @@ function drawLab(){
   if(filter!=='done')list.sort((a,b)=>(b.data?.urgent?1:0)-(a.data?.urgent?1:0)||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
   $('#lvList').innerHTML=list.length?list.map(o=>{const d=o.data||{};const dl=daysLeft(o.due_date),done=o.status==='Dërguar në klinikë';
     const fs=(o.files||[]).filter(f=>urls[f.path]),pdf=fs.find(f=>f.type==='pdf'),imgs=fs.filter(f=>f.type==='img'),raw=fs.filter(f=>f.type==='file');
-    const num=normNum(d.docPhone),txt=`Përshëndetje, porosia ${o.no} (pacienti ${o.patient_code}) është gati.`;
+    const num=normNum(FP.CLINIC_WA),txt=`Përshëndetje, porosia ${o.no} (pacienti ${o.patient_code}) është gati.`;
     return `<div class="ocard${o.id===hl?' hl':''}${!done&&dl!=null&&dl<0?' late':''}" id="o-${o.id}"><div class="ohead"><div><b>${esc(o.no)}</b> ${d.urgent?'<span class="pill urg">URGJENT</span>':''}</div>${stPill(o.status)}</div>
     <div class="ometa"><span>Pacienti:</span> ${esc(o.patient_code)} · <span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}<br><span>Puna:</span> ${esc((d.works||[]).join(', ')||'—')} · <span>Materiali:</span> ${esc([...(d.materials||[]),d.materialOther].filter(Boolean).join(', ')||'—')}${d.stage?` · <span>Faza:</span> ${esc(d.stage)}`:''}<br><span>Ngjyra:</span> ${shadeRow(d)}${d.gradient?`<br><span>Shënim për ngjyrën:</span> ${esc(d.gradient)}`:''}<br><span>Afati:</span> ${o.due_date?esc(FP.fmtDate(o.due_date))+(d.dueTime?', ora '+esc(d.dueTime):''):'—'} ${done||dl==null?'':dl<0?'<span class="pill late">ka kaluar</span>':dl===0?'<span class="pill urg">sot</span>':`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`}${d.desc?`<br><span>Përshkrimi:</span> ${esc(d.desc)}`:''}</div>
-    <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}${o.status==='Gati'&&num?`<a class="btn" href="https://wa.me/${num}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Njofto doktorin në WhatsApp</a>`:''}</div>
+    <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}${o.status==='Gati'&&num?`<a class="btn" href="https://wa.me/${num}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Njofto klinikën në WhatsApp</a>`:''}</div>
     <div class="stbtns">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${s}" data-id="${o.id}" aria-pressed="${o.status===s}">${s}</button>`).join('')}</div></div>`;}).join(''):`<div class="empty2">${lq?'Asnjë porosi nuk përputhet me kërkimin.':'Nuk ka porosi këtu.'}</div>`;
   if(hl&&!hlDone){hlDone=true;const el=document.getElementById('o-'+hl);if(el)el.scrollIntoView({block:'center'});else if(filter==='active'&&orders.some(o=>o.id===hl)){filter='done';hlDone=false;drawLab();}}
 }

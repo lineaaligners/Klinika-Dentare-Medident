@@ -4,6 +4,8 @@ const KEY = 'labOrderDraft.v3', SKEY='labOrderSaved.v1';
 
 const WORKS = ['Kurorë','Urë','Faseta','Inlay / Onlay','Kurorë mbi implant','Abutment individual','Provizor','Splint / Nightguard','Wax-up / Mock-up'];
 const MATERIALS = ['Zirkon monolit','Zirkon multilayer','Zirkon me shtresim','E.max press','E.max CAD','Metalo-qeramikë','Kompozit','PMMA (provizor)','Titan','PEEK'];
+// one lab only; its WhatsApp number comes from the lab record (menu "Laboratori")
+const LAB_NAME='Medident Lab', CLINIC_WA='049 272 803';
 const STAGES = ['Prova e parë','Prova e dentinës','Para glazurës','Dorëzim'];
 
 const {isClassic,color:shadeColor}=SHADE;
@@ -16,10 +18,10 @@ const shadeText=(s=state)=>{const z=zoneList(s);return z.map(x=>(z.length>1||x.l
 let state, photos = [];
 function newNo(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `LAB-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;}
 const rnd4=()=>String(Math.floor(1000+Math.random()*9000));
-function blank(){return {no:newNo(),created:new Date().toISOString(),doctor:'',docPhone:'',clinic:'',pFirst:'',pLast:'',pcode:rnd4(),lab:'',labPhone:'',teeth:{},links:[],works:[],sys:'classic',shade:'',shadeC:'',shadeI:'',sketch:null,gradient:'',materials:[],materialOther:'',stage:'',desc:'',dueDate:'',dueTime:'',urgent:false,example:false};}
+function blank(){return {no:newNo(),created:new Date().toISOString(),doctor:'',docPhone:CLINIC_WA,clinic:'Medident',pFirst:'',pLast:'',pcode:rnd4(),lab:LAB_NAME,labPhone:'',teeth:{},links:[],works:[],sys:'classic',shade:'',shadeC:'',shadeI:'',sketch:null,gradient:'',materials:[],materialOther:'',stage:'',desc:'',dueDate:'',dueTime:'',urgent:false,example:false};}
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);const p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
 function example(){
-  return Object.assign(blank(),{doctor:'Dr. Lendita Islami Nallbani',clinic:'Medident Dental Clinic',pFirst:'Arta',pLast:'Krasniqi',pcode:'4821',
+  return Object.assign(blank(),{doctor:'Dr. Lendita Islami Nallbani',pFirst:'Arta',pLast:'Krasniqi',pcode:'4821',
     teeth:{'14':'r','15':'p','16':'r','11':'r','21':'r'},links:['16-15','15-14'],works:['Kurorë','Urë'],shade:'A2',shadeC:'A3',
     gradient:'incizal pak transparent',materials:['Zirkon me shtresim'],stage:'Prova e parë',
     desc:'Urë 16–14 me pontik 15, kontakt i lehtë me antagonistin. 11 dhe 21 kurora të veçanta, forma si 12/22; pacientja i do pak më të ndritshme.',
@@ -42,7 +44,7 @@ try{const r=localStorage.getItem(SKEY);if(r)saved=Object.assign(saved,JSON.parse
 function storeSaved(){try{localStorage.setItem(SKEY,JSON.stringify(saved));}catch(e){}
   if(DB){DB.doc('settings/saved').set({doctors:saved.doctors,labs:saved.labs}).catch(()=>{});}}
 let DB=null;
-const KIND={doctors:{key:'doctor',fields:['docPhone','clinic']},labs:{key:'lab',fields:['labPhone']}};
+const KIND={doctors:{key:'doctor',fields:['clinic']}};
 function entryVal(kind,e,f){ if(e[f]!=null)return e[f]; if(e.extra!=null&&f===(kind==='labs'?'labPhone':'clinic'))return e.extra; return ''; }
 function remember(kind){
   const k=KIND[kind],name=(state[k.key]||'').trim();if(!name)return false;
@@ -53,14 +55,14 @@ function remember(kind){
 }
 function renderSaved(kind){
   const k=KIND[kind],box=$('#saved-'+kind),cur=(state[k.key]||'').trim().toLowerCase();
-  let h=saved[kind].map((e,i)=>`<button type="button" class="sv${e.name.toLowerCase()===cur?' on':''}" data-i="${i}" title="${esc(KIND[kind].fields.map(f=>entryVal(kind,e,f)).filter(Boolean).join(' · '))}">${esc(e.name)}${entryVal(kind,e,kind==='labs'?'labPhone':'docPhone')?' <span class="mono" style="font-size:11px">✆</span>':''}<span class="del" data-del="${i}" role="button" aria-label="Fshije ${esc(e.name)}" title="Fshije">×</span></button>`).join('');
+  let h=saved[kind].map((e,i)=>`<button type="button" class="sv${e.name.toLowerCase()===cur?' on':''}" data-i="${i}" title="${esc(KIND[kind].fields.map(f=>entryVal(kind,e,f)).filter(Boolean).join(' · '))}">${esc(e.name)}<span class="del" data-del="${i}" role="button" aria-label="Fshije ${esc(e.name)}" title="Fshije">×</span></button>`).join('');
   const ex=saved[kind].find(e=>e.name.toLowerCase()===cur);
   const changed=ex&&KIND[kind].fields.some(f=>(state[f]||'').trim()&&(state[f]||'').trim()!==entryVal(kind,ex,f));
   if(cur&&!ex)h+=`<button type="button" class="sv add" data-add="1">+ Ruaje</button>`;
   else if(changed)h+=`<button type="button" class="sv add" data-add="1">Ruaj ndryshimin</button>`;
   box.innerHTML=h;
 }
-['doctors','labs'].forEach(kind=>{
+['doctors'].forEach(kind=>{
   const k=KIND[kind];
   $('#saved-'+kind).addEventListener('click',e=>{
     const del=e.target.closest('[data-del]');
@@ -231,8 +233,7 @@ function paintThumbs(){
 $('#quickdays').innerHTML=[['Nesër',1],['3 ditë',3],['1 javë',7],['2 javë',14]].map(([l,n])=>`<button type="button" class="btn" data-d="${n}">${l}</button>`).join('');
 $('#quickdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;state.dueDate=addDays(+b.dataset.d);$('#dueDate').value=state.dueDate;touch();});
 
-const FIELDS=['doctor','docPhone','clinic','pFirst','pLast','lab','labPhone','gradient','materialOther','desc','dueDate','dueTime'];
-$('#regen').addEventListener('click',()=>{state.pcode=rnd4();touch();});
+const FIELDS=['doctor','clinic','pFirst','pLast','gradient','materialOther','desc','dueDate','dueTime'];
 FIELDS.forEach(id=>$('#'+id).addEventListener('input',e=>{state[id]=e.target.value;touch();}));
 $('#urgent').addEventListener('change',e=>{state.urgent=e.target.checked;touch();});
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
@@ -268,24 +269,23 @@ function render(){
   $('#sheet').innerHTML=rows.join('');
   const miss=[];if(!Object.keys(state.teeth).length)miss.push('dhëmbët');if(!zoneList().length)miss.push('ngjyra');if(!matText())miss.push('materiali');if(!state.dueDate)miss.push('afati');
   $('#missing').textContent=miss.length?'Mungon '+miss.join(', '):'';
-  $('#pCode').textContent=pCode();
   paintWA();
-  renderSaved('doctors');renderSaved('labs');
+  renderSaved('doctors');
 }
 let waTo='lab';
 function normNum(v){let d=(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='383'+d.slice(1);return d;}
 function waTarget(){
   if(waTo==='lab')return {num:normNum(state.labPhone),name:state.lab||'laboratori'};
-  if(waTo==='doc')return {num:normNum(state.docPhone),name:state.doctor||'doktori'};
+  if(waTo==='doc')return {num:normNum(CLINIC_WA),name:'klinika'};
   return {num:'',name:''};
 }
 function paintWA(){
   document.querySelectorAll('.wato button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.to===waTo)));
   const t=waTarget(),a=$('#waBtn');a.href=waURL();
   if(!$('#sendBtn').hidden){a.textContent='Dërgo dhe njofto në WhatsApp';$('#waHint').textContent=t.num?'+'+t.num:'';return;}
-  if(waTo==='pick'){a.textContent='Hap WhatsApp-in — zgjidh kontaktin';$('#waHint').textContent='WhatsApp-i hapet me mesazhin gati; ti zgjedh kujt t\'ia dërgosh.';}
+  if(waTo==='pick'){a.textContent='Hap WhatsApp-in';$('#waHint').textContent='WhatsApp-i hapet me mesazhin gati; ti zgjedh kujt t\'ia dërgosh.';}
   else if(t.num){a.textContent=`Dërgo në WhatsApp → ${t.name}`;$('#waHint').textContent='+'+t.num;}
-  else{a.textContent='Hap WhatsApp-in — zgjidh kontaktin';$('#waHint').textContent=`Nuk ka numër për ${waTo==='lab'?'laboratorin':'doktorin'} — zgjedh kontaktin në WhatsApp.`;}
+  else{a.textContent='Hap WhatsApp-in';$('#waHint').textContent='Numri i laboratorit ende nuk është shtuar. Kontaktin e zgjedh në WhatsApp.';}
 }
 function waURL(){
   const t=`Përshëndetje${waTo!=='pick'&&waTarget().name&&waTarget().num?' '+waTarget().name:''}, porosi e re ${state.no} — pacienti ${pCode()}`+(state.dueDate?`, afati ${fmtDate(state.dueDate)}${state.dueTime?' ora '+state.dueTime:''}`:'')+(state.urgent?' (URGJENT)':'')+`.`+(shareLink?`\n\nFletëporosia PDF:\n${shareLink}`:'')+(state.doctor?`\n\n${state.doctor}`:'');
@@ -426,7 +426,7 @@ async function savePDF(b,label){
   if(!window.jspdf){status('Moduli i PDF-së nuk u ngarkua. Rifreskoje faqen.',true);return false;}
   b.disabled=true;b.textContent='Po krijohet PDF…';status('');let ok=false;
   try{
-    remember('doctors');remember('labs');
+    remember('doctors');
     const doc=await buildPDF();
     const filename=`${state.no}_${pCode()}.pdf`;
     doc.save(filename); ok=true;
@@ -474,14 +474,14 @@ async function refreshLink(){
 function scheduleLink(){clearTimeout(linkT);linkT=setTimeout(refreshLink,250);}
 $('#waBtn').addEventListener('click',e=>{
   if(window.FP_onSend&&window.FP_onSend(e))return;
-  remember('doctors');remember('labs');recordHistory('WhatsApp');
+  remember('doctors');recordHistory('WhatsApp');
   if(linkSig===sig()){$('#waBtn').href=waURL();status('WhatsApp-i u hap me lidhjen e fletëporosisë.');return;}
   e.preventDefault();const w=window.open('','_blank');
   (async()=>{await refreshLink();const u=waURL();if(w)w.location.href=u;else location.href=u;status('WhatsApp-i u hap me lidhjen e fletëporosisë.');})();
 });
 if(CAN_SHARE)$('#shareFile').hidden=false;
 $('#shareFile').addEventListener('click',()=>{
-  remember('doctors');remember('labs');recordHistory('WhatsApp');
+  remember('doctors');recordHistory('WhatsApp');
   if(pre.file&&pre.sig===sig()){doShare(pre.file);return;}
   status('Po përgatitet PDF-ja…');
   (async()=>{await prebuild();if(pre.file)doShare(pre.file);else status('PDF nuk u krijua — provo prapë.',true);})();
@@ -571,7 +571,7 @@ $('#newBtn').addEventListener('click',()=>{
 });
 $('#startNew').addEventListener('click',reset);
 function reset(){
-  const keep=state.example?{}:{doctor:state.doctor,docPhone:state.docPhone,clinic:state.clinic,lab:state.lab,labPhone:state.labPhone,labId:state.labId||''};
+  const keep=state.example?{}:{doctor:state.doctor,clinic:state.clinic};
   photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url));photos=[];
   state=Object.assign(blank(),keep);save();fill();paintThumbs();
   status('Porosi e re u hap.');$('#copytext').hidden=true;window.scrollTo({top:0,behavior:'smooth'});
@@ -579,10 +579,11 @@ function reset(){
 
 function touch(){state.example=false;save();paintTeeth();render();if(typeof schedulePrebuild==='function')schedulePrebuild();if(typeof scheduleLink==='function')scheduleLink();}
 function fill(){
+  Object.assign(state,{lab:LAB_NAME,docPhone:CLINIC_WA});state.pcode=state.pcode||rnd4();
+  window.dispatchEvent(new Event('fp:fill'));
   FIELDS.forEach(id=>$('#'+id).value=state[id]||'');$('#urgent').checked=!!state.urgent;
   paintChips($('#works'),'works');paintChips($('#materials'),'materials');paintChips($('#stages'),'stage');
   buildShades();pad.refresh();paintTeeth();render();
-  window.dispatchEvent(new Event('fp:fill'));
 }
 
 state=load();
@@ -594,7 +595,7 @@ fill();
 renderHistory();
 setTimeout(()=>{schedulePrebuild();refreshLink();},300);
 openReceived();
-window.FP={get state(){return state},set state(v){state=v},fill,save,blank,reset,shadeText,saved,storeSaved,renderSaved,buildPDF,pCode,pName,unitsText,fmtDate,status,recordHistory,
+window.FP={CLINIC_WA,get state(){return state},set state(v){state=v},fill,save,blank,reset,shadeText,saved,storeSaved,renderSaved,buildPDF,pCode,pName,unitsText,fmtDate,status,recordHistory,
   photos:()=>photos,setPhotos(p){photos=p;paintThumbs();render();}};
 if(!/^#p=/.test(location.hash)){
   $('#app').hidden=true;

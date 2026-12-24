@@ -53,12 +53,10 @@ section.blk{background:var(--surface);border-radius:20px;padding:24px;margin-bot
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 
 /* fields */
-label.f,.codebox{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
 input[type=text],input[type=date],input[type=tel],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--sunk);border:0;border-radius:12px;padding:10px 14px;width:100%;min-height:46px}
 input::placeholder,textarea::placeholder{color:var(--missing)}
 textarea{min-height:96px;resize:vertical}
-.code{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--sunk);border-radius:12px;padding:3px 4px 3px 14px;min-height:46px;color:var(--ink)}
-.code b{font-weight:500;font-size:16px}
 .urg:is(label){display:flex;align-items:center;gap:10px;font-size:16px;padding:0 14px;min-height:46px;border-radius:12px;background:var(--sunk);cursor:pointer;align-self:end}
 label.urg input{accent-color:var(--urgent);width:18px;height:18px;margin:0}
 
@@ -275,19 +273,13 @@ a.btn.wa{display:flex;align-items:center;justify-content:center;text-align:cente
         <h2>Porosia</h2>
         <div class="grid">
           <label class="f">Doktori<input type="text" id="doctor" placeholder="Dr. …"></label>
-          <label class="f">WhatsApp i doktorit<input type="tel" id="docPhone" inputmode="tel" placeholder="p.sh. 049 123 456"></label>
           <label class="f">Klinika<input type="text" id="clinic" placeholder="Emri i klinikës"></label>
         </div>
         <div class="saved" id="saved-doctors"></div>
-        <div class="grid" id="labGrid" style="margin-top:10px">
-          <div><label class="f">Laboratori<input type="text" id="lab" placeholder="Emri i laboratorit"></label><div class="saved" id="saved-labs"></div></div>
-          <label class="f">WhatsApp i laboratorit<input type="tel" id="labPhone" inputmode="tel" placeholder="p.sh. 044 123 456"></label>
-        </div>
-        <h3 style="margin-top:16px">Pacienti</h3>
+        <h3>Pacienti</h3>
         <div class="grid">
-          <label class="f">Emri<input type="text" id="pFirst" placeholder="Emri"></label>
-          <label class="f">Mbiemri<input type="text" id="pLast" placeholder="Mbiemri"></label>
-          <div class="codebox"><span>Kodi i pacientit</span><div class="code"><b id="pCode">—</b><button type="button" class="btn ghost" id="regen" title="Gjenero kod tjetër" aria-label="Gjenero kod tjetër">↻</button></div></div>
+          <label class="f">Emri<input type="text" id="pFirst" aria-label="Emri i pacientit"></label>
+          <label class="f">Mbiemri<input type="text" id="pLast" aria-label="Mbiemri i pacientit"></label>
         </div>
       </section>
 
@@ -364,7 +356,7 @@ a.btn.wa{display:flex;align-items:center;justify-content:center;text-align:cente
         <div class="wato" role="group" aria-label="Dërgo te">
           <span>Dërgo te</span>
           <button type="button" data-to="lab" aria-pressed="true">Laboratori</button>
-          <button type="button" data-to="doc" aria-pressed="false">Doktori</button>
+          <button type="button" data-to="doc" aria-pressed="false">Klinika</button>
           <button type="button" data-to="pick" aria-pressed="false">Zgjidh vetë</button>
         </div>
         <a class="btn wa" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">Dërgo në WhatsApp</a>
