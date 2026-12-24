@@ -2,10 +2,9 @@
 const $ = s => document.querySelector(s);
 const KEY = 'labOrderDraft.v3', SKEY='labOrderSaved.v1';
 
-const WORKS = ['Kurorë','Urë','Faseta','Inlay / Onlay','Kurorë mbi implant','Abutment individual','Provizor','Splint / Nightguard','Wax-up / Mock-up'];
-const MATERIALS = ['Zirkon monolit','Zirkon multilayer','Zirkon me shtresim','E.max press','E.max CAD','Metalo-qeramikë','Kompozit','PMMA (provizor)','Titan','PEEK'];
+const WORKS = ['Kurorë','Urë','Kurorë mbi implant','Inlay / Onlay'];
+const MATERIALS = ['Zirkon','Zirkon Estetik'];
 const DOCS = ['Dr. Lendita','Dr. Faton','Dr. Lemi','Dr. Arbresha','Dr. Fjolla'];
-const W1=['Kurorë','Urë','Kurorë mbi implant','Faseta','Inlay / Onlay'], M1=['Zirkon multilayer','Zirkon monolit','E.max CAD','PMMA (provizor)'];
 const docOf=t=>DOCS.find(d=>String(t||'').toLowerCase().includes(d.slice(4).toLowerCase()))||'';
 const STAGES = ['Prova e parë','Prova e dentinës','Para glazurës','Dorëzim'];
 
@@ -24,7 +23,7 @@ function addDays(n){const d=new Date();d.setDate(d.getDate()+n);const p=x=>Strin
 function example(){
   return Object.assign(blank(),{doctor:'Dr. Lendita Islami Nallbani',clinic:'Medident Dental Clinic',pFirst:'Arta',pLast:'Krasniqi',pcode:'4821',
     teeth:{'14':'r','15':'p','16':'r','11':'r','21':'r'},links:['16-15','15-14'],works:['Kurorë','Urë'],shade:'A2',shadeC:'A3',
-    gradient:'incizal pak transparent',materials:['Zirkon me shtresim'],stage:'Prova e parë',
+    gradient:'incizal pak transparent',materials:['Zirkon Estetik'],stage:'Prova e parë',
     desc:'Urë 16–14 me pontik 15, kontakt i lehtë me antagonistin. 11 dhe 21 kurora të veçanta, forma si 12/22; pacientja i do pak më të ndritshme.',
     dueDate:addDays(7),dueTime:'10:00',example:true});
 }
@@ -606,9 +605,8 @@ function touch(){state.example=false;save();paintTeeth();render();if(typeof sche
 function fill(){
   FIELDS.forEach(id=>$('#'+id).value=state[id]||'');$('#urgent').checked=!!state.urgent;
   $('#pName').value=pName();
-  [['#doctors','doctor'],['#works','works'],['#works2','works'],['#materials','materials'],['#materials2','materials'],['#stages','stage']].forEach(([b,k])=>paintChips($(b),k));
+  [['#doctors','doctor'],['#works','works'],['#materials','materials'],['#stages','stage']].forEach(([b,k])=>paintChips($(b),k));
   if(!state.shadeC&&!state.shadeI)zone='shade';
-  $('#moreWork').open=!!(state.materialOther||state.works.some(w=>!W1.includes(w))||state.materials.some(m=>!M1.includes(m)));
   $('#moreShade').open=!!(state.shadeC||state.shadeI||state.gradient);$('#morePad').open=PAD.has(state.sketch);$('#moreDue').open=!!(state.dueTime||state.stage);
   buildShades();pad.refresh();paintTeeth();render();
   window.dispatchEvent(new Event('fp:fill'));
@@ -617,8 +615,8 @@ function fill(){
 state=load();
 buildArch();
 buildChips($('#doctors'),DOCS,'doctor',true);
-buildChips($('#works'),W1,'works');buildChips($('#works2'),WORKS.filter(w=>!W1.includes(w)),'works');
-buildChips($('#materials'),M1,'materials');buildChips($('#materials2'),MATERIALS.filter(m=>!M1.includes(m)),'materials');
+buildChips($('#works'),WORKS,'works');
+buildChips($('#materials'),MATERIALS,'materials',false);
 buildChips($('#stages'),STAGES,'stage',true);
 fill();
 renderHistory();
