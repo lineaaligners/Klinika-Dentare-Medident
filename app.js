@@ -77,89 +77,53 @@ const UPPER=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
 const LOWER=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
 const PAIRS=[]; [UPPER,LOWER].forEach(a=>{for(let i=0;i<a.length-1;i++)PAIRS.push([a[i],a[i+1]]);});
 const pk=(a,b)=>a+'-'+b;
-// mesio-distal / bucco-lingual crown sizes in mm
-const MM={1:[[8.5,7],[5,6]],2:[[6.5,6],[5.5,6]],3:[[7.5,8],[7,7.5]],4:[[7,9],[7,7.5]],5:[[6.5,9],[7,8]],6:[[10,11],[11,10.5]],7:[[9,11],[10.5,10]],8:[[8.5,10],[10,9.5]]};
-const isLower=n=>Math.floor(n/10)>=3;
-function mm(n){return MM[n%10][isLower(n)?1:0];}
-function toothShape(n,hw,hh,lower){
-  const t=n%10, type=t>=6?'M':t>=4?'P':t===3?'C':'I';
-  const cfg={M:{p:2.7,lw:.92,mod:.035,lobes:4},P:{p:2.25,lw:.8,mod:0,lobes:0},C:{p:1.75,lw:.7,mod:0,lobes:0},I:{p:2.3,lw:.42,mod:0,lobes:0}}[type];
-  const sy=lower?-1:1, pts=[];
-  for(let i=0;i<72;i++){
-    const a=i/72*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
-    let x=hw*Math.sign(c)*Math.pow(Math.abs(c),2/cfg.p), y=hh*Math.sign(s)*Math.pow(Math.abs(s),2/cfg.p);
-    if(cfg.lobes){const k=1-cfg.mod*(Math.cos(4*a)+1)/2;x*=k;y*=k;}
-    if(type==='C'&&y<0){y*=1.08;}                          // pointed labial cusp
-    if(type==='I'&&y<0){y*=.75;x*=1.04;}                   // flat incisal/labial side
-    if(y>0)x*=1-(1-cfg.lw)*(y/hh);                         // narrower lingually
-    pts.push([x,y*sy]);
-  }
-  const d='M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z';
-  const P=(x,y)=>`${(x*hw).toFixed(2)} ${(y*hh*sy).toFixed(2)}`;
-  let f='';
-  if(type==='M'){
-    f=`M${P(-.58,.02)}L${P(-.22,-.08)}L${P(.18,.06)}L${P(.58,-.02)}`+
-      `M${P(-.03,-.02)}L${P(.02,-.72)}`+
-      `M${P(.22,.05)}L${P(.34,.68)}`+
-      `M${P(-.62,.18)}L${P(-.5,.02)}L${P(-.62,-.16)}M${P(.62,.14)}L${P(.5,-.02)}L${P(.62,-.18)}`;
-  }else if(type==='P'){
-    f=`M${P(-.5,.08)}Q${P(0,-.08)} ${P(.5,.08)}M${P(-.5,.08)}L${P(-.62,-.08)}M${P(-.5,.08)}L${P(-.6,.26)}M${P(.5,.08)}L${P(.62,-.08)}M${P(.5,.08)}L${P(.6,.26)}`;
-  }else if(type==='C'){
-    f=`M${P(-.7,-.05)}Q${P(-.2,-.55)} ${P(0,-.78)}Q${P(.2,-.55)} ${P(.7,-.05)}M${P(0,-.55)}L${P(0,.45)}`;
-  }else{
-    f=`M${P(-.82,-.42)}Q${P(0,-.66)} ${P(.82,-.42)}M${P(-.2,.2)}Q${P(0,.42)} ${P(.2,.2)}`;
-  }
-  return {d,f};
+// crown sizes in mm: mesio-distal and height, [upper, lower]; the pictures are in teeth.webp (14 px per mm, 176 px cells)
+const MD=[[8.5,6.5,7.5,7,6.5,10,9,8.5],[5,5.5,7,7,7,11,10.5,10]],HT=[[10.5,9,10,8.4,8,7.6,7.2,6.6],[8.8,9.2,10.6,8.6,8.1,7.6,7.1,7]];
+const isLower=n=>Math.floor(n/10)>=3, CELL=176, U=1760/14;
+const TINT={r:'#A9BC7C',p:'#F3C77A',i:'#8FA3EA'};
+const MARK={p:'M-6 13V-13H2A7 7 0 0 1 2 2H-6',i:'M0-18V18M-11-9H11M-10 0H10M-8 9H8',m:'M-18-24L18 24M18-24L-18 24'};
+let sheetImg=null;const sprites={};
+const sheetReady=loadImg('/teeth.webp').then(im=>{sheetImg=im;});
+function sprite(n,row,s){ // row: 0 upper buccal, 1 upper occlusal, 2 lower occlusal, 3 lower buccal
+  if(!sheetImg)return '';
+  const q=Math.floor(n/10),flip=q===2||q===3,t=TINT[s]?s:'',k=[n%10,row,flip,t].join();if(sprites[k])return sprites[k];
+  const cv=document.createElement('canvas');cv.width=cv.height=CELL;const c=cv.getContext('2d');
+  const put=()=>{c.save();if(flip){c.translate(CELL,0);c.scale(-1,1);}c.drawImage(sheetImg,(n%10-1)*CELL,row*CELL,CELL,CELL,0,0,CELL,CELL);c.restore();};
+  put();if(t){c.globalCompositeOperation='multiply';c.fillStyle=TINT[t];c.fillRect(0,0,CELL,CELL);c.globalCompositeOperation='destination-in';put();}
+  return sprites[k]=cv.toDataURL('image/png');
 }
-const CX=220, GEO={};
-function arc(list,cy,rx,ry,dir){
-  const N=600,pts=[];let len=0;
-  for(let i=0;i<=N;i++){const a=Math.PI*i/N,x=CX-rx*Math.cos(a),y=cy-dir*ry*Math.sin(a);if(i)len+=Math.hypot(x-pts[i-1].x,y-pts[i-1].y);pts.push({x,y,len});}
-  const widths=list.map(n=>mm(n)[0]+.5),total=widths.reduce((a,b)=>a+b,0),sc=len/total;let acc=0;
-  list.forEach((n,k)=>{
-    const target=(acc+widths[k]/2)*sc;acc+=widths[k];
-    let j=pts.findIndex(p=>p.len>=target);if(j<1)j=1;
-    const p=pts[j],q=pts[j-1],ang=Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI,[w,dp]=mm(n);
-    const hw=w/2*sc*.97,hh=dp/2*sc*.92,nx=p.x-CX,ny=p.y-cy,L=Math.hypot(nx,ny)||1,off=hh+10;
-    GEO[n]=Object.assign({x:p.x,y:p.y,ang,hw,hh,tx:p.x+nx/L*off,ty:p.y+ny/L*off},toothShape(n,hw,hh,dir<0));
+/* wide: both arches in full; narrow (phone): one quadrant per row */
+function layout(narrow){
+  const G={},L={},T=[],gap=3.5,rows=narrow?[UPPER.slice(0,8),UPPER.slice(8),LOWER.slice(0,8),LOWER.slice(8)]:[UPPER,LOWER];
+  const W=narrow?740:1360;let y0=0;
+  rows.forEach((list,ri)=>{
+    const low=isLower(list[0]),ws=list.map(n=>MD[+low][n%10-1]*10+gap),tot=ws.reduce((p,c)=>p+c,0);let x=((narrow?700:W)-tot)/2;
+    const top=y0+32,yb=low?top+199:top+53,yo=low?top+82:top+171,yn=low?top+12:top+240,bar=low?top-8:top+261;
+    if(narrow)T.push([350,y0+16,['Sipër djathtas','Sipër majtas','Poshtë djathtas','Poshtë majtas'][ri],'middle']);
+    else{const ty=low?top+276:16;T.push([20,ty,'Djathtas','start'],[W/2,ty,low?'Poshtë':'Sipër','middle'],[W-20,ty,'Majtas','end']);}
+    list.forEach((n,i)=>{const h=HT[+low][n%10-1]*10;
+      G[n]={x:x+ws[i]/2,w:ws[i],yb:low?yb-53+h/2:yb+53-h/2,yo,yn,bar,top:top-14,h:272,rb:low?3:0,ro:low?2:1};x+=ws[i];});
+    list.forEach((n,i)=>{if(i<list.length-1)L[pk(n,list[i+1])]={x:G[n].x+G[n].w/2,y:yo,x1:G[n].x,x2:G[list[i+1]].x,bar};});
+    if(narrow&&ri%2===0){const n=list[7];L[pk(n,n+10*(low?-1:1))]={x:G[n].x+G[n].w/2+16,y:yo,x1:G[n].x,x2:G[n].x+G[n].w/2+16,bar};}
+    y0+=low||narrow?(narrow?300:300):282;
   });
+  return {G,L,T,W,H:y0+(narrow?0:14)};
 }
-arc(UPPER,232,122,192,1); arc(LOWER,266,116,192,-1);
-const DEFS=`<radialGradient id="enamel" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FFFFFD"/><stop offset=".55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#DCD0B4"/></radialGradient>`+
-`<radialGradient id="gR" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#7C8F58"/><stop offset="1" stop-color="#44512E"/></radialGradient>`+
-`<radialGradient id="gI" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#6275C9"/><stop offset="1" stop-color="#2E3F86"/></radialGradient>`;
-const IMPLANT_PATH='M0 -7 V7 M-4 -3 H4 M-4 1 H4 M-3 5 H3';
 
 /* ---------- live chart ---------- */
 let mode='r';
-const NS='http://www.w3.org/2000/svg';
-function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const narrowMQ=window.matchMedia('(max-width:620px)');
+const toothImgs=(n,g,s)=>['b','o'].map(v=>{const h=sprite(n,g['r'+v],s);return `<image class="im ${v}" x="${(g.x-U/2).toFixed(1)}" y="${(g['y'+v]-U/2).toFixed(1)}" width="${U.toFixed(1)}" height="${U.toFixed(1)}"${h?` href="${h}"`:''}/>`;}).join('');
 function buildArch(){
-  const svg=$('#arch');svg.innerHTML='<defs>'+DEFS+'</defs>';
-  el('line',{x1:CX,x2:CX,y1:200,y2:300,stroke:'var(--line)','stroke-dasharray':'3 4'},svg);
-  el('line',{x1:80,x2:360,y1:249,y2:249,stroke:'var(--line)','stroke-dasharray':'3 4'},svg);
-  const t1=el('text',{class:'jaw',x:CX,y:175},svg);t1.textContent='SIPËR';
-  const t2=el('text',{class:'jaw',x:CX,y:332},svg);t2.textContent='POSHTË';
-  const s1=el('text',{class:'side',x:40,y:253},svg);s1.textContent='Djathtas';
-  const s2=el('text',{class:'side',x:400,y:253,'text-anchor':'end'},svg);s2.textContent='Majtas';
-  [...UPPER,...LOWER].forEach(n=>{
-    const G=GEO[n],g=el('g',{class:'t','data-n':n,tabindex:0,role:'button','aria-label':'Dhëmbi '+n},svg);
-    const tr=`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${G.ang.toFixed(1)})`;
-    el('path',{class:'body',d:G.d,transform:tr},g);
-    el('path',{class:'fis',d:G.f,transform:tr},g);
-    el('path',{class:'mark',transform:`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${(G.ang+90).toFixed(1)})`},g);
-    const t=el('text',{class:'num',x:G.tx.toFixed(1),y:G.ty.toFixed(1)},g);t.textContent=n;
-  });
-  const lg=el('g',{id:'links'},svg);
-  PAIRS.forEach(([a,b])=>{
-    const A=GEO[a],B=GEO[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
-    const g=el('g',{class:'lk','data-k':pk(a,b),tabindex:0,role:'button',transform:`translate(${mx.toFixed(1)} ${my.toFixed(1)})`},lg);
-    el('circle',{class:'hit',r:9},g); el('circle',{class:'dot',r:5.2},g);
-    el('path',{class:'plus',d:'M-2.6 0 H2.6 M0 -2.6 V2.6'},g);
-  });
-  svg.addEventListener('click',ev=>{const l=ev.target.closest('.lk');if(l){toggleLink(l.dataset.k);return;}const g=ev.target.closest('.t');if(g)toggleTooth(g.dataset.n);});
-  svg.addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const l=ev.target.closest('.lk'),g=ev.target.closest('.t');if(l||g)ev.preventDefault();if(l)toggleLink(l.dataset.k);else if(g)toggleTooth(g.dataset.n);});
+  const svg=$('#arch'),A=layout(narrowMQ.matches);svg.setAttribute('viewBox',`0 0 ${A.W} ${A.H}`);
+  svg.innerHTML=A.T.map(([x,y,t,an])=>`<text class="jaw" x="${x}" y="${y}" text-anchor="${an}">${t}</text>`).join('')+
+    Object.keys(A.G).map(n=>{const g=A.G[n];return `<g class="t" data-n="${n}" tabindex="0" role="button"><rect class="hitb" x="${(g.x-g.w/2).toFixed(1)}" y="${g.top}" width="${g.w.toFixed(1)}" height="${g.h}" rx="10"/>${toothImgs(n,g,'')}<path class="mark" transform="translate(${g.x.toFixed(1)} ${g.yb.toFixed(1)})"/><text class="num" x="${g.x.toFixed(1)}" y="${g.yn}">${n}</text></g>`;}).join('')+
+    Object.keys(A.L).map(k=>{const l=A.L[k];return `<g class="lk" data-k="${k}" tabindex="0" role="button"><line class="bar" x1="${l.x1}" x2="${l.x2}" y1="${l.bar}" y2="${l.bar}"/><g transform="translate(${l.x.toFixed(1)} ${l.y})"><circle class="hit" r="24"/><circle class="dot" r="12"/><path class="plus" d="M-6 0H6M0-6V6"/></g></g>`;}).join('');
 }
+$('#arch').addEventListener('click',ev=>{const l=ev.target.closest('.lk');if(l){toggleLink(l.dataset.k);return;}const g=ev.target.closest('.t');if(g)toggleTooth(g.dataset.n);});
+$('#arch').addEventListener('keydown',ev=>{if(ev.key!=='Enter'&&ev.key!==' ')return;const l=ev.target.closest('.lk'),g=ev.target.closest('.t');if(l||g)ev.preventDefault();if(l)toggleLink(l.dataset.k);else if(g)toggleTooth(g.dataset.n);});
+narrowMQ.addEventListener('change',()=>{buildArch();paintTeeth();});
+sheetReady.then(()=>paintTeeth()).catch(()=>status('Fotot e dhëmbëve nuk u ngarkuan. Rifreskoje faqen.',true));
 const solid=s=>s==='r'||s==='p'||s==='i';
 function neighbors(n){n=+n;return PAIRS.filter(p=>p.includes(n)).map(p=>p[0]===n?p[1]:p[0]);}
 function pairKey(a,b){a=+a;b=+b;const p=PAIRS.find(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));return p?pk(p[0],p[1]):null;}
@@ -183,7 +147,8 @@ function paintTeeth(){
   document.querySelectorAll('.t').forEach(g=>{
     const s=state.teeth[g.dataset.n];
     g.setAttribute('class','t'+(s?' s-'+s:''));
-    g.querySelector('.mark').setAttribute('d',s==='i'?IMPLANT_PATH:'');
+    g.querySelector('.mark').setAttribute('d',MARK[s]||'');
+    const low=isLower(+g.dataset.n);[['.b',low?3:0],['.o',low?2:1]].forEach(([c,row])=>{const h=sprite(+g.dataset.n,row,s),im=g.querySelector(c);if(h&&im.getAttribute('href')!==h)im.setAttribute('href',h);});
     g.setAttribute('aria-label','Dhëmbi '+g.dataset.n+(s?' – '+names[s]:''));
   });
   document.querySelectorAll('.lk').forEach(g=>{
@@ -363,34 +328,23 @@ function orderText(){
 }
 
 /* ---------- PDF ---------- */
-const C={tooth:'#FBFAF6',line:'#B9C6C5',r:'#4C5A35',p:'#B7791F',psoft:'#F6E7CC',i:'#3B4FA0',m:'#9AA7AA',ink:'#262B1D',muted:'#5F6552',grid:'#D3DEDD'};
+const C={tooth:'#FBFAF6',line:'#B9C6C5',r:'#4C5A35',p:'#B7791F',psoft:'#F3C77A',i:'#3B4FA0',m:'#9AA7AA',ink:'#262B1D',muted:'#5F6552',grid:'#D3DEDD'};
 function exportSVG(){
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 500" width="880" height="1000"><defs>${DEFS}</defs><rect width="440" height="500" fill="#fff"/>`;
-  s+=`<line x1="${CX}" x2="${CX}" y1="200" y2="300" stroke="${C.grid}" stroke-dasharray="3 4"/><line x1="80" x2="360" y1="249" y2="249" stroke="${C.grid}" stroke-dasharray="3 4"/>`;
-  s+=`<g font-family="Helvetica, Arial, sans-serif" fill="${C.muted}" font-size="10" text-anchor="middle" letter-spacing="1.4"><text x="${CX}" y="175">SIPËR</text><text x="${CX}" y="332">POSHTË</text></g>`;
-  s+=`<g font-family="Helvetica, Arial, sans-serif" fill="${C.muted}" font-size="11" font-weight="bold"><text x="40" y="253">Djathtas</text><text x="400" y="253" text-anchor="end">Majtas</text></g>`;
-  // links under teeth as bars
-  state.links.forEach(k=>{const [a,b]=k.split('-'),A=GEO[a],B=GEO[b];s+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`;});
-  [...UPPER,...LOWER].forEach(n=>{
-    const G=GEO[n],st=state.teeth[n],tr=`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${G.ang.toFixed(1)})`;
-    let fill='url(#enamel)',stroke='#958A72',extra='stroke-width="1.1"',fis='#B3A68A';
-    if(st==='r'){fill='url(#gR)';stroke='#333D22';fis='rgba(255,255,255,.45)';}
-    if(st==='p'){fill=C.psoft;stroke=C.p;extra='stroke-width="1.6" stroke-dasharray="4 3"';fis='rgba(183,121,31,.35)';}
-    if(st==='i'){fill='url(#gI)';stroke='#2C3B7A';fis='rgba(255,255,255,.45)';}
-    if(st==='m'){fill='none';stroke=C.m;extra='stroke-width="1.4" stroke-dasharray="1.5 3"';fis='';}
-    s+=`<path d="${G.d}" fill="${fill}" stroke="${stroke}" ${extra} transform="${tr}"/>`;
-    if(fis)s+=`<path d="${G.f}" fill="none" stroke="${fis}" stroke-width="1" stroke-linecap="round" transform="${tr}"/>`;
-    if(st==='i')s+=`<path d="${IMPLANT_PATH}" stroke="#fff" stroke-width="1.6" fill="none" transform="translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${(G.ang+90).toFixed(1)})"/>`;
-    s+=`<text x="${G.tx.toFixed(1)}" y="${(G.ty+3.6).toFixed(1)}" font-family="Courier New, monospace" font-size="10.5" text-anchor="middle" fill="${st&&st!=='m'?C.ink:C.muted}" font-weight="${st&&st!=='m'?'bold':'normal'}">${n}</text>`;
-  });
-  state.links.forEach(k=>{const [a,b]=k.split('-'),A=GEO[a],B=GEO[b];s+=`<circle cx="${(A.x+B.x)/2}" cy="${(A.y+B.y)/2}" r="4.4" fill="${C.ink}" stroke="#fff" stroke-width="1.6"/>`;});
+  const A=layout(false),F='font-family="Helvetica, Arial, sans-serif"';
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A.W} ${A.H}" width="${A.W*1.5}" height="${A.H*1.5}"><rect width="${A.W}" height="${A.H}" fill="#fff"/>`;
+  A.T.forEach(([x,y,t,an])=>{s+=`<text x="${x}" y="${y}" ${F} font-size="20" fill="${C.muted}" text-anchor="${an}">${t}</text>`;});
+  Object.keys(A.G).forEach(n=>{const g=A.G[n],st=state.teeth[n],on=solid(st);
+    s+=`<g${st==='m'?' opacity=".22"':''}>${toothImgs(n,g,st)}</g>`;
+    if(MARK[st])s+=`<path d="${MARK[st]}" transform="translate(${g.x} ${g.yb})" fill="none" stroke="${st==='m'?C.muted:C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s+=`<text x="${g.x}" y="${g.yn+8}" ${F} font-size="25" text-anchor="middle" fill="${on?C.ink:C.muted}" font-weight="${on?'bold':'normal'}">${n}</text>`;});
+  state.links.forEach(k=>{const l=A.L[k];s+=`<line x1="${l.x1}" x2="${l.x2}" y1="${l.bar}" y2="${l.bar}" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><circle cx="${l.x}" cy="${l.y}" r="10" fill="${C.ink}" stroke="#fff" stroke-width="3"/>`;});
   return s+'</svg>';
 }
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src;});}
 async function chartPNG(){
-  const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(exportSVG()));
-  const cv=document.createElement('canvas');cv.width=880;cv.height=1000;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,880,1000);cx.drawImage(im,0,0,880,1000);
-  return cv.toDataURL('image/png');
+  await sheetReady;const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(exportSVG()));
+  const cv=document.createElement('canvas');cv.width=2040;cv.height=Math.round(2040*im.naturalHeight/im.naturalWidth);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+  return {data:cv.toDataURL('image/jpeg',.92),k:cv.height/cv.width};
 }
 async function photoJPG(url){
   const im=await loadImg(url);const max=1200,k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
@@ -420,15 +374,15 @@ async function buildPDF(){
     doc.setFont('helvetica','normal');doc.setFontSize(9);ink();doc.text([].concat(...String(v||'—').split('\n').map(t=>doc.splitTextToSize(t,bw-6))).slice(0,2),x+3,y+9.6);});
   y+=23;
   // chart
-  const png=await chartPNG();const cw=86,ch=cw*1000/880;
-  doc.addImage(png,'PNG',M,y,cw,ch);
+  y-=2;const png=await chartPNG();const cw=150,ch=cw*png.k;
+  doc.addImage(png.data,'JPEG',(W-cw)/2,y,cw,ch);
   // legend under chart
-  let ly=y+ch+3;const leg=[['Kurorë',C.r,C.r],['Pontik',C.psoft,C.p],['Implant',C.i,C.i],['Mungon','#FFFFFF',C.m]];
-  let lx=M+4;doc.setFontSize(8);doc.setFont('helvetica','normal');
+  let ly=y+ch+3;const leg=[['Kurorë',TINT.r,C.r],['Pontik',TINT.p,C.p],['Implant',TINT.i,C.i],['Mungon','#FFFFFF',C.m]];
+  let lx=(W-88)/2;doc.setFontSize(8);doc.setFont('helvetica','normal');
   leg.forEach(([t,f,s])=>{doc.setFillColor(...hex(f));doc.setDrawColor(...hex(s));doc.roundedRect(lx,ly-2.6,3.2,3.2,.6,.6,'FD');mut();doc.text(t,lx+4.5,ly);lx+=doc.getTextWidth(t)+10;});
   doc.setFillColor(38,43,29);doc.circle(lx+1.4,ly-1,1.2,'F');doc.text('i lidhur',lx+4,ly);
-  // right column
-  const rx=M+cw+8,rw=W-M-rx;let ry=y+2;
+  // two columns
+  const rw=(W-2*M-8)/2,y1=ly+9;let rx=M,ry=y1;
   const field=(label,val,opts={})=>{
     doc.setFont('helvetica','bold');doc.setFontSize(7.5);mut();doc.text(label.toUpperCase(),rx,ry);ry+=4.6;
     doc.setFont('helvetica',opts.bold?'bold':'normal');doc.setFontSize(10.5);ink();
@@ -437,6 +391,8 @@ async function buildPDF(){
   };
   field('Dhëmbët (FDI)',unitsText());
   field('Lloji i punës',state.works.join(', '));
+  field('Materiali',matText());
+  const yl=ry;rx=M+rw+8;ry=y1;
   // shade with swatch
   doc.setFont('helvetica','bold');doc.setFontSize(7.5);mut();doc.text('NGJYRA E DHËMBIT',rx,ry);ry+=2;
   const zs=zoneList();
@@ -445,10 +401,9 @@ async function buildPDF(){
     doc.setFont('helvetica','normal');doc.setFontSize(8.5);mut();doc.text((z.e&&!z.e.out?'~ '+z.e.to+'  ·  ':'')+z.l,rx+8+tw+3,ry+5);ry+=9.2;});
   if(zs.length)ry+=3.4;else{doc.setFont('helvetica','normal');doc.setFontSize(10.5);ink();ry+=4;doc.text('—',rx,ry);ry+=6;}
   if(state.gradient)field('Shënim për ngjyrën',state.gradient);
-  field('Materiali',matText());
   field('Faza e punës',state.stage);
   field('Afati',state.dueDate?`${fmtDate(state.dueDate)}${state.dueTime?', ora '+state.dueTime:''}`:'',{bold:true});
-  y=Math.max(ly+6,ry+2);
+  y=Math.max(yl,ry)+1;
   // description
   doc.setDrawColor(218,223,204);doc.line(M,y,W-M,y);y+=6;
   doc.setFont('helvetica','bold');doc.setFontSize(7.5);mut();doc.text('PËRSHKRIMI',M,y);y+=5;
@@ -458,7 +413,7 @@ async function buildPDF(){
   // sketch
   if(PAD.has(state.sketch)){
     const full=W-2*M,room=246-y-7;let w=full,hh=w*PAD.H/PAD.W;
-    if(room>=52){hh=Math.min(hh,room);w=hh*PAD.W/PAD.H;}else{doc.addPage();y=M+4;}
+    if(room>=48){hh=Math.min(hh,room);w=hh*PAD.W/PAD.H;}else{doc.addPage();y=M+4;}
     y+=2;doc.setFont('helvetica','bold');doc.setFontSize(7.5);mut();doc.text('BLLOKU',M,y);y+=3;
     doc.addImage(PAD.dataURL(state.sketch),'JPEG',M,y,w,hh);doc.setDrawColor(218,223,204);doc.rect(M,y,w,hh);y+=hh;
   }
