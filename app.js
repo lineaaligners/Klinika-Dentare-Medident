@@ -77,57 +77,8 @@ const UPPER=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
 const LOWER=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
 const PAIRS=[]; [UPPER,LOWER].forEach(a=>{for(let i=0;i<a.length-1;i++)PAIRS.push([a[i],a[i+1]]);});
 const pk=(a,b)=>a+'-'+b;
-// mesio-distal / bucco-lingual crown sizes in mm
-const MM={1:[[8.5,7],[5,6]],2:[[6.5,6],[5.5,6]],3:[[7.5,8],[7,7.5]],4:[[7,9],[7,7.5]],5:[[6.5,9],[7,8]],6:[[10,11],[11,10.5]],7:[[9,11],[10.5,10]],8:[[8.5,10],[10,9.5]]};
-const isLower=n=>Math.floor(n/10)>=3;
-function mm(n){return MM[n%10][isLower(n)?1:0];}
-function toothShape(n,hw,hh,lower){
-  const t=n%10, type=t>=6?'M':t>=4?'P':t===3?'C':'I';
-  const cfg={M:{p:2.7,lw:.92,mod:.035,lobes:4},P:{p:2.25,lw:.8,mod:0,lobes:0},C:{p:1.75,lw:.7,mod:0,lobes:0},I:{p:2.3,lw:.42,mod:0,lobes:0}}[type];
-  const sy=lower?-1:1, pts=[];
-  for(let i=0;i<72;i++){
-    const a=i/72*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
-    let x=hw*Math.sign(c)*Math.pow(Math.abs(c),2/cfg.p), y=hh*Math.sign(s)*Math.pow(Math.abs(s),2/cfg.p);
-    if(cfg.lobes){const k=1-cfg.mod*(Math.cos(4*a)+1)/2;x*=k;y*=k;}
-    if(type==='C'&&y<0){y*=1.08;}                          // pointed labial cusp
-    if(type==='I'&&y<0){y*=.75;x*=1.04;}                   // flat incisal/labial side
-    if(y>0)x*=1-(1-cfg.lw)*(y/hh);                         // narrower lingually
-    pts.push([x,y*sy]);
-  }
-  const d='M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z';
-  const P=(x,y)=>`${(x*hw).toFixed(2)} ${(y*hh*sy).toFixed(2)}`;
-  let f='';
-  if(type==='M'){
-    f=`M${P(-.58,.02)}L${P(-.22,-.08)}L${P(.18,.06)}L${P(.58,-.02)}`+
-      `M${P(-.03,-.02)}L${P(.02,-.72)}`+
-      `M${P(.22,.05)}L${P(.34,.68)}`+
-      `M${P(-.62,.18)}L${P(-.5,.02)}L${P(-.62,-.16)}M${P(.62,.14)}L${P(.5,-.02)}L${P(.62,-.18)}`;
-  }else if(type==='P'){
-    f=`M${P(-.5,.08)}Q${P(0,-.08)} ${P(.5,.08)}M${P(-.5,.08)}L${P(-.62,-.08)}M${P(-.5,.08)}L${P(-.6,.26)}M${P(.5,.08)}L${P(.62,-.08)}M${P(.5,.08)}L${P(.6,.26)}`;
-  }else if(type==='C'){
-    f=`M${P(-.7,-.05)}Q${P(-.2,-.55)} ${P(0,-.78)}Q${P(.2,-.55)} ${P(.7,-.05)}M${P(0,-.55)}L${P(0,.45)}`;
-  }else{
-    f=`M${P(-.82,-.42)}Q${P(0,-.66)} ${P(.82,-.42)}M${P(-.2,.2)}Q${P(0,.42)} ${P(.2,.2)}`;
-  }
-  return {d,f};
-}
-const CX=220, GEO={};
-function arc(list,cy,rx,ry,dir){
-  const N=600,pts=[];let len=0;
-  for(let i=0;i<=N;i++){const a=Math.PI*i/N,x=CX-rx*Math.cos(a),y=cy-dir*ry*Math.sin(a);if(i)len+=Math.hypot(x-pts[i-1].x,y-pts[i-1].y);pts.push({x,y,len});}
-  const widths=list.map(n=>mm(n)[0]+.5),total=widths.reduce((a,b)=>a+b,0),sc=len/total;let acc=0;
-  list.forEach((n,k)=>{
-    const target=(acc+widths[k]/2)*sc;acc+=widths[k];
-    let j=pts.findIndex(p=>p.len>=target);if(j<1)j=1;
-    const p=pts[j],q=pts[j-1],ang=Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI,[w,dp]=mm(n);
-    const hw=w/2*sc*.97,hh=dp/2*sc*.92,nx=p.x-CX,ny=p.y-cy,L=Math.hypot(nx,ny)||1,off=hh+10;
-    GEO[n]=Object.assign({x:p.x,y:p.y,ang,hw,hh,tx:p.x+nx/L*off,ty:p.y+ny/L*off},toothShape(n,hw,hh,dir<0));
-  });
-}
-arc(UPPER,232,122,192,1); arc(LOWER,266,116,192,-1);
-const DEFS=`<radialGradient id="enamel" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FFFFFD"/><stop offset=".55" stop-color="#F4EEDD"/><stop offset="1" stop-color="#DCD0B4"/></radialGradient>`+
-`<radialGradient id="gR" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#7C8F58"/><stop offset="1" stop-color="#44512E"/></radialGradient>`+
-`<radialGradient id="gI" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#6275C9"/><stop offset="1" stop-color="#2E3F86"/></radialGradient>`;
+const GEO=window.TEETH;                                   // position, outline and rendered image per tooth (tools/teeth.py)
+const mid=(a)=>GEO[a].c1;                                 // contact point between a tooth and the next one in the arch
 const IMPLANT_PATH='M0 -7 V7 M-4 -3 H4 M-4 1 H4 M-3 5 H3';
 
 /* ---------- live chart ---------- */
@@ -135,24 +86,21 @@ let mode='r';
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function buildArch(){
-  const svg=$('#arch');svg.innerHTML='<defs>'+DEFS+'</defs>';
-  el('line',{x1:CX,x2:CX,y1:200,y2:300,stroke:'var(--line)','stroke-dasharray':'3 4'},svg);
-  el('line',{x1:80,x2:360,y1:249,y2:249,stroke:'var(--line)','stroke-dasharray':'3 4'},svg);
-  const t1=el('text',{class:'jaw',x:CX,y:175},svg);t1.textContent='SIPËR';
-  const t2=el('text',{class:'jaw',x:CX,y:332},svg);t2.textContent='POSHTË';
-  const s1=el('text',{class:'side',x:40,y:253},svg);s1.textContent='Djathtas';
-  const s2=el('text',{class:'side',x:400,y:253,'text-anchor':'end'},svg);s2.textContent='Majtas';
+  const svg=$('#arch');svg.innerHTML='';
+  el('text',{class:'jaw',x:220,y:150},svg).textContent='Sipër';
+  el('text',{class:'jaw',x:220,y:362},svg).textContent='Poshtë';
+  el('text',{class:'jaw',x:96,y:254},svg).textContent='Djathtas';
+  el('text',{class:'jaw',x:344,y:254},svg).textContent='Majtas';
   [...UPPER,...LOWER].forEach(n=>{
     const G=GEO[n],g=el('g',{class:'t','data-n':n,tabindex:0,role:'button','aria-label':'Dhëmbi '+n},svg);
-    const tr=`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${G.ang.toFixed(1)})`;
-    el('path',{class:'body',d:G.d,transform:tr},g);
-    el('path',{class:'fis',d:G.f,transform:tr},g);
-    el('path',{class:'mark',transform:`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${(G.ang+90).toFixed(1)})`},g);
-    const t=el('text',{class:'num',x:G.tx.toFixed(1),y:G.ty.toFixed(1)},g);t.textContent=n;
+    el('image',{href:G.src,x:G.ix,y:G.iy,width:G.iw,height:G.ih},g);
+    el('path',{class:'body',d:G.d},g);
+    el('path',{class:'mark',transform:`translate(${G.x} ${G.y}) rotate(${G.ang+90})`},g);
+    el('text',{class:'num',x:G.tx,y:G.ty},g).textContent=n;
   });
   const lg=el('g',{id:'links'},svg);
   PAIRS.forEach(([a,b])=>{
-    const A=GEO[a],B=GEO[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+    const [mx,my]=mid(a);
     const g=el('g',{class:'lk','data-k':pk(a,b),tabindex:0,role:'button',transform:`translate(${mx.toFixed(1)} ${my.toFixed(1)})`},lg);
     el('circle',{class:'hit',r:9},g); el('circle',{class:'dot',r:5.2},g);
     el('path',{class:'plus',d:'M-2.6 0 H2.6 M0 -2.6 V2.6'},g);
@@ -302,26 +250,24 @@ function daysLeft(iso){const [y,m,d]=iso.split('-').map(Number);const a=new Date
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 const matText=()=>[...state.materials,state.materialOther].filter(Boolean).join(', ');
 function render(){
-  $('#ordNo').textContent=state.no;$('#sheetNo').textContent=state.no;
+  $('#sheetNo').textContent=state.no;$('#sheetTitle').textContent=pName()||'Porosi e re';$('#sheetSub').textContent=[pName()&&pCode(),state.doctor].filter(Boolean).join(' · ');
   $('#exampleBanner').hidden=!state.example;
-  const rows=[],r=(k,v)=>rows.push(`<div class="row"><dt>${k}</dt><dd${v?'':' class="empty"'}>${v||'—'}</dd></div>`);
-  r('Doktori',esc(state.doctor)+(state.clinic?`<br><span style="color:var(--muted)">${esc(state.clinic)}</span>`:''));
-  r('Pacienti',(pName()?esc(pName())+' ':'')+`<span class="mono">${esc(pCode())}</span>`);
-  r('Dhëmbët',unitsGrouped().map(u=>`<div class="unit"><em>${u.label}</em>${u.teeth.map(n=>`<span class="tn ${state.teeth[n]}">${n}</span>`).join(u.joined?'<i class="j"></i>':'')}</div>`).join(''));
+  const rows=[],r=(k,v)=>{if(v)rows.push(`<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`);};
+  r('Dhëmbët',unitsGrouped().map(u=>`<div class="unit"><em>${u.joined?u.label.split(' ')[0]:u.label}</em><b>${u.teeth.map(n=>n+(u.joined&&state.teeth[n]!=='r'?` <i>${state.teeth[n]==='p'?'pontik':'implant'}</i>`:'')).join(u.joined?' – ':', ')}</b></div>`).join(''));
   r('Puna',esc(state.works.join(', ')));
-  r('Ngjyra',zoneList().map(z=>`<div><span class="shadechip"><i style="background:${shadeColor(z.c)}"></i>${z.c}</span> <span style="color:var(--muted)">${z.e&&!z.e.out?'≈ '+z.e.to+' · ':''}${z.l.toLowerCase()}</span></div>`).join('')+esc(state.gradient));
+  r('Ngjyra',zoneList().map(z=>`<div><span class="shadechip"><i style="background:${shadeColor(z.c)}"></i>${z.c}</span> <span style="color:var(--muted)">${z.l.toLowerCase()}${z.e&&!z.e.out?', ≈ '+z.e.to:''}</span></div>`).join('')+(state.gradient?`<small>${esc(state.gradient)}</small>`:''));
   r('Materiali',esc(matText()));
   r('Faza',esc(state.stage));
   let due='';
   if(state.dueDate){const dl=daysLeft(state.dueDate);
-    due=`${fmtDate(state.dueDate)}${state.dueTime?', ora '+state.dueTime:''} `+(dl<0?`<span class="pill late">ka kaluar</span>`:dl===0?`<span class="pill urg">sot</span>`:`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`);}
-  if(state.urgent)due+=` <span class="pill urg">URGJENT</span>`;
+    due=`${fmtDate(state.dueDate)}<br>${state.dueTime?`<span class="pill ok">Ora ${state.dueTime} · </span>`:''}`+(dl<0?`<span class="pill late">Ka kaluar</span>`:dl===0?`<span class="pill urg">Sot</span>`:`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`);}
+  if(state.urgent)due+=(due?' · ':'')+'<span class="pill urg">Urgjent</span>';
   r('Afati',due);
   if(PAD.has(state.sketch))r('Blloku','Me vizatim');
   if(photos.length)r('Skedarë',`${photos.length} skedar${photos.length>1?'ë':''}`);
   $('#sheet').innerHTML=rows.join('');
   const miss=[];if(!Object.keys(state.teeth).length)miss.push('dhëmbët');if(!zoneList().length)miss.push('ngjyra');if(!matText())miss.push('materiali');if(!state.dueDate)miss.push('afati');
-  $('#missing').textContent=miss.length?'Mungon: '+miss.join(', '):'';
+  $('#missing').textContent=miss.length?'Mungon '+miss.join(', '):'';
   $('#pCode').textContent=pCode();
   paintWA();
   renderSaved('doctors');renderSaved('labs');
@@ -363,33 +309,23 @@ function orderText(){
 }
 
 /* ---------- PDF ---------- */
-const C={tooth:'#FBFAF6',line:'#B9C6C5',r:'#4C5A35',p:'#B7791F',psoft:'#F6E7CC',i:'#3B4FA0',m:'#9AA7AA',ink:'#262B1D',muted:'#5F6552',grid:'#D3DEDD'};
-function exportSVG(){
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 500" width="880" height="1000"><defs>${DEFS}</defs><rect width="440" height="500" fill="#fff"/>`;
-  s+=`<line x1="${CX}" x2="${CX}" y1="200" y2="300" stroke="${C.grid}" stroke-dasharray="3 4"/><line x1="80" x2="360" y1="249" y2="249" stroke="${C.grid}" stroke-dasharray="3 4"/>`;
-  s+=`<g font-family="Helvetica, Arial, sans-serif" fill="${C.muted}" font-size="10" text-anchor="middle" letter-spacing="1.4"><text x="${CX}" y="175">SIPËR</text><text x="${CX}" y="332">POSHTË</text></g>`;
-  s+=`<g font-family="Helvetica, Arial, sans-serif" fill="${C.muted}" font-size="11" font-weight="bold"><text x="40" y="253">Djathtas</text><text x="400" y="253" text-anchor="end">Majtas</text></g>`;
-  // links under teeth as bars
-  state.links.forEach(k=>{const [a,b]=k.split('-'),A=GEO[a],B=GEO[b];s+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`;});
-  [...UPPER,...LOWER].forEach(n=>{
-    const G=GEO[n],st=state.teeth[n],tr=`translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${G.ang.toFixed(1)})`;
-    let fill='url(#enamel)',stroke='#958A72',extra='stroke-width="1.1"',fis='#B3A68A';
-    if(st==='r'){fill='url(#gR)';stroke='#333D22';fis='rgba(255,255,255,.45)';}
-    if(st==='p'){fill=C.psoft;stroke=C.p;extra='stroke-width="1.6" stroke-dasharray="4 3"';fis='rgba(183,121,31,.35)';}
-    if(st==='i'){fill='url(#gI)';stroke='#2C3B7A';fis='rgba(255,255,255,.45)';}
-    if(st==='m'){fill='none';stroke=C.m;extra='stroke-width="1.4" stroke-dasharray="1.5 3"';fis='';}
-    s+=`<path d="${G.d}" fill="${fill}" stroke="${stroke}" ${extra} transform="${tr}"/>`;
-    if(fis)s+=`<path d="${G.f}" fill="none" stroke="${fis}" stroke-width="1" stroke-linecap="round" transform="${tr}"/>`;
-    if(st==='i')s+=`<path d="${IMPLANT_PATH}" stroke="#fff" stroke-width="1.6" fill="none" transform="translate(${G.x.toFixed(1)} ${G.y.toFixed(1)}) rotate(${(G.ang+90).toFixed(1)})"/>`;
-    s+=`<text x="${G.tx.toFixed(1)}" y="${(G.ty+3.6).toFixed(1)}" font-family="Courier New, monospace" font-size="10.5" text-anchor="middle" fill="${st&&st!=='m'?C.ink:C.muted}" font-weight="${st&&st!=='m'?'bold':'normal'}">${n}</text>`;
-  });
-  state.links.forEach(k=>{const [a,b]=k.split('-'),A=GEO[a],B=GEO[b];s+=`<circle cx="${(A.x+B.x)/2}" cy="${(A.y+B.y)/2}" r="4.4" fill="${C.ink}" stroke="#fff" stroke-width="1.6"/>`;});
-  return s+'</svg>';
-}
+const TINT={r:'#8BA15F',p:'#F4BE5C',i:'#7089E6'};
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src;});}
+const toothImg={};
+function loadTeeth(){return Promise.all(Object.keys(GEO).map(async n=>{toothImg[n]=toothImg[n]||await loadImg(GEO[n].src);}));}
 async function chartPNG(){
-  const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(exportSVG()));
-  const cv=document.createElement('canvas');cv.width=880;cv.height=1000;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,880,1000);cx.drawImage(im,0,0,880,1000);
+  await loadTeeth();const K=3,cv=document.createElement('canvas');cv.width=440*K;cv.height=500*K;const cx=cv.getContext('2d');
+  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.scale(K,K);cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillStyle='#8E8E93';cx.font='12px Helvetica, Arial, sans-serif';[['Sipër',220,150],['Poshtë',220,362],['Djathtas',96,254],['Majtas',344,254]].forEach(([t,x,y])=>cx.fillText(t,x,y));
+  [...UPPER,...LOWER].forEach(n=>{
+    const G=GEO[n],st=state.teeth[n],p=new Path2D(G.d);
+    cx.globalAlpha=st==='m'?.1:1;cx.drawImage(toothImg[n],G.ix,G.iy,G.iw,G.ih);cx.globalAlpha=1;
+    if(TINT[st]){cx.globalCompositeOperation='multiply';cx.fillStyle=TINT[st];cx.fill(p);cx.globalCompositeOperation='source-over';}
+    if(st==='p'||st==='m'){cx.setLineDash(st==='p'?[3.5,2.5]:[1.5,3]);cx.lineWidth=1.3;cx.strokeStyle=st==='p'?'#B7791F':'#8E8E93';cx.stroke(p);cx.setLineDash([]);}
+    if(st==='i'){cx.save();cx.translate(G.x,G.y);cx.rotate((G.ang+90)*Math.PI/180);cx.strokeStyle='#fff';cx.lineWidth=1.8;cx.lineCap='round';cx.stroke(new Path2D(IMPLANT_PATH));cx.restore();}
+    const on=st&&st!=='m';cx.fillStyle=on?'#1D1D1F':'#6E6E73';cx.font=(on?'bold ':'')+'11px Helvetica, Arial, sans-serif';cx.fillText(n,G.tx,G.ty);
+  });
+  state.links.forEach(k=>{const [x,y]=mid(k.split('-')[0]);cx.beginPath();cx.arc(x,y,4.6,0,7);cx.fillStyle='#1D1D1F';cx.fill();cx.lineWidth=1.6;cx.strokeStyle='#fff';cx.stroke();});
   return cv.toDataURL('image/png');
 }
 async function photoJPG(url){
@@ -420,10 +356,10 @@ async function buildPDF(){
     doc.setFont('helvetica','normal');doc.setFontSize(9);ink();doc.text([].concat(...String(v||'—').split('\n').map(t=>doc.splitTextToSize(t,bw-6))).slice(0,2),x+3,y+9.6);});
   y+=23;
   // chart
-  const png=await chartPNG();const cw=86,ch=cw*1000/880;
-  doc.addImage(png,'PNG',M,y,cw,ch);
+  const png=await chartPNG();const cw=86,ch=cw*500/440;
+  doc.addImage(png,'PNG',M,y,cw,ch,undefined,'FAST');
   // legend under chart
-  let ly=y+ch+3;const leg=[['Kurorë',C.r,C.r],['Pontik',C.psoft,C.p],['Implant',C.i,C.i],['Mungon','#FFFFFF',C.m]];
+  let ly=y+ch+3;const leg=[['Kurorë',TINT.r,TINT.r],['Pontik',TINT.p,'#B7791F'],['Implant',TINT.i,TINT.i],['Mungon','#FFFFFF','#8E8E93']];
   let lx=M+4;doc.setFontSize(8);doc.setFont('helvetica','normal');
   leg.forEach(([t,f,s])=>{doc.setFillColor(...hex(f));doc.setDrawColor(...hex(s));doc.roundedRect(lx,ly-2.6,3.2,3.2,.6,.6,'FD');mut();doc.text(t,lx+4.5,ly);lx+=doc.getTextWidth(t)+10;});
   doc.setFillColor(38,43,29);doc.circle(lx+1.4,ly-1,1.2,'F');doc.text('i lidhur',lx+4,ly);

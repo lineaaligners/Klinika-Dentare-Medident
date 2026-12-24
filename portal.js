@@ -15,56 +15,51 @@ let me=null, labs=[], orders=[], urls={}, urlsAt=0, lastSig='', hlDone=false, re
 /* ---------- styles ---------- */
 const css=document.createElement('style');css.textContent=`
 .auth{position:fixed;inset:0;z-index:20;background:var(--ground);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.auth-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:380px}
-.auth-card h1{font-family:var(--f-display);font-size:22px;margin:0 0 4px}
-.auth-card p{color:var(--muted);margin:0 0 16px;font-size:13.5px}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
-.auth-tabs button{border:0;background:var(--sunk);color:var(--muted);padding:8px;font-weight:600}
-.auth-tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.auth-card form{display:flex;flex-direction:column;gap:10px}
-.auth-card input{font:inherit;font-size:15px;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
-.auth-err{color:var(--urgent);font-size:13px;min-height:1em}
-.auth-link{background:none;border:0;color:var(--accent);font-size:13px;padding:0;text-align:left}
-.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.who b{color:var(--ink);font-weight:600}
-.who .role{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+.auth-card{background:var(--surface);border-radius:24px;padding:32px 28px;width:100%;max-width:400px}
+.auth-card p{color:var(--muted);margin:0 0 20px;font-size:15px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:12px;padding:3px;margin-bottom:18px}
+.auth-tabs button{border:0;background:transparent;color:var(--ink);border-radius:9.5px;min-height:40px;font-size:15px}
+.auth-tabs button[aria-pressed="true"]{background:var(--surface);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.auth-card form{display:flex;flex-direction:column;gap:12px}
+.auth-card input,.addlab input,.lphone,#shSearch{font:inherit;font-size:16px;color:var(--ink);background:var(--sunk);border:0;border-radius:12px;padding:10px 14px;width:100%;min-height:46px}
+#shSearch{width:auto;min-height:40px}
+.auth-err{color:var(--urgent);font-size:14px;min-height:1em;margin-top:10px}
+.auth-link{background:none;border:0;color:var(--accent);font-size:15px;padding:8px 0}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:500}.who .role{color:var(--muted)}
 .labsel{margin-bottom:10px}
-.ltable{width:100%;border-collapse:collapse;font-size:14px}
-.ltable td,.ltable th{padding:8px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
-.ltable th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.codepill{font-family:var(--f-mono);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-weight:500}
-.addlab{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
-.addlab input{font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.ltable{width:100%;border-collapse:collapse;font-size:15px}
+.ltable td,.ltable th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ltable th{font-size:13px;font-weight:500;color:var(--muted)}
+.codepill{color:var(--ink);font-weight:600}
+.addlab{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:16px}
 @media (max-width:560px){.addlab{grid-template-columns:1fr}}
-.note2{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
-.st{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.st-0{background:#E8ECEC;color:#3F5156}.st-1{background:#DDE8FB;color:#2B4C9B}.st-2{background:#FCEFD6;color:#8A5A10}.st-3{background:#D9F0E2;color:#17693A}.st-4{background:#E6E1F5;color:#4B3A8C}
-.labview{max-width:900px;margin:0 auto;padding:20px 16px 48px}
-.lv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.lv-top h1{font-family:var(--f-display);font-size:24px;margin:0}
+.note2{font-size:14px;color:var(--muted);margin-top:16px;line-height:1.5}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#8E8E93}
+.st-1::before{background:#5F7BE0}.st-2::before{background:#EBB04A}.st-3::before{background:#34A853}.st-4::before{background:#C7C7CC}
+.labview{max-width:860px;margin:0 auto;padding:24px 0 64px}
+.lv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
 .lv-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.lv-filter button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.ocard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.ocard.hl{box-shadow:0 0 0 2px var(--accent)}
+.lv-tools .lv-filter .btn{background:var(--surface)}
+.lv-filter button[aria-pressed="true"],.lv-tools .lv-filter button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.ocard{background:var(--surface);border-radius:20px;padding:22px 24px;margin-bottom:12px}
+.ocard.hl{box-shadow:0 0 0 2px var(--accent)}.ocard.late{box-shadow:inset 0 0 0 1.5px var(--urgent)}
 .ohead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-.ohead b{font-family:var(--f-mono);font-weight:500}
-.ometa{font-size:13.5px;margin:6px 0 8px;line-height:1.5}
-.ometa span{color:var(--muted)}
-.oacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.oacts a.btn{text-decoration:none}
-.stbtns{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.stbtns button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);color:var(--ink)}
-.stbtns button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-.empty2{color:var(--muted);text-align:center;padding:30px 0}
-.lv-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
-.lv-tools .lv-filter{margin:0}.lv-tools input{max-width:260px}
-.lv-sum{font-size:15px;margin:0 0 12px;color:var(--muted)}.lv-sum b{color:var(--urgent)}
-.oacts .thumb{width:58px;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:block}.oacts .thumb img{width:100%;height:100%;object-fit:cover}
-.shs{display:inline-flex;align-items:center;gap:5px;margin-right:10px;color:var(--ink)!important}.shs i{width:12px;height:17px;border-radius:4px;border:1px solid rgba(0,0,0,.15)}
-.stbtns button{min-height:40px!important;font-size:14.5px!important;padding:4px 14px!important}.ometa{font-size:15px!important}
-.ocard.late{border-color:var(--urgent)}
-.lphone{font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;min-width:130px}
-.nolab{background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ohead b{font-weight:600;font-size:18px;letter-spacing:-.015em}
+.ometa{font-size:15px;margin:10px 0 14px;line-height:1.6}.ometa span{color:var(--muted)}
+.oacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.oacts a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.stbtns{display:inline-flex;gap:2px;flex-wrap:wrap;margin-top:14px;background:var(--sunk);border-radius:12px;padding:3px}
+.stbtns button{min-height:40px;font-size:14.5px;padding:4px 14px;border-radius:9.5px;border:0;background:transparent;color:var(--ink)}
+.stbtns button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.empty2{color:var(--muted);text-align:center;padding:40px 0}
+.lv-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
+.lv-tools .lv-filter{margin:0}.lv-tools input{max-width:260px;background:var(--surface)}
+.lv-sum{font-size:15px;margin:0 0 14px;color:var(--muted)}.lv-sum b{color:var(--urgent)}
+.oacts .thumb{width:60px;height:60px;border-radius:12px;overflow:hidden;display:block}.oacts .thumb img{width:100%;height:100%;object-fit:cover}
+.shs{display:inline-flex;align-items:center;gap:6px;margin-right:12px;color:var(--ink)!important}.shs i{width:12px;height:17px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.lphone{min-width:130px}
+.nolab{background:var(--accent-soft);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media print{.auth,.modal{display:none}}
 `;document.head.appendChild(css);
 
@@ -99,7 +94,8 @@ sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){const p=promp
 /* ---------- header chip ---------- */
 function whoChip(){
   let w=$('#who');if(!w){w=document.createElement('div');w.className='who';w.id='who';$('.topr').prepend(w);}
-  w.innerHTML=`<b>${esc(me.full_name||me.email)}</b><span class="role">${me.role==='clinic'?'Klinika':'Laboratori'}</span>${me.role==='clinic'?'<button class="btn" type="button" id="labsBtn">Laboratorët</button>':''}<button class="btn ghost" type="button" id="outBtn">Dil</button>`;
+  w.innerHTML=`<b>${esc(me.full_name||me.email)}</b><span class="role">${me.role==='clinic'?'Klinika':'Laboratori'}</span>${me.role==='clinic'?'<button class="btn" type="button" id="labsBtn">Laboratorët</button>':''}`;
+  if(!$('#outBtn')){const b=document.createElement('button');b.type='button';b.className='btn ghost';b.id='outBtn';b.textContent='Dil';$('.topr').append(b);}
   $('#outBtn').onclick=async()=>{await sb.auth.signOut();location.reload();};
   if($('#labsBtn'))$('#labsBtn').onclick=openLabs;
 }
@@ -233,7 +229,7 @@ window.FP_onHistory=function(){
 };
 async function openServerHistory(){
   const md=document.createElement('div');md.className='modal';
-  md.innerHTML=`<div class="modal-card" style="max-width:980px"><div class="mhead"><h2>Porositë</h2><div style="display:flex;gap:6px"><input id="shSearch" placeholder="Kërko…" style="font:inherit;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink)"><button class="btn" type="button" data-x>Mbyll</button></div></div><div class="lv-filter" id="shFilter"></div><div class="htable" id="shTable"><div class="empty2">Po ngarkohen…</div></div></div>`;
+  md.innerHTML=`<div class="modal-card" style="max-width:980px"><div class="mhead"><h2>Porositë</h2><div style="display:flex;gap:6px"><input id="shSearch" placeholder="Kërko…"><button class="btn" type="button" data-x>Mbyll</button></div></div><div class="lv-filter" id="shFilter"></div><div class="htable" id="shTable"><div class="empty2">Po ngarkohen…</div></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
   const {data,error}=await sb.from('orders').select('id,no,lab_id,data,patient_code,due_date,status,status_at,files,created_at').order('created_at',{ascending:false}).limit(500);
@@ -267,7 +263,7 @@ async function bootLab(){
   $('#app').hidden=true;
   let v=$('#labView');if(!v){v=document.createElement('div');v.className='labview';v.id='labView';document.body.appendChild(v);}
   const {data:lab}=await sb.from('labs').select('*').eq('id',me.lab_id).maybeSingle();
-  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div><div class="who" style="margin-top:6px">${esc(lab?.name||'')} · <b>${esc(me.full_name||me.email)}</b></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Konvertuesi i ngjyrave</button><button class="btn" type="button" id="lvRefresh">Rifresko</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
+  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div><div class="who" style="margin-top:6px">${esc(lab?.name||'')} · <b>${esc(me.full_name||me.email)}</b></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Ngjyrat</button><button class="btn" type="button" id="lvRefresh">Rifresko</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
   <div class="lv-tools"><div class="lv-filter" id="lvFilter"></div><input type="text" id="lvSearch" placeholder="Kërko kodin, doktorin, nr." aria-label="Kërko porosi"></div><p class="lv-sum" id="lvSum"></p><div class="miss" id="lvErr" role="status"></div><div id="lvList"><div class="empty2">Po ngarkohen…</div></div>`;
   $('#lvOut').onclick=async()=>{await sb.auth.signOut();location.reload();};
   $('#lvRefresh').onclick=()=>{lastSig='';loadLabOrders();};
