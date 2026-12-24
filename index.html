@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#4C5A35">
 <link rel="preload" href="/teeth.webp" as="image">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Medident Lab">
@@ -16,11 +17,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
+@font-face{font-family:"Archivo";src:url(/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
   --ground:#F1F3EA; --surface:#FFFFFF; --sunk:#F8F9F4; --ink:#262B1D; --muted:#5F6552; --line:#DADFCC;
   --accent:#4C5A35; --accent-ink:#FFFFFF; --accent-soft:#E6E9DB; --pontic:#B7791F; --pontic-soft:#F6E7CC;
   --implant:#3B4FA0; --missing:#9AA08C; --urgent:#B42318; --urgent-soft:#FBE3E0;
-  --f-display:"Urbanist","Segoe UI",system-ui,sans-serif; --f-body:"Urbanist","Segoe UI",system-ui,sans-serif;
+  --f-display:"Archivo","Urbanist","Segoe UI",system-ui,sans-serif; --f-body:"Urbanist","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
 }
 @media (prefers-color-scheme: dark){
@@ -131,6 +133,25 @@ header.top .brand h1{font-weight:600;color:var(--accent);padding-left:12px;borde
 #shadeConv .cvpair>div{min-height:0;padding:9px 14px}#shadeConv .cvpair b{font-size:22px}#shadeConv .cvalt{display:none}
 .sheet-f .two .btn{width:100%}.sheet-f .two a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:6px 10px;font-size:15px}
 .set-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+/* kinetic headings: the open section stretches to full width */
+.blk h2,header.top .brand h1,.lv-top h1,.sheet-h h3,.modal-card h2,.auth-card h1{font-family:var(--f-display);font-weight:900;letter-spacing:-.035em;line-height:1;font-stretch:88%;transition:font-stretch .45s cubic-bezier(.2,.9,.25,1),color .25s}
+.blk h2{word-spacing:.12em;font-size:clamp(28px,3.4vw,34px);margin-bottom:14px;width:max-content;max-width:100%}
+.blk:focus-within h2,.modal-card h2{font-stretch:125%;color:var(--accent)}
+.blk:focus-within h2~h2:not(:has(label)){color:var(--accent)}
+@media (hover:hover){.blk:hover h2{font-stretch:112%}.blk:focus-within:hover h2{font-stretch:125%}}
+header.top .brand h1,.lv-top h1,.auth-card h1{font-size:44px;font-stretch:125%;color:var(--accent);animation:labin .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes labin{from{font-stretch:62%;font-weight:300;letter-spacing:.02em}}
+.sheet-h h3{font-size:22px;font-stretch:112%}
+#pName{font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:24px;letter-spacing:-.02em;min-height:56px}
+#pName::placeholder{font-weight:500;font-stretch:100%;color:var(--missing)}
+@media (prefers-reduced-motion:reduce){header.top .brand h1,.lv-top h1,.auth-card h1{animation:none}}
+/* notices */
+.toasts{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;z-index:30;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--surface);border-radius:12px;padding:12px 12px 12px 16px}
+.toast b{display:block;font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:19px;letter-spacing:-.02em}
+.toast div{flex:1;font-size:14.5px;line-height:1.3}
+.toast button{border:0;border-radius:8px;min-height:40px;padding:0 13px;font-weight:600;background:var(--surface);color:var(--ink)}
+.rdy{background:#1F7A45!important;border-color:#1F7A45!important;color:#fff!important;font-weight:700!important}
 /* pad */
 .pad{display:block;width:100%;aspect-ratio:1000/560;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
 .padbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.padg{display:flex;gap:6px;align-items:center}
@@ -252,11 +273,11 @@ a.walink{display:block;text-align:center;text-decoration:none;border-color:#1F9D
 input[type=tel]{font:inherit;font-size:14.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
 textarea#copytext{font-family:var(--f-mono);font-size:11.5px;min-height:140px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.btn{min-height:40px;font-size:15px}.chip span{padding:8px 14px;font-size:15px}.mode{min-height:42px;font-size:15px}
+.btn{min-height:40px;font-size:15px}.chip span{padding:8px 14px;font-size:15px;font-weight:600}.mode{min-height:42px;font-size:15px}
 .shade{min-height:42px;min-width:70px}.shade .lbl{font-size:13.5px}.seg button{min-height:40px;font-size:15px}
 input[type=text],input[type=date],input[type=tel],select,textarea{font-size:16px;min-height:42px}
 label.f,.codebox>span,.blk h3,.row dt{font-size:13.5px;letter-spacing:0;text-transform:none}
-.row{grid-template-columns:82px 1fr;font-size:15px}.blk h2,.sheet-h h3{font-size:19px;font-weight:700}
+.row{grid-template-columns:82px 1fr;font-size:15px}
 .wato button{min-height:36px;padding:4px 12px;font-size:14px}.note,.miss,.wahint,.wato,.modes .tip{font-size:13.5px}
 .sv{min-height:36px;font-size:14px}.sv .del{width:26px;height:26px}.th .x{width:32px;height:32px}
 @media (max-width:480px){.shrow{display:grid;grid-template-columns:16px repeat(5,minmax(0,1fr));gap:5px}.shrow>b{width:auto;grid-row:1/span 2}.shade{min-width:0;padding:4px 3px;gap:3px;justify-content:center}.shade .tab{width:10px;height:16px}.shade .lbl{font-size:12px}}

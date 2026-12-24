@@ -16,7 +16,6 @@ let me=null, labs=[], orders=[], urls={}, urlsAt=0, lastSig='', hlDone=false, re
 const css=document.createElement('style');css.textContent=`
 .auth{position:fixed;inset:0;z-index:20;background:var(--ground);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .auth-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:380px}
-.auth-card h1{font-family:var(--f-display);font-size:22px;margin:0 0 4px}
 .auth-card p{color:var(--muted);margin:0 0 16px;font-size:13.5px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
 .auth-tabs button{border:0;background:var(--sunk);color:var(--muted);padding:8px;font-weight:600}
@@ -41,7 +40,8 @@ const css=document.createElement('style');css.textContent=`
 .st-0{background:#E8ECEC;color:#3F5156}.st-1{background:#DDE8FB;color:#2B4C9B}.st-2{background:#FCEFD6;color:#8A5A10}.st-3{background:#D9F0E2;color:#17693A}.st-4{background:#E6E1F5;color:#4B3A8C}
 .labview{max-width:900px;margin:0 auto;padding:20px 16px 48px}
 .lv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.lv-top h1{font-family:var(--f-display);font-size:24px;margin:0}
+.lv-top h1{margin:0}
+.pcode{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:24px;letter-spacing:-.02em;margin-right:8px}
 .lv-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .lv-filter button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .ocard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
@@ -67,6 +67,21 @@ const css=document.createElement('style');css.textContent=`
 .nolab{background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media print{.auth,.modal{display:none}}
 `;document.head.appendChild(css);
+
+/* ---------- sound and notices ---------- */
+let ac=null;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}};
+document.addEventListener('pointerdown',wake);document.addEventListener('keydown',wake);
+function chime(){if(!ac||ac.state!=='running')return;[[784,0],[1047,.16],[1319,.32]].forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.35,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.55);});}
+const canAsk=()=>'Notification'in window&&Notification.permission==='default';
+const toasts=document.createElement('div');toasts.className='toasts';toasts.setAttribute('role','status');document.body.appendChild(toasts);
+function notice(title,text,act,sound,ms){
+  [...toasts.children].forEach(x=>{if(x.dataset.k===text)x.remove();});
+  const t=document.createElement('div');t.className='toast';t.dataset.k=text;t.innerHTML=`<div><b>${esc(title)}</b>${esc(text)}</div><button type="button">${act?'Shiko':'Mbyll'}</button>`;
+  t.querySelector('button').onclick=()=>{t.remove();if(act)act();};toasts.append(t);while(toasts.children.length>3)toasts.firstChild.remove();if(ms)setTimeout(()=>t.remove(),ms);
+  if(sound){chime();if('Notification'in window&&Notification.permission==='granted'&&document.hidden){try{const n=new Notification(title,{body:text,icon:'/icon-192.png'});n.onclick=()=>{window.focus();n.close();t.remove();if(act)act();};}catch(e){}}}
+}
+async function askNotify(b){wake();try{await Notification.requestPermission();}catch(e){}b.hidden=!canAsk();chime();}
 
 /* ---------- auth screen ---------- */
 const auth=document.createElement('div');auth.className='auth';auth.hidden=true;
@@ -116,7 +131,19 @@ async function boot(){
 }
 
 /* ======================= CLINIC ======================= */
-async function countActive(){const {count}=await sb.from('orders').select('id',{count:'exact',head:true}).neq('status','Dërguar në klinikë');$('#histCount').textContent=count||0;}
+const SEEN='labReadySeen.v1';
+let known=null,histReload=null,ready_=[];
+const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN))||[];}catch(e){return [];}};
+function markSeen(){try{localStorage.setItem(SEEN,JSON.stringify(ready_.map(o=>o.id+o.status_at)));}catch(e){}paintReady();}
+function paintReady(){const s=seen(),n=ready_.filter(o=>!s.includes(o.id+o.status_at)).length;let b=$('#rdyBtn');
+  if(!b){b=document.createElement('button');b.type='button';b.id='rdyBtn';b.className='btn rdy';b.onclick=()=>openServerHistory('Gati');$('#histBtn').before(b);}
+  b.hidden=!n;b.textContent=`${n} gati`;document.title=(n?`(${n} gati) `:'')+'Medident Lab';}
+async function countActive(){
+  const {data,error}=await sb.from('orders').select('id,no,status,status_at,patient_code,created_at').neq('status','Dërguar në klinikë').order('created_at',{ascending:false}).limit(500);
+  if(error||!data)return;$('#histCount').textContent=data.length;ready_=data.filter(o=>o.status==='Gati');
+  if(known)data.forEach(o=>{const was=known.get(o.id);if(was&&was!==o.status&&o.status!=='E dërguar')notice(o.status==='Gati'?'Gati':o.status,`Porosia ${o.patient_code}`,()=>openServerHistory(o.status),o.status==='Gati',o.status==='Gati'?0:8000);});
+  known=new Map(data.map(o=>[o.id,o.status]));paintReady();if(histReload)histReload();
+}
 async function loadLabs(){const {data}=await sb.from('labs').select('*').order('name');labs=data||[];}
 async function bootClinic(){
   $('#app').hidden=false;whoChip();await loadLabs();
@@ -124,6 +151,7 @@ async function bootClinic(){
   if(FP.state.example)FP.reset();
   const st=FP.state;st.doctor=FP.docOf(st.doctor)||FP.docOf(me.full_name);st.clinic='Medident';st.docPhone='';
   window.addEventListener('fp:fill',labPicker);FP.fill();countActive();
+  clearInterval(refreshT);refreshT=setInterval(countActive,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)countActive();});
   const m=location.hash.match(/^#o=([0-9a-f-]{36})/);if(m)openOrderInForm(m[1]);
 }
 function labPicker(){
@@ -144,10 +172,11 @@ function openLabs(){
   md.innerHTML=`<div class="modal-card"><div class="mhead"><h2>Cilësimet</h2><button class="btn" type="button" data-x>Mbyll</button></div>
   <div id="labRows"></div>
   <form class="addlab" id="addLab"${labs.length?" hidden":""}><input id="alName" placeholder="Emri i laboratorit" required><input id="alPhone" placeholder="WhatsApp (p.sh. 044 123 456)"><button class="btn primary" type="submit">Shto</button></form>
-  <div class="set-row" style="margin-top:14px"><span>Je i kyçur si <b>${esc(me.full_name||me.email)}</b></span><button class="btn" type="button" id="outBtn">Dil</button></div>
+  <div class="set-row" style="margin-top:14px"><span>Je i kyçur si <b>${esc(me.full_name||me.email)}</b></span><span style="display:flex;gap:8px"><button class="btn" type="button" id="askBtn"${canAsk()?'':' hidden'}>Aktivizo njoftimet</button><button class="btn" type="button" id="outBtn">Dil</button></span></div>
   <div class="note2">Tekniku regjistrohet te <b>porosi.medident-ks.com</b> me kodin e laboratorit.<br>Për doktorë të rinj të klinikës, kodi është <span class="codepill" id="clinicCode">—</span></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
+  $('#askBtn').onclick=e=>askNotify(e.target);
   $('#outBtn').onclick=async()=>{await sb.auth.signOut();location.reload();};
   const rows=()=>{$('#labRows').innerHTML=labs.length?`<table class="ltable"><thead><tr><th>Laboratori</th><th>WhatsApp</th><th>Kodi</th><th></th></tr></thead><tbody>${labs.map(l=>`<tr><td>${esc(l.name)}</td><td><input class="lphone" type="tel" data-phone="${l.id}" value="${esc(l.phone||'')}" placeholder="044 123 456" aria-label="WhatsApp i ${esc(l.name)}"></td><td><span class="codepill">${esc(l.invite_code)}</span></td><td><button class="btn" type="button" data-copy="${esc(l.invite_code)}">Kopjo</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty2">Ende s\'ka laboratorë. Shto të parin më poshtë.</div>';};
   rows();
@@ -231,20 +260,24 @@ window.FP_onHistory=function(){
   if(me.role==='clinic'){openServerHistory();return true;}
   return false;
 };
-async function openServerHistory(){
+async function openServerHistory(start){
+  document.querySelectorAll('.modal').forEach(m=>m.remove());
   const md=document.createElement('div');md.className='modal';
   md.innerHTML=`<div class="modal-card" style="max-width:980px"><div class="mhead"><h2>Porositë</h2><div style="display:flex;gap:6px"><input id="shSearch" placeholder="Kërko…" style="font:inherit;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink)"><button class="btn" type="button" data-x>Mbyll</button></div></div><div class="lv-filter" id="shFilter"></div><div class="htable" id="shTable"><div class="empty2">Po ngarkohen…</div></div></div>`;
   document.body.appendChild(md);
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-x]'))md.remove();});
-  const {data,error}=await sb.from('orders').select('id,no,lab_id,data,patient_code,due_date,status,status_at,files,created_at').order('created_at',{ascending:false}).limit(500);
+  const get=()=>sb.from('orders').select('id,no,lab_id,data,patient_code,due_date,status,status_at,files,created_at').order('created_at',{ascending:false}).limit(500);
+  const {data,error}=await get();
   if(error){$('#shTable').innerHTML=`<div class="empty2">${esc(error.message)}</div>`;return;}
   orders=data||[];
-  let sf='';
+  let sf=typeof start==='string'?start:'';
   const draw=()=>{const q=($('#shSearch').value||'').toLowerCase();
     $('#shFilter').innerHTML=['',...STATUSES].map(s=>`<button class="btn" type="button" data-sf="${s}" aria-pressed="${sf===s}">${s||'Të gjitha'} ${s?orders.filter(o=>o.status===s).length:orders.length}</button>`).join('');
     const list=orders.filter(o=>(!sf||o.status===sf)&&(!q||[o.no,o.patient_code,o.data?.pFirst,o.data?.pLast,o.data?.lab,o.data?.doctor].join(' ').toLowerCase().includes(q)));
     $('#shTable').innerHTML=list.length?`<table><thead><tr><th>Data</th><th>Pacienti</th><th>Dhëmbët</th><th>Laboratori</th><th>Afati</th><th>Statusi</th><th></th></tr></thead><tbody>${list.map(o=>{const d=o.data||{};return `<tr><td>${new Date(o.created_at).toLocaleDateString('sq')}<div class="via">${esc(o.no)}</div></td><td>${esc([d.pFirst,d.pLast].filter(Boolean).join(' ')||'—')}<div class="mono">${esc(o.patient_code)}</div></td><td>${esc(d.summary||'')}<div class="via">${esc(FP.shadeText(d))}</div></td><td>${esc(d.lab||'—')}</td><td>${o.due_date?esc(o.due_date.split('-').reverse().join('.')):'—'}</td><td>${stPill(o.status)}</td><td class="acts"><button class="btn" type="button" data-open="${o.id}">Hap</button> <button class="btn" type="button" data-pdf="${o.id}">PDF</button></td></tr>`;}).join('')}</tbody></table>`:'<div class="empty2">Ende s\'ka porosi të dërguara.</div>';};
-  draw();$('#shSearch').oninput=draw;$('#shFilter').onclick=e=>{const b=e.target.closest('[data-sf]');if(b){sf=b.dataset.sf;draw();}};
+  if(!md.isConnected)return;draw();markSeen();
+  histReload=async()=>{if(!md.isConnected){histReload=null;return;}const r=await get();if(r.error||!md.isConnected)return;orders=r.data||[];draw();markSeen();};
+  $('#shSearch').oninput=draw;$('#shFilter').onclick=e=>{const b=e.target.closest('[data-sf]');if(b){sf=b.dataset.sf;draw();}};
   $('#shTable').addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){md.remove();openOrderInForm(o.dataset.open);return;}
     const p=e.target.closest('[data-pdf]');if(p){const w=window.open('','_blank');const u=await pdfUrl(orders.find(x=>x.id===p.dataset.pdf));if(u&&w)w.location.href=u;else if(w)w.close();}});
 }
@@ -267,10 +300,11 @@ async function bootLab(){
   $('#app').hidden=true;
   let v=$('#labView');if(!v){v=document.createElement('div');v.className='labview';v.id='labView';document.body.appendChild(v);}
   const {data:lab}=await sb.from('labs').select('*').eq('id',me.lab_id).maybeSingle();
-  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div><div class="who" style="margin-top:6px">${esc(lab?.name||'')} · <b>${esc(me.full_name||me.email)}</b></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Konvertuesi i ngjyrave</button><button class="btn" type="button" id="lvRefresh">Rifresko</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
+  v.innerHTML=`<div class="lv-top"><div><div class="brand"><i class="logo" role="img" aria-label="Medident"></i><h1>Lab</h1></div><div class="who" style="margin-top:6px">${esc(lab?.name||'')} · <b>${esc(me.full_name||me.email)}</b></div></div><div class="oacts"><button class="btn" type="button" id="lvConv">Konvertuesi i ngjyrave</button><button class="btn primary" style="font-size:15px;padding:6px 12px" type="button" id="lvAsk"${canAsk()?'':' hidden'}>Aktivizo njoftimet</button><button class="btn" type="button" id="lvRefresh">Rifresko</button><button class="btn ghost" type="button" id="lvOut">Dil</button></div></div>
   <div class="lv-tools"><div class="lv-filter" id="lvFilter"></div><input type="text" id="lvSearch" placeholder="Kërko kodin, doktorin, nr." aria-label="Kërko porosi"></div><p class="lv-sum" id="lvSum"></p><div class="miss" id="lvErr" role="status"></div><div id="lvList"><div class="empty2">Po ngarkohen…</div></div>`;
   $('#lvOut').onclick=async()=>{await sb.auth.signOut();location.reload();};
   $('#lvRefresh').onclick=()=>{lastSig='';loadLabOrders();};
+  $('#lvAsk').onclick=e=>askNotify(e.target);
   $('#lvConv').onclick=()=>SHADE.open('A2');
   $('#lvSearch').oninput=e=>{lq=e.target.value.trim().toLowerCase();drawLab();};
   $('#lvFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;drawLab();}};
@@ -281,7 +315,7 @@ async function bootLab(){
     if(r.error){b.disabled=false;$('#lvErr').textContent='Statusi nuk u ndryshua: '+r.error.message;return;}$('#lvErr').textContent='';
     const o=orders.find(x=>x.id===b.dataset.id);if(o){o.status=b.dataset.st;o.status_at=new Date().toISOString();}drawLab();});
   await loadLabOrders();
-  clearInterval(refreshT);refreshT=setInterval(loadLabOrders,60000);
+  clearInterval(refreshT);refreshT=setInterval(loadLabOrders,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLabOrders();});
 }
 async function loadLabOrders(){
   const {data,error}=await sb.from('orders').select('id,no,data,patient_code,due_date,status,status_at,files,created_at,updated_at').order('created_at',{ascending:false}).limit(500);
@@ -289,10 +323,12 @@ async function loadLabOrders(){
   $('#lvErr').textContent='';
   const sig=JSON.stringify(data)+new Date().toDateString(),stale=Date.now()-urlsAt>45*60000;if(sig===lastSig&&!stale)return;
   orders=data||[];
+  const fresh=known?orders.filter(o=>o.status==='E dërguar'&&!known.has(o.id)):[];known=new Map(orders.map(o=>[o.id,1]));
   const fs=[].concat(...orders.map(o=>o.files||[]));let ok=true;
   if(fs.length){const r=await sb.storage.from('porosi').createSignedUrls(fs.map(f=>f.path),3600);if(r.error)ok=false;(r.data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl;});}
   if(ok){lastSig=sig;urlsAt=Date.now();}
   drawLab();
+  if(fresh.length){const o=fresh[0];notice(fresh.length>1?`${fresh.length} punë të reja`:'Punë e re',fresh.length>1?'Shiko te "Të reja".':`${o.patient_code} nga ${o.data?.doctor||'klinika'}${o.data?.urgent?', URGJENT':''}`,()=>{filter='new';lq='';$('#lvSearch').value='';drawLab();document.getElementById('o-'+o.id)?.scrollIntoView({block:'center'});},true);}
 }
 function daysLeft(iso){if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);const a=new Date(y,m-1,d),t=new Date();t.setHours(0,0,0,0);return Math.round((a-t)/864e5);}
 const dlUrl=f=>urls[f.path]+'&download='+encodeURIComponent(f.name);
@@ -308,8 +344,8 @@ function drawLab(){
   if(filter!=='done')list.sort((a,b)=>(b.data?.urgent?1:0)-(a.data?.urgent?1:0)||(a.due_date||'9999').localeCompare(b.due_date||'9999'));
   $('#lvList').innerHTML=list.length?list.map(o=>{const d=o.data||{};const dl=daysLeft(o.due_date),done=o.status==='Dërguar në klinikë';
     const fs=(o.files||[]).filter(f=>urls[f.path]),pdf=fs.find(f=>f.type==='pdf'),imgs=fs.filter(f=>f.type==='img'),raw=fs.filter(f=>f.type==='file');
-    return `<div class="ocard${o.id===hl?' hl':''}${!done&&dl!=null&&dl<0?' late':''}" id="o-${o.id}"><div class="ohead"><div><b>${esc(o.no)}</b> ${d.urgent?'<span class="pill urg">URGJENT</span>':''}</div>${stPill(o.status)}</div>
-    <div class="ometa"><span>Pacienti:</span> ${esc(o.patient_code)} · <span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}<br><span>Puna:</span> ${esc((d.works||[]).join(', ')||'—')} · <span>Materiali:</span> ${esc([...(d.materials||[]),d.materialOther].filter(Boolean).join(', ')||'—')}${d.stage?` · <span>Faza:</span> ${esc(d.stage)}`:''}<br><span>Ngjyra:</span> ${shadeRow(d)}${d.gradient?`<br><span>Shënim për ngjyrën:</span> ${esc(d.gradient)}`:''}<br><span>Afati:</span> ${o.due_date?esc(FP.fmtDate(o.due_date))+(d.dueTime?', ora '+esc(d.dueTime):''):'—'} ${done||dl==null?'':dl<0?'<span class="pill late">ka kaluar</span>':dl===0?'<span class="pill urg">sot</span>':`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`}${d.desc?`<br><span>Përshkrimi:</span> ${esc(d.desc)}`:''}</div>
+    return `<div class="ocard${o.id===hl?' hl':''}${!done&&dl!=null&&dl<0?' late':''}" id="o-${o.id}"><div class="ohead"><div><span class="pcode">${esc(o.patient_code)}</span><b class="mono">${esc(o.no)}</b> ${d.urgent?'<span class="pill urg">URGJENT</span>':''}</div>${stPill(o.status)}</div>
+    <div class="ometa"><span>Doktori:</span> ${esc(d.doctor||'—')}<br><span>Dhëmbët:</span> ${esc(d.summary||'—')}<br><span>Puna:</span> ${esc((d.works||[]).join(', ')||'—')} · <span>Materiali:</span> ${esc([...(d.materials||[]),d.materialOther].filter(Boolean).join(', ')||'—')}${d.stage?` · <span>Faza:</span> ${esc(d.stage)}`:''}<br><span>Ngjyra:</span> ${shadeRow(d)}${d.gradient?`<br><span>Shënim për ngjyrën:</span> ${esc(d.gradient)}`:''}<br><span>Afati:</span> ${o.due_date?esc(FP.fmtDate(o.due_date))+(d.dueTime?', ora '+esc(d.dueTime):''):'—'} ${done||dl==null?'':dl<0?'<span class="pill late">ka kaluar</span>':dl===0?'<span class="pill urg">sot</span>':`<span class="pill ${dl<=2?'urg':'ok'}">${dl} ditë</span>`}${d.desc?`<br><span>Përshkrimi:</span> ${esc(d.desc)}`:''}</div>
     <div class="oacts">${pdf?`<a class="btn primary" href="${esc(urls[pdf.path])}" target="_blank" rel="noopener">Hap PDF${PAD.has(d.sketch)?' me vizatim':''}</a>`:''}${raw.map(f=>`<a class="btn" href="${esc(dlUrl(f))}">Shkarko ${esc(f.name)}</a>`).join('')}${imgs.map((f,i)=>`<a class="thumb" href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="Foto ${i+1}" loading="lazy"></a>`).join('')}</div>
     <div class="stbtns">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${s}" data-id="${o.id}" aria-pressed="${o.status===s}">${s}</button>`).join('')}</div></div>`;}).join(''):`<div class="empty2">${lq?'Asnjë porosi nuk përputhet me kërkimin.':'Nuk ka porosi këtu.'}</div>`;
   if(hl&&!hlDone){hlDone=true;const el=document.getElementById('o-'+hl);if(el)el.scrollIntoView({block:'center'});else if(filter==='active'&&orders.some(o=>o.id===hl)){filter='done';hlDone=false;drawLab();}}
