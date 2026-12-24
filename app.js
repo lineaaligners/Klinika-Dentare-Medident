@@ -77,14 +77,14 @@ const UPPER=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
 const LOWER=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
 const PAIRS=[]; [UPPER,LOWER].forEach(a=>{for(let i=0;i<a.length-1;i++)PAIRS.push([a[i],a[i+1]]);});
 const pk=(a,b)=>a+'-'+b;
-// crown sizes in mm: mesio-distal and height, [upper, lower]; the pictures are in teeth.webp (14 px per mm, 176 px cells)
-const MD=[[8.5,6.5,7.5,7,6.5,10,9,8.5],[5,5.5,7,7,7,11,10.5,10]],HT=[[10.5,9,10,8.4,8,7.6,7.2,6.6],[8.8,9.2,10.6,8.6,8.1,7.6,7.1,7]];
+// crown sizes in mm: mesio-distal, [upper, lower]; the pictures are in teeth.webp (14 px per mm, 176 px cells)
+const MD=[[8.5,6.5,7.5,7,6.5,10,9,8.5],[5,5.5,7,7,7,11,10.5,10]];
 const isLower=n=>Math.floor(n/10)>=3, CELL=176, U=1760/14;
 const TINT={r:'#A9BC7C',p:'#F3C77A',i:'#8FA3EA'};
 const MARK={p:'M-6 13V-13H2A7 7 0 0 1 2 2H-6',i:'M0-18V18M-11-9H11M-10 0H10M-8 9H8',m:'M-18-24L18 24M18-24L-18 24'};
 let sheetImg=null;const sprites={};
 const sheetReady=loadImg('/teeth.webp').then(im=>{sheetImg=im;});
-function sprite(n,row,s){ // row: 0 upper buccal, 1 upper occlusal, 2 lower occlusal, 3 lower buccal
+function sprite(n,row,s){ // row: 0 upper, 1 lower (occlusal view)
   if(!sheetImg)return '';
   const q=Math.floor(n/10),flip=q===2||q===3,t=TINT[s]?s:'',k=[n%10,row,flip,t].join();if(sprites[k])return sprites[k];
   const cv=document.createElement('canvas');cv.width=cv.height=CELL;const c=cv.getContext('2d');
@@ -98,14 +98,14 @@ function layout(narrow){
   const W=narrow?740:1360;let y0=0;
   rows.forEach((list,ri)=>{
     const low=isLower(list[0]),ws=list.map(n=>MD[+low][n%10-1]*10+gap),tot=ws.reduce((p,c)=>p+c,0);let x=((narrow?700:W)-tot)/2;
-    const top=y0+32,yb=low?top+199:top+53,yo=low?top+82:top+171,yn=low?top+12:top+240,bar=low?top-8:top+261;
+    const top=y0+32,yo=low?top+88:top+56,yn=low?top+14:top+130,bar=low?top-6:top+151;
     if(narrow)T.push([350,y0+16,['Sipër djathtas','Sipër majtas','Poshtë djathtas','Poshtë majtas'][ri],'middle']);
-    else{const ty=low?top+276:16;T.push([20,ty,'Djathtas','start'],[W/2,ty,low?'Poshtë':'Sipër','middle'],[W-20,ty,'Majtas','end']);}
-    list.forEach((n,i)=>{const h=HT[+low][n%10-1]*10;
-      G[n]={x:x+ws[i]/2,w:ws[i],yb:low?yb-53+h/2:yb+53-h/2,yo,yn,bar,top:top-14,h:272,rb:low?3:0,ro:low?2:1};x+=ws[i];});
+    else{const ty=low?top+168:16;T.push([20,ty,'Djathtas','start'],[W/2,ty,low?'Poshtë':'Sipër','middle'],[W-20,ty,'Majtas','end']);}
+    list.forEach((n,i)=>{
+      G[n]={x:x+ws[i]/2,w:ws[i],yo,yn,bar,top:low?top-4:top-6,h:154,ro:+low};x+=ws[i];});
     list.forEach((n,i)=>{if(i<list.length-1)L[pk(n,list[i+1])]={x:G[n].x+G[n].w/2,y:yo,x1:G[n].x,x2:G[list[i+1]].x,bar};});
     if(narrow&&ri%2===0){const n=list[7];L[pk(n,n+10*(low?-1:1))]={x:G[n].x+G[n].w/2+16,y:yo,x1:G[n].x,x2:G[n].x+G[n].w/2+16,bar};}
-    y0+=low||narrow?(narrow?300:300):282;
+    y0+=narrow?200:low?200:172;
   });
   return {G,L,T,W,H:y0+(narrow?0:14)};
 }
@@ -113,11 +113,11 @@ function layout(narrow){
 /* ---------- live chart ---------- */
 let mode='r';
 const narrowMQ=window.matchMedia('(max-width:620px)');
-const toothImgs=(n,g,s)=>['b','o'].map(v=>{const h=sprite(n,g['r'+v],s);return `<image class="im ${v}" x="${(g.x-U/2).toFixed(1)}" y="${(g['y'+v]-U/2).toFixed(1)}" width="${U.toFixed(1)}" height="${U.toFixed(1)}"${h?` href="${h}"`:''}/>`;}).join('');
+const toothImgs=(n,g,s)=>['o'].map(v=>{const h=sprite(n,g['r'+v],s);return `<image class="im ${v}" x="${(g.x-U/2).toFixed(1)}" y="${(g['y'+v]-U/2).toFixed(1)}" width="${U.toFixed(1)}" height="${U.toFixed(1)}"${h?` href="${h}"`:''}/>`;}).join('');
 function buildArch(){
   const svg=$('#arch'),A=layout(narrowMQ.matches);svg.setAttribute('viewBox',`0 0 ${A.W} ${A.H}`);
   svg.innerHTML=A.T.map(([x,y,t,an])=>`<text class="jaw" x="${x}" y="${y}" text-anchor="${an}">${t}</text>`).join('')+
-    Object.keys(A.G).map(n=>{const g=A.G[n];return `<g class="t" data-n="${n}" tabindex="0" role="button"><rect class="hitb" x="${(g.x-g.w/2).toFixed(1)}" y="${g.top}" width="${g.w.toFixed(1)}" height="${g.h}" rx="10"/>${toothImgs(n,g,'')}<path class="mark" transform="translate(${g.x.toFixed(1)} ${g.yb.toFixed(1)})"/><text class="num" x="${g.x.toFixed(1)}" y="${g.yn}">${n}</text></g>`;}).join('')+
+    Object.keys(A.G).map(n=>{const g=A.G[n];return `<g class="t" data-n="${n}" tabindex="0" role="button"><rect class="hitb" x="${(g.x-g.w/2).toFixed(1)}" y="${g.top}" width="${g.w.toFixed(1)}" height="${g.h}" rx="10"/>${toothImgs(n,g,'')}<path class="mark" transform="translate(${g.x.toFixed(1)} ${g.yo.toFixed(1)})"/><text class="num" x="${g.x.toFixed(1)}" y="${g.yn}">${n}</text></g>`;}).join('')+
     Object.keys(A.L).map(k=>{const l=A.L[k];return `<g class="lk" data-k="${k}" tabindex="0" role="button"><line class="bar" x1="${l.x1}" x2="${l.x2}" y1="${l.bar}" y2="${l.bar}"/><g transform="translate(${l.x.toFixed(1)} ${l.y})"><circle class="hit" r="24"/><circle class="dot" r="12"/><path class="plus" d="M-6 0H6M0-6V6"/></g></g>`;}).join('');
 }
 $('#arch').addEventListener('click',ev=>{const l=ev.target.closest('.lk');if(l){toggleLink(l.dataset.k);return;}const g=ev.target.closest('.t');if(g)toggleTooth(g.dataset.n);});
@@ -148,7 +148,7 @@ function paintTeeth(){
     const s=state.teeth[g.dataset.n];
     g.setAttribute('class','t'+(s?' s-'+s:''));
     g.querySelector('.mark').setAttribute('d',MARK[s]||'');
-    const low=isLower(+g.dataset.n);[['.b',low?3:0],['.o',low?2:1]].forEach(([c,row])=>{const h=sprite(+g.dataset.n,row,s),im=g.querySelector(c);if(h&&im.getAttribute('href')!==h)im.setAttribute('href',h);});
+    const low=isLower(+g.dataset.n);const h=sprite(+g.dataset.n,+low,s),im=g.querySelector('.o');if(h&&im.getAttribute('href')!==h)im.setAttribute('href',h);
     g.setAttribute('aria-label','Dhëmbi '+g.dataset.n+(s?' – '+names[s]:''));
   });
   document.querySelectorAll('.lk').forEach(g=>{
@@ -335,7 +335,7 @@ function exportSVG(){
   A.T.forEach(([x,y,t,an])=>{s+=`<text x="${x}" y="${y}" ${F} font-size="20" fill="${C.muted}" text-anchor="${an}">${t}</text>`;});
   Object.keys(A.G).forEach(n=>{const g=A.G[n],st=state.teeth[n],on=solid(st);
     s+=`<g${st==='m'?' opacity=".22"':''}>${toothImgs(n,g,st)}</g>`;
-    if(MARK[st])s+=`<path d="${MARK[st]}" transform="translate(${g.x} ${g.yb})" fill="none" stroke="${st==='m'?C.muted:C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(MARK[st])s+=`<path d="${MARK[st]}" transform="translate(${g.x} ${g.yo})" fill="none" stroke="${st==='m'?C.muted:C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
     s+=`<text x="${g.x}" y="${g.yn+8}" ${F} font-size="25" text-anchor="middle" fill="${on?C.ink:C.muted}" font-weight="${on?'bold':'normal'}">${n}</text>`;});
   state.links.forEach(k=>{const l=A.L[k];s+=`<line x1="${l.x1}" x2="${l.x2}" y1="${l.bar}" y2="${l.bar}" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><circle cx="${l.x}" cy="${l.y}" r="10" fill="${C.ink}" stroke="#fff" stroke-width="3"/>`;});
   return s+'</svg>';
@@ -374,7 +374,7 @@ async function buildPDF(){
     doc.setFont('helvetica','normal');doc.setFontSize(9);ink();doc.text([].concat(...String(v||'—').split('\n').map(t=>doc.splitTextToSize(t,bw-6))).slice(0,2),x+3,y+9.6);});
   y+=23;
   // chart
-  y-=2;const png=await chartPNG();const cw=150,ch=cw*png.k;
+  y-=2;const png=await chartPNG();const cw=170,ch=cw*png.k;
   doc.addImage(png.data,'JPEG',(W-cw)/2,y,cw,ch);
   // legend under chart
   let ly=y+ch+3;const leg=[['Kurorë',TINT.r,C.r],['Pontik',TINT.p,C.p],['Implant',TINT.i,C.i],['Mungon','#FFFFFF',C.m]];

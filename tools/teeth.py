@@ -101,7 +101,7 @@ def occl(j,i):
         f+=[seg(.84,-.4,.84,.4,2.75,1.0),seg(-.84,-.4,-.84,.4,2.7,1.0)];k=9
     z=smin(smax(f,k),wall,3.2)
     return shade(z*1.15,cov,np.clip(.35-.1*z,0,1),True)
-rows=[('U',buccal),('U',occl),('L',occl),('L',buccal)]
+rows=[('U',occl),('L',occl)]
 A=np.vstack([np.hstack([f(j,i) for i in range(8)]) for j,f in rows])
 from PIL import Image
 im=Image.fromarray(A,'RGBA');im.save('src/teeth.webp',quality=88,method=6);im.save('/home/claude/w/teeth.png')
